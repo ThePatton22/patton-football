@@ -141,7 +141,7 @@
 
       <div class="field fair-field"><div class="move-size-label fair-size-label"><label for="fairBand">Allowed value difference</label><button type="button" class="size-help" id="fairBandHelp" aria-label="How value difference works" aria-describedby="fairBandHelpText" aria-expanded="false">?</button><div class="size-tooltip" id="fairBandHelpText" role="tooltip"><strong>How close is fair?</strong><table><thead><tr><th>Difference</th><th>Maximum gap</th></tr></thead><tbody><tr><td>Small</td><td>3%</td></tr><tr><td>Medium</td><td>6%</td></tr><tr><td>Large</td><td>10%</td></tr></tbody></table><span>Each chart must agree for Fair across charts. Thresholds are informed by 192 historical trades (2013–2025), not a prediction of acceptance.</span></div></div><select id="fairBand"><option value="0.03">Small</option><option value="0.06" selected>Medium</option><option value="0.1">Large</option></select></div>
     </div>
-    <details class="research-options" id="researchOptions"><summary>Optional research filters</summary>
+    <details class="research-options" id="researchOptions" hidden><summary>Optional research filters</summary>
       <p class="hint">Historical search covers 2013–2025. Narrow the period for research if desired; chart grades do not adjust for year or salary cap.</p>
       <div class="row research-row">
       <div class="field" id="yearFromField"><label for="yearFrom">From draft year</label><select id="yearFrom"></select></div>
@@ -225,8 +225,11 @@ for(const t of franchises)for(const id of ['team','historyTeam','builderTeamA','
 for(const id of ['pick','fromPick','toPick'])$(id).max=DATA.meta.maxPick;
 function dateText(s){return new Date(s+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'})}
 const browsing=m=>m==='year'||m==='team';
+const researchEnabled=m=>m==='pick'||browsing(m);
 function choose(modeName){
   mode=modeName;
+  $('researchOptions').hidden=!researchEnabled(mode);
+  if(!researchEnabled(mode))$('researchOptions').open=false;
   for(const n of ['suggest','capital','pick','move','year','team','builder']){
     $(n+'Tab').setAttribute('aria-selected',mode===n);
     $(n+'Controls').hidden=mode!==n;
@@ -249,7 +252,8 @@ function chooseInvolve(v){involve=v;$('standalone').setAttribute('aria-pressed',
 function chooseMatch(v){moveMatch=v;$('exactMove').setAttribute('aria-pressed',v==='exact');$('nearMove').setAttribute('aria-pressed',v==='near');refresh(true)}
 function getState(){
   const team=mode==='team'?$('historyTeam').value:mode==='builder'?'':$('team').value;
-  return {mode,pick:num('pick'),radius:Number($('near').value),from:num('fromPick'),to:num('toPick'),start:Number($(mode==='year'?'browseYear':'yearFrom').value),end:Number($(mode==='year'?'browseYear':'yearTo').value),team,direction:mode==='builder'||(mode==='year'&&!team)?'all':$('direction').value,future:mode==='team'?'include':$('future').value,evidence:$('evidence').value,review:$('showReview').checked,players:$('showPlayers').checked,ratings:$('showRatings').checked,models:Object.keys(modelNames).filter(k=>$('model'+k[0].toUpperCase()+k.slice(1)).checked),proposal:mode==='builder'?readProposal():null,teamOrder:$('teamOrder').value,involve,moveMatch,sort:$('sort').value};
+  const research=researchEnabled(mode);
+  return {mode,pick:num('pick'),radius:Number($('near').value),from:num('fromPick'),to:num('toPick'),start:research?Number($(mode==='year'?'browseYear':'yearFrom').value):DATA.meta.tradeFrom,end:research?Number($(mode==='year'?'browseYear':'yearTo').value):DATA.meta.tradeThrough,team,direction:mode==='builder'||(mode==='year'&&!team)?'all':$('direction').value,future:mode==='team'?'include':$('future').value,evidence:research?$('evidence').value:'screened',review:research&&$('showReview').checked,players:$('showPlayers').checked,ratings:$('showRatings').checked,models:Object.keys(modelNames).filter(k=>$('model'+k[0].toUpperCase()+k.slice(1)).checked),proposal:mode==='builder'?readProposal():null,teamOrder:$('teamOrder').value,involve,moveMatch,sort:$('sort').value};
 }
 function firstCurrent(p){return p.sides.flatMap(s=>s.assets).filter(current).sort((a,b)=>a.pick-b.pick)[0]||null}
 function roundGroup(p){return firstCurrent(p)?.round??0}
@@ -773,7 +777,7 @@ function render(s){
     return;
   }
   let pages=Math.max(1,Math.ceil(n/PAGE));page=Math.max(1,Math.min(page,pages));
-  $('trades').innerHTML=n?results.slice((page-1)*PAGE,page*PAGE).map(r=>tradeMarkup(r,s)).join(''):'<div class="empty"><h3>No matching historical trades</h3><p>'+(s.mode==='builder'&&s.proposal.pending?'Select both teams’ outgoing picks to find historical comparables.':s.mode==='builder'?'Try nearby moves or another proposed package. Both sides must include a current-year pick for move matching.':'Try a wider pick range or year window, include future picks, or switch to any involvement.')+' This is a coverage result, not evidence that a trade is impossible.</p></div>';
+  $('trades').innerHTML=n?results.slice((page-1)*PAGE,page*PAGE).map(r=>tradeMarkup(r,s)).join(''):'<div class="empty"><h3>No matching historical trades</h3><p>'+(s.mode==='builder'&&s.proposal.pending?'Select both teams’ outgoing picks to find historical comparables.':s.mode==='builder'?'Try nearby moves or another proposed package. Both sides must include a current-year pick for move matching.':s.mode==='move'?'Try nearby moves, different starting or target picks, or include future picks.':'Try a wider pick range or year window, include future picks, or switch to any involvement.')+' This is a coverage result, not evidence that a trade is impossible.</p></div>';
   $('pages').hidden=n<=PAGE;$('prev').disabled=page===1;$('next').disabled=page===pages;$('pageInfo').textContent=n?('Showing '+((page-1)*PAGE+1)+'–'+Math.min(page*PAGE,n)+' of '+n):'';
 }
 function refresh(resetPage=false){
