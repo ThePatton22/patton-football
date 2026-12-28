@@ -30,6 +30,12 @@
 .suggest-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}.suggest-card{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}.suggest-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 15px;border-bottom:1px solid var(--line)}.suggest-opponent{display:flex;align-items:center;gap:7px;min-width:0;font-size:14px}.suggest-move{font-weight:700;font-size:12px;text-align:right;white-space:nowrap}.suggest-exchange{padding:13px 15px;display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);gap:8px}.suggest-exchange h3{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.045em;margin:0 0 8px}.suggest-picklist{display:flex;flex-direction:column;gap:5px}.suggest-asset{display:flex;align-items:baseline;justify-content:space-between;gap:6px;padding:6px 8px;background:#f4f5ef;border-radius:5px;line-height:1.25}.suggest-asset strong{font-variant-numeric:tabular-nums}.suggest-asset small{color:var(--muted);font-size:11px}.suggest-total{border-top:1px solid var(--line);margin-top:9px;padding-top:7px;font-size:14px;font-weight:800;color:var(--green);font-variant-numeric:tabular-nums}.suggest-center{align-self:center;text-align:center;color:var(--muted)}.suggest-equity{padding:0 15px 12px}.suggest-equity-line{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:12px}.suggest-equity-track{height:5px;background:#c6cec5;border-radius:4px;overflow:hidden;margin:6px 0 0;position:relative}.suggest-equity-track span{display:block;height:100%;background:#35654f}.suggest-equity-track::after{content:"";position:absolute;left:50%;top:0;height:100%;width:1px;background:#fff}.suggest-foot{padding:10px 15px;background:#edf1e9;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.suggest-reference{font-size:12px;flex:1 1 180px;line-height:1.4}.suggest-reference strong{display:block;color:var(--green);font-size:12px}.suggest-check{border:1px solid var(--line);background:var(--card);border-radius:6px;color:var(--green);font-size:12px;font-weight:700;padding:7px 10px}.suggest-results .empty{grid-column:1/-1}.suggest-results>.hint{margin-top:14px;color:var(--muted)}#otherControls[hidden],#suggestControls[hidden],#historicalResults[hidden],#suggestResult[hidden]{display:none!important}
 @media(max-width:850px){.suggest-grid{grid-template-columns:1fr 1fr}.suggest-cards{grid-template-columns:1fr}.suggest-head,.suggest-exchange,.suggest-equity,.suggest-foot{padding-left:12px;padding-right:12px}.suggest-lower{gap:12px}.suggest-lower .field{flex:1 1 100%}.suggest-lower .mode-group button{flex:1}.suggest-opponent{font-size:13px}.suggest-asset{padding:6px}.suggest-exchange{grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr);gap:6px}}
 @media(max-width:370px){.suggest-grid{grid-template-columns:1fr}.suggest-opponent .team-logo{width:23px;height:23px;flex-basis:23px}.suggest-asset{flex-wrap:wrap;gap:2px}.suggest-move{white-space:normal}}
+/* Draft capital: compact, responsive round board and transparent chart coverage. */
+.capital-controls{display:grid;grid-template-columns:1.75fr 1fr 1.1fr;gap:12px;align-items:end}.capital-controls .mode-group{flex:0 0 auto;min-height:42px}.capital-comp{margin:14px 0 0}.capital-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 16px}.cap-stat{padding:14px 16px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);min-width:0}.cap-stat span,.cap-stat small{display:block;color:var(--muted);font-size:12px}.cap-stat strong{display:block;font:normal clamp(21px,3.1vw,32px) Georgia,serif;color:var(--green);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.cap-stat small{font-size:11px}.cap-board-note{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:0 0 10px}.capital-board{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-items:start}.cap-round{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden;min-width:0}.cap-round h3,.cap-team-round h3{margin:0;padding:9px 7px;background:var(--green);color:white;font-size:13px;display:flex;justify-content:space-between;gap:5px;align-items:baseline}.cap-round h3 small,.cap-team-round h3 small{font-size:10px;font-weight:400;color:#dce7df}.cap-round-label{display:grid;grid-template-columns:30px 1fr 1fr;gap:3px;padding:6px;color:var(--muted);background:#f0f2eb;font-size:9px;text-transform:uppercase;font-weight:800}.cap-round-label span:last-child{text-align:right}.capital-pick{position:relative;display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:3px;align-items:center;text-align:left;background:var(--card);border:0;border-bottom:1px solid var(--line);padding:7px 5px 9px;width:100%;min-height:39px;color:var(--ink);font-size:11px;font-variant-numeric:tabular-nums}.capital-pick:last-child{border-bottom:0}.capital-pick:hover,.capital-pick.highlighted{background:#e2ece3}.capital-pick.active{box-shadow:inset 0 0 0 2px var(--green);background:#d6e7d7}.cap-pick-slot{font-weight:800;font-size:12px;white-space:nowrap}.cap-pick-team{display:flex;gap:2px;align-items:center;font-weight:800;font-size:10px;min-width:0}.cap-pick-team .team-logo{width:15px;height:15px;flex-basis:15px}.cap-pick-value{font-weight:700;text-align:right;white-space:nowrap;font-size:10px}.cap-pick-meter{position:absolute;left:5px;right:5px;bottom:3px;height:2px;background:#e1e6df;border-radius:2px;overflow:hidden}.cap-pick-meter span,.cap-rank-meter span{display:block;height:100%;background:#568268}.cap-warning{background:#f7ecd3;border:1px solid #e4d6b1;border-radius:7px;padding:10px 12px;color:#72551f;font-size:12px;margin:0 0 10px}.capital-detail{padding:15px 17px;margin:0 0 14px;background:var(--card);border:1px solid #a8c2af;border-radius:10px}.cap-detail-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.cap-detail-identity{display:flex;align-items:center;gap:8px}.cap-detail-identity h3,.cap-team-title h3{font:normal 22px Georgia,serif;margin:0}.cap-detail-head .hint{margin:3px 0}.cap-detail-actions{display:flex;flex-wrap:wrap;gap:6px}.cap-detail-actions button{border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--green);font-weight:700;font-size:12px;padding:7px 10px}.cap-detail-actions .cap-primary{background:var(--green);color:#fff;border-color:var(--green)}.cap-model-values{display:flex;gap:10px;flex-wrap:wrap;margin:13px 0}.cap-model-value{padding:8px 10px;background:var(--wash);border-radius:6px;min-width:100px}.cap-model-value small,.cap-model-value strong{display:block}.cap-model-value small{color:var(--muted);font-size:11px}.cap-model-value strong{font-size:14px;color:var(--green)}.cap-recent-title{font-weight:800;font-size:12px;margin:0 0 7px}.cap-team-title{display:flex;align-items:center;gap:10px;margin:15px 0 0}.cap-team-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}.cap-team-round{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card);min-width:0}.cap-team-round h3{padding:10px;flex-wrap:wrap}.cap-team-round .capital-pick{grid-template-columns:50px 1fr auto;padding:11px 12px 14px}.cap-team-round .cap-pick-value{font-size:14px}.cap-team-round .cap-pick-team{font-size:12px}.cap-team-round .team-logo{width:23px;height:23px;flex-basis:23px}.cap-no-pick{padding:13px;color:var(--muted);font-size:12px}.cap-rank-wrap{background:var(--card);border:1px solid var(--line);border-radius:9px;overflow:auto}.cap-rank-table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:13px}.cap-rank-table th,.cap-rank-table td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:right}.cap-rank-table th{background:#e7ede5;font-size:11px;color:var(--muted);font-weight:800;white-space:nowrap}.cap-rank-table td:nth-child(2),.cap-rank-table th:nth-child(2){text-align:left}.cap-rank-table tr:last-child td{border:0}.cap-rank-table .rank-highlight{background:#e2ece3}.cap-rank-team{border:0;background:none;display:flex;align-items:center;gap:7px;color:var(--green);font-weight:700;text-align:left;padding:0}.cap-rank-team .team-logo{width:25px;height:25px;flex-basis:25px}.cap-rank-meter{height:4px;border-radius:3px;background:#e2e6df;margin-top:4px;overflow:hidden;min-width:60px}.capital-curve{margin:18px 0;background:var(--card);border:1px solid var(--line);border-radius:10px}.capital-curve summary{cursor:pointer;padding:13px 16px;color:var(--green);font-size:14px;font-weight:800}.curve-body{padding:0 14px 14px}.curve-note{margin-top:0}.curve-legend{display:flex;gap:9px 16px;flex-wrap:wrap;font-size:11px;margin:12px 0 6px}.curve-legend span{display:flex;gap:6px;align-items:center}.curve-legend i{width:15px;height:4px;border-radius:3px}.curve-svg{width:100%;height:auto;display:block;max-height:300px;color:var(--muted)}.curve-svg text{font:12px Arial,sans-serif;fill:var(--muted)}.curve-grid{stroke:#dfe5de;stroke-width:1;vector-effect:non-scaling-stroke}.curve-axis{text-align:center;color:var(--muted);font-size:11px}.fair-field{flex:0 1 190px;margin-left:auto}.fair-field select{height:34px;font-size:12px}.suggest-settings{display:flex;align-items:center;gap:8px;justify-content:flex-end;margin:12px 0 0}.suggest-settings label{font-size:12px;color:var(--muted);font-weight:700}.suggest-settings select{width:auto;height:34px;font-size:12px}.value-balance{width:100%;padding-top:4px;min-width:0}.balance-label{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:11px;font-variant-numeric:tabular-nums}.balance-label span:last-child{text-align:right}.balance-label strong{font-size:11px;color:var(--ink)}.value-track{position:relative;overflow:hidden;border-radius:4px;background:#8399a6;height:6px;margin:4px 0}.value-track span{display:block;height:100%;background:#35654f}.value-track:after{content:"";position:absolute;left:50%;width:2px;height:100%;top:0;background:var(--card)}.chart-ratings .model-rating{flex:1 1 190px;gap:3px 8px;max-width:100%}.builder-balance{grid-column:1/-1;border-bottom:1px solid var(--line);padding:0 4px 8px}.builder-pick small{display:block;font-size:10px;color:var(--muted);font-weight:500}.inventory-value{font-weight:700!important;font-variant-numeric:tabular-nums}
+@media(max-width:1100px){.capital-board{grid-template-columns:repeat(4,minmax(0,1fr))}.cap-pick-value,.cap-pick-team{font-size:11px}.cap-pick-team .team-logo{width:17px;height:17px;flex-basis:17px}}
+@media(max-width:720px){.capital-controls{grid-template-columns:1fr 1fr}.capital-controls>.field:first-child{grid-column:1/-1}.capital-board{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.capital-stats{gap:5px}.cap-stat{padding:10px 8px}.cap-stat span,.cap-stat small{font-size:10px}.cap-team-board{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.cap-detail-identity h3,.cap-team-title h3{font-size:19px}.capital-detail{padding:12px}.cap-rank-table td,.cap-rank-table th{padding:8px 7px;font-size:11px}.cap-rank-team .team-logo{width:20px;height:20px;flex-basis:20px}.cap-rank-team{gap:4px}.cap-rank-team span{min-width:72px}.curve-scroll{overflow-x:auto}.curve-svg{min-width:500px}.fair-field{margin-left:0;flex:1 1 100%}.suggest-settings{justify-content:flex-start}.tabs .tab:last-child{flex-basis:100%}}
+@media(max-width:350px){.capital-board,.cap-team-board{grid-template-columns:1fr}.capital-controls{grid-template-columns:1fr}.capital-stats{grid-template-columns:1fr}.cap-stat strong{font-size:25px}}
+
 .football-banner{background:#152b24;color:#f3f2ec;text-align:center;font-size:14px;letter-spacing:.12em;font-weight:800;padding:9px 10px;border-bottom:1px solid #152b24}
 .site-nav{background:#f3f2ec;border-bottom:1px solid #182d28;padding:17px 26px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .site-brand{font:700 27px/.92 Georgia,'Times New Roman',serif;letter-spacing:-.095em;color:#182d28;text-decoration:none;white-space:nowrap}
@@ -61,7 +67,7 @@
 
 <section class="hero"><p class="eyebrow">Draft tools</p><h1>Draft Trade Explorer</h1><p>Explore historical market transactions for NFL draft capital. Find complete trade packages instead of forcing every pick into a single valuation chart.</p><div class="coverage"><span id="coverageCount">358 screened packages</span><span>Trades 2013–2025</span><span>Draft selections through 2026</span></div></section>
 <section class="panel" aria-label="Trade filters">
-  <div class="tabs" role="tablist"><button class="tab" id="suggestTab" role="tab" aria-selected="false" aria-controls="suggestControls">Suggest trades</button><button class="tab" id="pickTab" role="tab" aria-selected="true" aria-controls="pickControls">Explore a pick</button><button class="tab" id="moveTab" role="tab" aria-selected="false" aria-controls="moveControls">Find a move</button><button class="tab" id="yearTab" role="tab" aria-selected="false" aria-controls="yearControls">Trades by year</button><button class="tab" id="teamTab" role="tab" aria-selected="false" aria-controls="teamControls">Trades by team</button><button class="tab" id="builderTab" role="tab" aria-selected="false" aria-controls="builderControls">Trade evaluator</button></div>
+  <div class="tabs" role="tablist"><button class="tab" id="suggestTab" role="tab" aria-selected="false" aria-controls="suggestControls">Suggest trades</button><button class="tab" id="capitalTab" role="tab" aria-selected="false" aria-controls="capitalControls">Draft Capital</button><button class="tab" id="pickTab" role="tab" aria-selected="true" aria-controls="pickControls">Explore a pick</button><button class="tab" id="moveTab" role="tab" aria-selected="false" aria-controls="moveControls">Find a move</button><button class="tab" id="yearTab" role="tab" aria-selected="false" aria-controls="yearControls">Trades by year</button><button class="tab" id="teamTab" role="tab" aria-selected="false" aria-controls="teamControls">Trades by team</button><button class="tab" id="builderTab" role="tab" aria-selected="false" aria-controls="builderControls">Trade evaluator</button></div>
   <div class="controls">
     <div id="suggestControls" role="tabpanel" aria-labelledby="suggestTab" hidden>
       <div class="suggest-grid">
@@ -71,7 +77,16 @@
         <div class="field"><label for="suggestRange">Move range</label><select id="suggestRange"><option value="5">5 picks</option><option value="10">10 picks</option><option value="15">15 picks</option><option value="20">20 picks</option><option value="30">30 picks</option></select></div>
       </div>
       <div class="suggest-lower"><div class="field"><span class="field-label">Direction</span><div class="mode-group" role="group" aria-label="Move direction"><button id="suggestUp" type="button" aria-pressed="true">↑ Trade up</button><button id="suggestDown" type="button" aria-pressed="false">↓ Trade back</button></div></div><input type="checkbox" id="suggestComp" hidden disabled></div>
-      <p class="hint suggest-source" id="suggestSource"></p>
+      <div class="suggest-settings"><label for="suggestFairBand">Fair-trade band</label><select id="suggestFairBand"><option value="0">Exact balance</option><option value="0.025">Within 2.5%</option><option value="0.05">Within 5% (default)</option><option value="0.075">Within 7.5%</option><option value="0.1">Within 10%</option></select></div><p class="hint suggest-source" id="suggestSource"></p>
+    </div>
+    <div id="capitalControls" role="tabpanel" aria-labelledby="capitalTab" hidden>
+      <div class="capital-controls">
+        <div class="field"><span class="field-label">View</span><div class="mode-group" role="group" aria-label="Draft capital view"><button id="capitalBoardView" type="button" aria-pressed="true">Draft board</button><button id="capitalTeamView" type="button" aria-pressed="false">By team</button><button id="capitalRankView" type="button" aria-pressed="false">League rankings</button></div></div>
+        <div class="field"><label for="capitalChart">Value chart</label><select id="capitalChart"></select></div>
+        <div class="field"><label id="capitalTeamLabel" for="capitalTeam">Highlight team</label><select id="capitalTeam"><option value="" id="capitalAllTeams">All teams</option></select></div>
+      </div>
+      <label class="check capital-comp" id="capitalCompLabel"><input type="checkbox" id="capitalComp"> Include projected compensatory picks</label>
+      <p class="hint" id="capitalSource"></p>
     </div>
     <div id="otherControls">
     <div class="row search-row" id="pickControls" role="tabpanel" aria-labelledby="pickTab">
@@ -98,7 +113,7 @@
         <div class="builder-side"><label for="builderTeamB">Team B</label><select id="builderTeamB"><option id="genericB" value="B">Team B</option></select><div id="manualB" hidden><label for="builderPicksB">Picks Team B receives</label><input id="builderPicksB" type="text" maxlength="180" placeholder="48, 80" value="48, 80"></div><div id="boardB" class="inventory"></div></div>
       </div>
       <p class="hint" id="manualHint" hidden>Enter comma-separated picks, e.g. 32, 48, NY2nd or Y+2 R3. Team names are optional labels, not verified pick ownership. Future picks remain unknown at trade time.</p>
-      <div class="builder-filter-row"><div class="field"><label for="builderMatch">Historical comparables</label><select id="builderMatch"><option value="near">Nearby moves</option><option value="exact">Exact starting and target picks</option></select></div></div>
+      <div class="builder-filter-row"><div class="field"><label for="builderChart">Pick-value display</label><select id="builderChart"></select></div><div class="field"><label for="builderMatch">Historical comparables</label><select id="builderMatch"><option value="near">Nearby moves</option><option value="exact">Exact starting and target picks</option></select></div></div>
     </div>
     <div class="row">
       <div class="field" id="teamField"><label for="team">Franchise</label><select id="team"><option value="">All teams</option></select></div>
@@ -116,6 +131,7 @@
       <label class="check"><input type="checkbox" id="modelHill" checked> Rich Hill</label>
 
 
+      <div class="field fair-field"><label for="fairBand">Fair-trade band</label><select id="fairBand"><option value="0">Exact balance</option><option value="0.025">Within 2.5%</option><option value="0.05">Within 5% (default)</option><option value="0.075">Within 7.5%</option><option value="0.1">Within 10%</option></select></div>
     </div>
     <details class="research-options" id="researchOptions"><summary>Optional research filters</summary>
       <p class="hint">Historical search covers 2013–2025. Narrow the period for research if desired; chart grades do not adjust for year or salary cap.</p>
@@ -131,6 +147,13 @@
     <p class="hint error" id="inputError" role="alert" hidden></p>
     </div>
   </div>
+</section>
+<section id="capitalResult" hidden aria-label="2027 projected draft capital">
+  <div class="result-header"><div><h2 id="capitalTitle">2027 draft board</h2><div class="sub" id="capitalSummary"></div></div></div>
+  <div id="capitalStats" class="capital-stats"></div>
+  <section class="capital-detail" id="capitalDetail" aria-label="Selected draft pick" hidden></section>
+  <details class="capital-curve"><summary>Compare pick value curves</summary><div class="curve-body" id="capitalCurve"></div></details>
+  <div id="capitalContent"></div>
 </section>
 <section class="builder-result" id="builderResult" aria-label="Proposed trade evaluation" aria-live="polite" hidden></section>
 <section id="suggestResult" class="suggest-results" aria-live="polite" hidden>
@@ -155,8 +178,9 @@
 <p>Recent players are the last three recorded selections at an exact overall slot, independent of transaction year (latest available draft 2026). For late slots that do not occur every year, observed selection years may not be consecutive. This is a reference, not a forecast or an appraisal. Future picks have no known overall slot for this lookup.</p>
 <p>Move finder compares the anchor (earliest current-year pick surrendered by the trade-up side) with the destination (earliest current-year pick acquired). Nearby matching uses Phase 1 candidate windows: destination ± max(5, 20%), anchor ± max(6, 15%), movement ± max(3, 35%); destination picks 1–5 exact and 6–10 within two slots. Includes whole packages regardless of shape, including future compensation. If a side has no current-year selection, no two-slot move can be established; those deals remain visible in pick search. No probability of acceptance or chart-based estimates.</p>
 <p>Trades by year groups each complete transaction exactly once, by the round of its earliest current-year overall pick across both sides. This is a pick-round classification, not a claim about the round during which the trade was executed. Trades involving multiple rounds remain intact; packages without a known current-year pick have a separate group if present. Trades by team displays both sides of each recorded package with the selected franchise on the left, grouped by draft year or round of the earliest current-year pick. Trades in either grouping are sorted by earliest overall pick, with arrows showing direction from the selected franchise perspective. Counts reflect the current filters and screened pick-only dataset, not every NFL transaction.</p>
-<p><strong>Trade value ratings:</strong> Jimmy Johnson and Rich Hill point totals are independent comparison benchmarks, not winners, market prices, or player performance grades. Each side's known at-trade pick values are added; a gap of 5% or less (absolute difference divided by the larger total) is labeled Fair trade; otherwise Advantage [team] denotes the side that received more chart points. The 5% threshold is a prototype convention, not a published chart rule. Ratings are withheld for all packages with future assets, for flagged incomplete histories, and for a chart where a pick has no positive published value. No retrospective future-slot valuation or discount. Values come from Lee Sharpe's <a href="https://github.com/nflverse/nfldata/blob/master/data/draft_values.csv" target="_blank" rel="noopener noreferrer">nflverse/nfldata compilation</a> of the <a href="https://www.pro-football-reference.com/draft/draft_trade_value.htm" target="_blank" rel="noopener noreferrer">Jimmy Johnson/Mike McCoy chart</a> and <a href="https://www.patspulpit.com/2018/4/21/17256758/2018-nfl-draft-value-chart-rich-hill" target="_blank" rel="noopener noreferrer">Rich Hill chart</a>; compilation not independently audited against all original values. Johnson's zero-valued late picks are treated as unsupported, not worthless. No extrapolation. Additional third-party benchmarks are withheld pending applicable publication permissions.</p>
+<p><strong>Trade value ratings:</strong> Jimmy Johnson and Rich Hill point totals are independent comparison benchmarks, not winners, market prices, or player performance grades. Each side's known at-trade pick values are added; a gap within the selected fair-trade band (default 5%; absolute difference divided by the larger total) is labeled Fair trade; otherwise Advantage [team] denotes the side that received more chart points. The adjustable threshold is a presentation convention, not a published chart rule or measured market boundary. Ratings are withheld for all packages with future assets, for flagged incomplete histories, and for a chart where a pick has no positive published value. No retrospective future-slot valuation or discount. Values come from Lee Sharpe's <a href="https://github.com/nflverse/nfldata/blob/master/data/draft_values.csv" target="_blank" rel="noopener noreferrer">nflverse/nfldata compilation</a> of the <a href="https://www.pro-football-reference.com/draft/draft_trade_value.htm" target="_blank" rel="noopener noreferrer">Jimmy Johnson/Mike McCoy chart</a> and <a href="https://www.patspulpit.com/2018/4/21/17256758/2018-nfl-draft-value-chart-rich-hill" target="_blank" rel="noopener noreferrer">Rich Hill chart</a>; compilation not independently audited against all original values. Johnson's zero-valued late picks are treated as unsupported, not worthless. No extrapolation. Additional third-party benchmarks are withheld pending applicable publication permissions.</p>
 <p><strong>Trade evaluator:</strong> select projected holdings or manually enter picks that each side receives; ownership is not confirmed. Results use the same chart rules. Find comparable historical moves based on each side's earliest current-year pick using the existing move windows; rank by anchor/destination/jump proximity plus package shape and additional-pick differences. Extra current-pick differences scale with slot; unmatched assets add a penalty; relative future rounds and years are compared without assigning points. An exact whole package ranks ahead of nearby structures. Comparables are actual packages, not suggested offers, and are not filtered to the hypothetical teams. If a proposed side consists exclusively of future picks, a two-slot move cannot be identified; use Explore a pick to examine those trades.</p>
+<p><strong>Draft Capital:</strong> current 2027 source-listed holdings by round, team and league; each capital total is the sum of positive available chart entries only. Uncovered slots are displayed as unavailable, never as zero. League ranking is by covered points, not a complete estimate where picks are missing. The curve compares each model’s published point values as a percentage of its own pick #1; each line stops at unsupported slots. Click a listed pick to explore recent selections, historical trades and suggestions for its listed owner. No new inventory, independent ownership validation, auto-refresh or future-pick valuation.</p>
 <p><strong>Suggested trades:</strong> select a franchise, its projected pick, direction, range and a chart. Enumerate owned current-year packages anchored at the two earliest picks, at most four picks per side and six total, within a 10% relative chart gap. Retain the closest gap per target, sender/receiver pick counts and verdict; show at most three per target, ranked by chart balance or closest observed historical movement/package similarity. The historical count uses complete, screened, same-year trades in 2013–2025 with the same package sizes and Phase 1 movement windows. No acceptance probabilities; never infer future-pick values or ownership. Unawarded compensatory selections are not included in this public release. The evaluator retains manual future picks when checking reported trades.</p>
 <p>Team logos: current franchise marks from <a href="https://github.com/nflverse/nflverse-pbp/blob/master/teams_colors_logos.csv" target="_blank" rel="noopener noreferrer">nflverse team graphics</a>, linked to ESPN-hosted images, with visible abbreviations if images fail. Third-party marks, not historical uniforms or endorsement. Public-use permissions not verified.</p>
 <p><strong>Sources and attribution:</strong> Historical trade terms are screened and transformed from the <a href="https://github.com/nflverse/nfldata" target="_blank" rel="noopener noreferrer">Lee Sharpe/nflverse trade ledger</a> (PFR), with 2025 draft-day terms reconciled against the <a href="https://amp.nfl.com/news/2025-nfl-draft-trade-tracker-full-details-on-every-draft-related-move-since-start-of-new-league-year" target="_blank" rel="noopener noreferrer">NFL draft trade tracker</a>; player selections from <a href="https://nflreadr.nflverse.com/reference/load_draft_picks.html" target="_blank" rel="noopener noreferrer">nflverse draft picks</a> (PFR). See <a href="https://nflverse.com/data.html" target="_blank" rel="noopener noreferrer">nflverse data and licensing</a>; upstream terms may separately apply. These are derived pick-package records, not a raw data archive. Provisional base selections use the dated On The Clock source linked above; pick rights are not independently verified. No live refresh or guarantee of acceptance. Patton Football is independent and is not endorsed by the NFL, its clubs or the data sources.</p>
@@ -183,21 +207,23 @@ const valid=n=>Number.isInteger(n)&&n>=1&&n<=DATA.meta.maxPick;
 const PAGE=12;
 let mode='pick',involve='all',moveMatch='near',page=1,results=[];
 let suggestionDirection='up',suggestionFilter='all',suggestionLimit=12,suggestionCandidates=[],suggestionVisible=[];
+let capitalView='board',capitalPick=null,fairTolerance=.05;
 let builderMode='manual';const selected2027={A:new Set(),B:new Set()};
 for(let y=DATA.meta.tradeFrom;y<=DATA.meta.tradeThrough;y++){for(const id of ['yearFrom','yearTo']) $(id).add(new Option(y,y))}
 for(let y=DATA.meta.tradeThrough;y>=DATA.meta.tradeFrom;y--)$('browseYear').add(new Option(y,y));
 const franchises=[...new Set(DATA.packages.flatMap(p=>p.sides.map(s=>s.franchise)))].sort((a,b)=>teamName(a).localeCompare(teamName(b)));
-for(const t of franchises)for(const id of ['team','historyTeam','builderTeamA','builderTeamB','suggestTeam'])$(id).add(new Option(teamName(t)+(t==='WAS'?' franchise':''),t));
+for(const t of franchises)for(const id of ['team','historyTeam','builderTeamA','builderTeamB','suggestTeam','capitalTeam'])$(id).add(new Option(teamName(t)+(t==='WAS'?' franchise':''),t));
 for(const id of ['pick','fromPick','toPick'])$(id).max=DATA.meta.maxPick;
 function dateText(s){return new Date(s+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'})}
 const browsing=m=>m==='year'||m==='team';
 function choose(modeName){
   mode=modeName;
-  for(const n of ['suggest','pick','move','year','team','builder']){
+  for(const n of ['suggest','capital','pick','move','year','team','builder']){
     $(n+'Tab').setAttribute('aria-selected',mode===n);
     $(n+'Controls').hidden=mode!==n;
   }
-  $('otherControls').hidden=mode==='suggest';$('historicalResults').hidden=mode==='suggest';$('suggestResult').hidden=mode!=='suggest';
+  $('otherControls').hidden=mode==='suggest'||mode==='capital';$('historicalResults').hidden=mode==='suggest'||mode==='capital';$('suggestResult').hidden=mode!=='suggest';$('capitalResult').hidden=mode!=='capital';
+  if(mode==='capital'){$('builderResult').hidden=true;$('recentPanel').hidden=true;renderCapital();return;}
   if(mode==='suggest'){$('builderResult').hidden=true;$('recentPanel').hidden=true;refreshSuggestions();return;}
   $('teamField').hidden=mode==='team'||mode==='builder';
   $('futureField').hidden=mode==='team';
@@ -272,8 +298,8 @@ function renderInventory(){
     const team=$('builderTeam'+side).value;
     if(!projected)continue;
     const rows=DATA.draftBoard.picks.filter(r=>r.team===team);
-    const base=rows.filter(r=>!r.comp).length,comp=rows.length-base;
-    $('board'+side).innerHTML='<p class="inventory-head">'+esc(displayTeam(team))+' sends · '+base+' listed pick'+(base===1?'':'s')+(comp?' + '+comp+' projected comp':'')+'</p><div class="inventory-picks">'+rows.map(r=>'<button type="button" class="inventory-pick" data-pick="'+r.pick+'" aria-pressed="'+selected2027[side].has(r.pick)+'"'+(!permitted2027(r)?' disabled':'')+'><strong>#'+r.pick+'</strong><span>R'+r.round+(r.comp?' · Comp':r.original!==r.team?' · via '+esc(r.original):'')+'</span></button>').join('')+'</div><p class="inventory-summary">'+selected2027[side].size+' selected to send'+(!rows.length?' · Select a franchise':'')+'</p>';
+    const base=rows.filter(r=>!r.comp).length,comp=rows.length-base,chart=$('builderChart').value,selected=rows.filter(r=>selected2027[side].has(r.pick)),stat=capitalTotal(selected,chart);
+    $('board'+side).innerHTML='<p class="inventory-head">'+esc(displayTeam(team))+' sends · '+base+' listed pick'+(base===1?'':'s')+(comp?' + '+comp+' projected comp':'')+'</p><div class="inventory-picks">'+rows.map(r=>'<button type="button" class="inventory-pick" data-pick="'+r.pick+'" aria-pressed="'+selected2027[side].has(r.pick)+'"'+(!permitted2027(r)?' disabled':'')+'><strong>#'+r.pick+'</strong><span>R'+r.round+(r.comp?' · Comp':r.original!==r.team?' · via '+esc(r.original):'')+'</span><span class="inventory-value">'+(chartPoint(chart,r.pick)===null?'Not rated':formatPoints(chartPoint(chart,r.pick))+' pts')+'</span></button>').join('')+'</div><p class="inventory-summary">'+selected2027[side].size+' selected to send · '+formatPoints(stat.points)+' rated pts'+(stat.missing?' · '+stat.missing+' unrated':'')+(!rows.length?' · Select a franchise':'')+'</p>';
   }
 }
 function readProjectedProposal(){
@@ -392,6 +418,10 @@ const displayTeam=t=>t==='A'?'Team A':t==='B'?'Team B':teamName(t);
 const modelNames={johnson:'Jimmy Johnson',hill:'Rich Hill'};
 const modelLens={johnson:'Traditional market',hill:'Modern market'};
 const FAIR_TOLERANCE=0.05;
+const fairLabel=()=> (100*fairTolerance).toLocaleString('en-US',{maximumFractionDigits:1})+'%';
+function setFairBand(value){const n=Number(value);fairTolerance=[0,.025,.05,.075,.1].includes(n)?n:FAIR_TOLERANCE;$('fairBand').value=$('suggestFairBand').value=String(fairTolerance);refresh(true)}
+function chartPoint(key,pick){const v=DATA.charts[key]?.[String(pick)];return Number.isFinite(v)&&v>0?v:null}
+function balanceTrack(a,b,left,right){const sum=a+b;if(!(sum>0))return '';const share=100*a/sum;return '<div class="value-balance"><div class="balance-label"><span>'+esc(left)+' <strong>'+formatPoints(a)+'</strong></span><span><strong>'+formatPoints(b)+'</strong> '+esc(right)+'</span></div><div class="value-track" role="img" aria-label="'+esc(left+' receives '+formatPoints(a)+' points; '+right+' receives '+formatPoints(b)+' points')+'"><span style="width:'+share+'%"></span></div></div>'}
 function chartRating(p,key){
   if(p.review)return {reason:'Incomplete pick history'};
   if(hasFuture(p))return {reason:'Future pick included — slot unknown at trade time'};
@@ -400,7 +430,7 @@ function chartRating(p,key){
   if(values.some(side=>side.some(v=>!Number.isFinite(v)||v<=0)))return {reason:'Pick not covered by this chart'};
   const totals=values.map(v=>v.reduce((a,b)=>a+b,0));
   const gap=Math.abs(totals[0]-totals[1])/Math.max(...totals);
-  return {totals,gap,winner:gap<=FAIR_TOLERANCE+1e-12?null:totals[0]>totals[1]?0:1};
+  return {totals,gap,winner:gap<=fairTolerance+1e-12?null:totals[0]>totals[1]?0:1};
 }
 function chartMarkup(p,s,left){
   if(!s.ratings||!s.models?.length)return '';
@@ -410,13 +440,95 @@ function chartMarkup(p,s,left){
     if(r.reason)return '<div class="model-rating"><span class="model-name">'+modelNames[k]+'</span><span class="rating-note">'+esc(r.reason)+'</span></div>';
     const verdict=r.winner===null?'Fair trade':'Advantage '+displayTeam(p.sides[r.winner].team);
     const fmt=n=>Number(n.toFixed(2)).toLocaleString('en-US',{maximumFractionDigits:2});
-    return '<div class="model-rating" title="'+esc(p.sides[left].team+' '+fmt(r.totals[left])+' pts; '+p.sides[1-left].team+' '+fmt(r.totals[1-left])+' pts; gap '+(100*r.gap).toFixed(1)+'% of larger package')+'"><span class="model-name">'+modelNames[k]+'</span><strong class="'+(r.winner===null?'rating-fair':'rating-advantage')+'">'+esc(verdict)+'</strong><span class="rating-note">'+(100*r.gap).toFixed(1)+'% gap</span></div>';
+    return '<div class="model-rating" title="'+esc(p.sides[left].team+' '+fmt(r.totals[left])+' pts; '+p.sides[1-left].team+' '+fmt(r.totals[1-left])+' pts; gap '+(100*r.gap).toFixed(1)+'% of larger package')+'"><span class="model-name">'+modelNames[k]+'</span><strong class="'+(r.winner===null?'rating-fair':'rating-advantage')+'">'+esc(verdict)+'</strong><span class="rating-note">'+(100*r.gap).toFixed(1)+'% gap</span>'+balanceTrack(r.totals[left],r.totals[1-left],p.sides[left].team,p.sides[1-left].team)+'</div>';
   }).join('')+'</div>';
 }
 function formatPoints(n){return Number(n.toFixed(2)).toLocaleString('en-US',{maximumFractionDigits:2})}
 // Suggestions are constrained to source-listed 2027 capital, not modeled acceptance.
 const SUGGEST_MAX_GAP=.10, SUGGEST_MAX_SIDE=4, SUGGEST_MAX_TOTAL=6, SUGGEST_PER_TARGET=3;
 function eligibleBoard(comp){return DATA.draftBoard.picks.filter(r=>comp||!r.comp)}
+// Draft capital: only the same provisional inventory used by the recommender.
+function capitalTotal(rows,key){
+  let points=0,missing=0;for(const row of rows){const v=chartPoint(key,row.pick);if(v===null)missing++;else points+=v}
+  return {points,missing,count:rows.length,rated:rows.length-missing};
+}
+function capitalRank(rows,key){
+  const stats=franchises.map(team=>({team,...capitalTotal(rows.filter(r=>r.team===team),key)}));
+  stats.sort((a,b)=>b.points-a.points||teamName(a.team).localeCompare(teamName(b.team)));
+  return stats.map((r,i)=>({...r,rank:1+stats.filter(s=>s.points>r.points+1e-10).length}));
+}
+function capitalPointButton(r,key,max,selectedTeam){
+  const v=chartPoint(key,r.pick),highlight=selectedTeam&&selectedTeam===r.team;
+  const extra=r.comp?'Projected comp':r.original!==r.team?'Via '+r.original:'Original pick';
+  return '<button type="button" class="capital-pick'+(highlight?' highlighted':'')+(capitalPick===r.pick?' active':'')+'" data-capital-pick="'+r.pick+'" aria-pressed="'+(capitalPick===r.pick)+'" title="'+esc(teamName(r.team)+' · '+extra)+'"><span class="cap-pick-slot">#'+r.pick+'</span><span class="cap-pick-team">'+logoMarkup({franchise:r.team})+'<span>'+esc(r.team)+'</span></span><span class="cap-pick-value">'+(v===null?'—':formatPoints(v))+'</span><span class="cap-pick-meter" aria-hidden="true"><span style="width:'+(v===null||!max?0:100*v/max)+'%"></span></span></button>';
+}
+function capitalPickDetail(rows,key){
+ const r=rows.find(x=>x.pick===capitalPick);
+ $('capitalDetail').hidden=!r;
+ if(!r){$('capitalDetail').innerHTML='';return}
+ const values=Object.keys(modelNames).map(k=>'<span class="cap-model-value"><small>'+modelNames[k]+'</small><strong>'+(chartPoint(k,r.pick)===null?'Not rated':formatPoints(chartPoint(k,r.pick))+' pts')+'</strong></span>').join('');
+ $('capitalDetail').innerHTML='<div class="cap-detail-head"><div><div class="cap-detail-identity">'+logoMarkup({franchise:r.team})+'<h3>#'+r.pick+' · '+esc(teamName(r.team))+'</h3></div><p class="hint">Round '+r.round+' · '+(r.comp?'Projected compensatory pick':r.original!==r.team?'Originally '+esc(teamName(r.original)):'Original selection')+'</p></div><div class="cap-detail-actions"><button type="button" class="cap-primary" data-capital-action="suggest">Suggest trades</button><button type="button" data-capital-action="history">Explore historical trades</button><button type="button" data-capital-action="close" aria-label="Close pick details">×</button></div></div><div class="cap-model-values">'+values+'</div><div class="cap-recent-title">Last three selections at this overall pick</div><div class="recent-list">'+recentMarkup(r.pick,false)+'</div>';
+}
+function selectCapitalPick(n){
+ if(!eligibleBoard($('capitalComp').checked).some(r=>r.pick===n))return;
+ capitalPick=n;renderCapital();
+ $('capitalDetail').scrollIntoView({block:'nearest',behavior:'auto'});
+}
+function capitalAction(action){
+ if(action==='close'){capitalPick=null;renderCapital();return}
+ const r=eligibleBoard($('capitalComp').checked).find(x=>x.pick===capitalPick);
+ if(!r)return;
+ if(action==='history'){
+  $('pick').value=String(r.pick);$('near').value='0';$('team').value='';$('direction').value='all';$('future').value='include';$('yearFrom').value=DATA.meta.tradeFrom;$('yearTo').value=DATA.meta.tradeThrough;$('evidence').value='screened';$('showReview').checked=false;$('showPlayers').checked=true;involve='all';$('standalone').setAttribute('aria-pressed','false');$('involvement').setAttribute('aria-pressed','true');choose('pick');
+ }else if(action==='suggest'){
+  $('suggestTeam').value=r.team;$('suggestChart').value=$('capitalChart').value;$('suggestComp').checked=!!r.comp;$('suggestPick').value=String(r.pick);suggestionFilter='all';syncSuggestionPicks();choose('suggest');
+ }
+}
+function capitalCurveMarkup(key,rows){
+ const colors={johnson:'#315d76',hill:'#20704a',otc:'#8b5427',harvard:'#775496'};
+ const keys=Object.keys(modelNames),maxPick=Math.max(...rows.map(r=>r.pick),1),w=720,h=218,x0=54,y0=14,pw=w-x0-18,ph=h-y0-38;
+ const x=n=>x0+(n-1)/Math.max(1,maxPick-1)*pw,y=percent=>y0+(1-percent/100)*ph;
+ const labels=[0,25,50,75,100].map(v=>'<line x1="'+x0+'" x2="'+(w-18)+'" y1="'+y(v)+'" y2="'+y(v)+'" class="curve-grid"/><text x="'+(x0-8)+'" y="'+(y(v)+4)+'" text-anchor="end">'+v+'%</text>').join('');
+ const ticks=[1,32,64,96,128,160,192,224,256].filter(n=>n<=maxPick).map(n=>'<text x="'+x(n)+'" y="'+(h-12)+'" text-anchor="middle">'+n+'</text>').join('');
+ const paths=keys.map(k=>{
+  const base=chartPoint(k,1);if(!base)return '';
+  let line='',continuing=false;
+  for(let i=1;i<=maxPick;i++){const v=chartPoint(k,i);if(v===null){continuing=false;continue}line+=(continuing?'L':'M')+x(i).toFixed(2)+' '+y(100*v/base).toFixed(2)+' ';continuing=true}
+  return '<path d="'+line+'" fill="none" stroke="'+colors[k]+'" stroke-width="'+(k===key?3:2)+'" stroke-linejoin="round" vector-effect="non-scaling-stroke"'+(k!==key?' stroke-dasharray="6 3"':'')+'/>';
+ }).join('');
+ const active=rows.find(r=>r.pick===capitalPick),marker=active&&keys.map(k=>{const v=chartPoint(k,active.pick),base=chartPoint(k,1);return v!==null&&base?'<circle cx="'+x(active.pick)+'" cy="'+y(100*v/base)+'" r="4" fill="'+colors[k]+'" stroke="white" stroke-width="1.5"/>':''}).join('');
+ return '<p class="hint curve-note">Each chart is normalized to its own #1 pick (100%). Curves show relative value, not interchangeable point scales. Lines stop where chart coverage ends.</p><div class="curve-legend">'+keys.map(k=>'<span><i style="background:'+colors[k]+'"></i>'+modelNames[k]+(k===key?' (selected)':'')+'</span>').join('')+'</div><div class="curve-scroll"><svg class="curve-svg" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Draft pick value by overall slot, expressed as percentage of each model’s first overall pick.">'+labels+ticks+paths+(marker||'')+'</svg></div><div class="curve-axis">Overall pick</div>';
+}
+function renderCapital(){
+ const key=$('capitalChart').value,rows=eligibleBoard($('capitalComp').checked),m=DATA.draftBoard.meta;
+ if(capitalView==='team'&&!$('capitalTeam').value)$('capitalTeam').value='SEA';const team=$('capitalTeam').value;
+ if(!DATA.charts[key])return;
+ const total=capitalTotal(rows,key),ranking=capitalRank(rows,key),stat=team?ranking.find(r=>r.team===team):null;
+ const focus=stat||total,scope=stat?teamName(team):'All teams',rankLabel=stat?'#'+stat.rank:'32 teams';
+ const showTeam=capitalView!=='rank';
+ $('capitalTeam').disabled=!showTeam;$('capitalAllTeams').disabled=capitalView==='team';$('capitalTeamLabel').textContent=capitalView==='team'?'Team':'Highlight team';
+ for(const [id,v] of [['capitalBoardView','board'],['capitalTeamView','team'],['capitalRankView','rank']])$(id).setAttribute('aria-pressed',String(capitalView===v));
+ $('capitalCompLabel').hidden=!DATA.draftBoard.picks.some(r=>r.comp);
+ $('capitalSource').innerHTML='2027 provisional slots and ownership · <a href="'+esc(m.url)+'" target="_blank" rel="noopener">'+esc(m.source)+'</a> updated '+esc(m.sourceUpdated)+' · '+(DATA.draftBoard.picks.some(r=>r.comp)?'Compensatory picks projected, not awarded.':'Base selections only; projected slot numbers retain gaps.')+' Ownership and order may change.';
+ $('capitalTitle').textContent=capitalView==='board'?'2027 draft board':capitalView==='team'?'2027 draft capital by team':'2027 draft capital rankings';
+ $('capitalSummary').textContent=modelNames[key]+' · '+rows.length+' listed picks · '+(total.missing?total.missing+' slots not rated':'All listed picks rated');
+ const stats=capitalView==='rank'?total:focus,sScope=capitalView==='rank'?'League total':scope;
+ $('capitalStats').innerHTML='<div class="cap-stat"><span>'+esc(sScope)+'</span><strong>'+formatPoints(stats.points)+'</strong><small>'+(stats.missing?'Rated subtotal':'Total chart points')+'</small></div><div class="cap-stat"><span>Listed picks</span><strong>'+stats.count+'</strong><small>'+stats.rated+' rated'+(stats.missing?' · '+stats.missing+' not rated':'')+'</small></div><div class="cap-stat"><span>'+(stat&&capitalView!=='rank'?'League rank':'Franchises')+'</span><strong>'+(stat&&capitalView!=='rank'?rankLabel:'32')+'</strong><small>'+(total.missing?'By covered points only':'By '+modelNames[key]+' points')+'</small></div>';
+ const missing=total.missing?'<p class="cap-warning">Some listed picks are outside '+modelNames[key]+' chart coverage. Totals and ranks use rated points only; missing values are not treated as zero or estimated.</p>':'';
+ if(capitalView==='board'){
+  const columns=Array.from({length:7},(_,i)=>{const rnd=i+1,roundRows=rows.filter(r=>r.round===rnd),max=Math.max(0,...roundRows.map(r=>chartPoint(key,r.pick)||0));return '<section class="cap-round"><h3>Round '+rnd+' <small>'+roundRows.length+'</small></h3><div class="cap-round-label"><span>Pick</span><span>Team</span><span>Pts</span></div>'+roundRows.map(r=>capitalPointButton(r,key,max,team)).join('')+'</section>'}).join('');
+  $('capitalContent').innerHTML='<div class="cap-board-note"><span>Choose any pick for trades and recent selections.</span><span>Bars scaled to highest value within each round; — = unrated.</span></div>'+missing+'<div class="capital-board">'+columns+'</div>';
+ }else if(capitalView==='team'){
+  const owned=rows.filter(r=>r.team===team),max=Math.max(0,...owned.map(r=>chartPoint(key,r.pick)||0));
+  const groups=Array.from({length:7},(_,i)=>{const round=i+1,rr=owned.filter(r=>r.round===round),rt=capitalTotal(rr,key);return '<section class="cap-team-round"><h3>Round '+round+' <small>'+rr.length+' pick'+(rr.length===1?'':'s')+' · '+formatPoints(rt.points)+' rated pts</small></h3>'+(rr.length?rr.map(r=>capitalPointButton(r,key,max,team)).join(''):'<div class="cap-no-pick">No listed picks</div>')+'</section>'}).join('');
+  $('capitalContent').innerHTML=missing+'<div class="cap-team-title">'+logoMarkup({franchise:team})+'<h3>'+esc(teamName(team))+'</h3></div><p class="hint">Click a pick to view details. Bars scaled to this team’s highest rated pick.</p><div class="cap-team-board">'+groups+'</div>';
+ }else{
+  const top=ranking[0]?.points||1;
+  $('capitalContent').innerHTML=missing+'<div class="cap-rank-wrap"><table class="cap-rank-table"><thead><tr><th scope="col">Rank</th><th scope="col">Team</th><th scope="col">Picks</th><th scope="col">Rated / listed</th><th scope="col">Rated value</th></tr></thead><tbody>'+ranking.map(r=>'<tr'+(r.team===team?' class="rank-highlight"':'')+'><td>'+r.rank+'</td><td><button type="button" class="cap-rank-team" data-capital-team="'+esc(r.team)+'">'+logoMarkup({franchise:r.team})+'<span>'+esc(teamName(r.team))+'</span></button></td><td>'+r.count+'</td><td>'+r.rated+' / '+r.count+'</td><td><strong>'+formatPoints(r.points)+'</strong><div class="cap-rank-meter" aria-hidden="true"><span style="width:'+100*r.points/top+'%"></span></div></td></tr>').join('')+'</tbody></table></div><p class="hint">Ranked by rated chart points; equal point totals share the same rank. Select a team to view its holdings.</p>';
+ }
+ capitalPickDetail(rows,key);$('capitalCurve').innerHTML=capitalCurveMarkup(key,rows);
+}
+
 function suggestionArgs(){return {team:$('suggestTeam').value,pick:Number($('suggestPick').value),chart:$('suggestChart').value,range:Number($('suggestRange').value),direction:suggestionDirection,comp:$('suggestComp').checked}}
 function syncSuggestionPicks(){
   const a=suggestionArgs(),table=DATA.charts[a.chart],rows=eligibleBoard(a.comp).filter(r=>r.team===a.team);
@@ -434,7 +546,7 @@ function anchoredPackages(board,anchor,table){
   }
   walk([anchor],table[anchor.pick],0);return out;
 }
-function suggestionVerdict(send,receive,gap){return gap<=FAIR_TOLERANCE+1e-12?'fair':receive>send?'favor':'cost'}
+function suggestionVerdict(send,receive,gap){return gap<=fairTolerance+1e-12?'fair':receive>send?'favor':'cost'}
 function suggestionProposal(c){
   const assets=rows=>rows.map(r=>({pick:r.pick,year:0,round:r.round,comp:r.comp}));
   return {...makeProposal(c.team,c.partner,assets(c.receive),assets(c.send)),moveMatch:'near'};
@@ -482,7 +594,7 @@ function suggestionCard(c,index){
   const side=(rows,total,heading)=>'<div><h3>'+heading+'</h3><div class="suggest-picklist">'+rows.map(r=>'<div class="suggest-asset"><span><strong>#'+r.pick+'</strong> <small>R'+r.round+(r.comp?' · Comp':'')+'</small></span><small>'+formatPoints(table[r.pick])+'</small></div>').join('')+'</div><div class="suggest-total">'+formatPoints(total)+' pts</div></div>';
   const best=c.history[0],historyText=c.history.length?'<strong>'+c.history.length+' nearby, same-size historical trade'+(c.history.length===1?'':'s')+'</strong><span>'+best.p.year+' '+esc(best.p.sides[best.left].team)+' sent '+esc(best.p.sides[1-best.left].assets.map(a=>label(a,best.p.year)).join(', '))+' → received '+esc(best.p.sides[best.left].assets.map(a=>label(a,best.p.year)).join(', '))+'</span>':'<strong>No same-size historical match</strong><span>Chart-based option only</span>';
   const verdict=c.verdict==='fair'?'Fair trade':c.verdict==='favor'?'Favors '+c.team:'Favors '+c.partner;
-  return '<article class="suggest-card" data-suggestion="'+index+'"><div class="suggest-head"><div class="suggest-opponent">'+logoMarkup(op)+'<strong>'+esc(teamName(c.partner))+'</strong></div><span class="suggest-move direction-'+(up?'up':'down')+'">'+(up?'↑ Up ':'↓ Back ')+slots+' · #'+c.target+'</span></div><div class="suggest-exchange">'+side(c.send,c.sendTotal,'You send')+'<div class="suggest-center" aria-hidden="true">⇄</div>'+side(c.receive,c.receiveTotal,'You receive')+'</div><div class="suggest-equity"><div class="suggest-equity-line"><strong class="'+(c.verdict==='cost'?'direction-down':'direction-up')+'">'+esc(verdict)+'</strong><span>'+formatPoints(Math.abs(c.sendTotal-c.receiveTotal))+' pts · '+(100*c.gap).toFixed(1)+'% gap</span></div><div class="suggest-equity-track" role="img" aria-label="'+esc(c.team+' receives '+formatPoints(c.receiveTotal)+' points; '+c.partner+' receives '+formatPoints(c.sendTotal)+' points')+'"><span style="width:'+100*c.receiveTotal/(c.receiveTotal+c.sendTotal)+'%"></span></div></div><div class="suggest-foot"><div class="suggest-reference">'+historyText+'</div><button class="suggest-check" type="button" data-evaluate="'+index+'">Evaluate trade</button></div></article>';
+  return '<article class="suggest-card" data-suggestion="'+index+'"><div class="suggest-head"><div class="suggest-opponent">'+logoMarkup(op)+'<strong>'+esc(teamName(c.partner))+'</strong></div><span class="suggest-move direction-'+(up?'up':'down')+'">'+(up?'↑ Up ':'↓ Back ')+slots+' · #'+c.target+'</span></div><div class="suggest-exchange">'+side(c.send,c.sendTotal,'You send')+'<div class="suggest-center" aria-hidden="true">⇄</div>'+side(c.receive,c.receiveTotal,'You receive')+'</div><div class="suggest-equity"><div class="suggest-equity-line"><strong class="'+(c.verdict==='cost'?'direction-down':'direction-up')+'">'+esc(verdict)+'</strong><span>'+formatPoints(Math.abs(c.sendTotal-c.receiveTotal))+' pts · '+(100*c.gap).toFixed(1)+'% gap</span></div>'+balanceTrack(c.receiveTotal,c.sendTotal,c.team,c.partner)+'</div><div class="suggest-foot"><div class="suggest-reference">'+historyText+'</div><button class="suggest-check" type="button" data-evaluate="'+index+'">Evaluate trade</button></div></article>';
 }
 function renderSuggestions(){
   const a=suggestionArgs();
@@ -503,7 +615,7 @@ function refreshSuggestions(){
 }
 function evaluateSuggestion(index){
   const c=suggestionVisible[index];if(!c)return;
-  builderMode='projected';$('builderTeamA').value=c.team;$('builderTeamB').value=c.partner;
+  builderMode='projected';$('builderChart').value=c.chart;$('builderTeamA').value=c.team;$('builderTeamB').value=c.partner;
   $('includeComp2027').checked=[...c.send,...c.receive].some(r=>r.comp);
   selected2027.A.clear();selected2027.B.clear();
   c.send.forEach(r=>selected2027.A.add(r.pick));c.receive.forEach(r=>selected2027.B.add(r.pick));
@@ -519,14 +631,14 @@ function renderBuilder(s){
   const q=s.proposal;
   if(q.error){$('builderResult').innerHTML='<h2>Proposed trade</h2><p class="hint'+(q.pending?'':' error')+'">'+esc(q.error)+'</p>';return;}
   const p=q.p,l=p.sides[0],r=p.sides[1];
-  const side=x=>'<div><div class="builder-receives">'+logoMarkup(x)+esc(displayTeam(x.team))+' receives</div><div class="builder-picks">'+x.assets.map(a=>'<span class="builder-pick'+(current(a)?'':' future')+'">'+esc(label(a,p.year))+(a.comp?' · projected comp':'')+'</span>').join('')+'</div></div>';
+  const displayChart=$('builderChart').value;const side=x=>'<div><div class="builder-receives">'+logoMarkup(x)+esc(displayTeam(x.team))+' receives</div><div class="builder-picks">'+x.assets.map(a=>'<span class="builder-pick'+(current(a)?'':' future')+'">'+esc(label(a,p.year))+(a.comp?' · projected comp':'')+'<small>'+(!current(a)?'Future · unknown slot':chartPoint(displayChart,a.pick)===null?'Not rated':formatPoints(chartPoint(displayChart,a.pick))+' pts')+'</small></span>').join('')+'</div></div>';
   let matrix='';
   if(s.ratings&&s.models.length){
     matrix='<div class="builder-matrix"><div class="builder-cell matrix-header">Chart</div><div class="builder-cell matrix-header number">'+esc(l.team)+'</div><div class="builder-cell matrix-header number">'+esc(r.team)+'</div><div class="builder-cell matrix-header builder-verdict">Evaluation</div>'+s.models.map(k=>{
       const v=chartRating(p,k),n='<div class="builder-cell model-name">'+modelNames[k]+'<span class="rating-note">'+modelLens[k]+'</span></div>';
       if(v.reason)return n+'<div class="builder-cell unsupported">'+esc(v.reason)+'</div>';
-      return n+'<div class="builder-cell number">'+formatPoints(v.totals[0])+'</div><div class="builder-cell number">'+formatPoints(v.totals[1])+'</div><div class="builder-cell builder-verdict"><strong class="'+(v.winner===null?'rating-fair':'rating-advantage')+'">'+esc(v.winner===null?'Fair trade':'Advantage '+displayTeam(p.sides[v.winner].team))+'</strong><span class="rating-note">'+(100*v.gap).toFixed(1)+'% gap</span></div>';
-    }).join('')+'</div><p class="hint">Each chart uses its own point scale. Fair = gap ≤5% of the larger package. Higher chart value is not a prediction of acceptance or player outcomes.</p>';
+      return n+'<div class="builder-cell number">'+formatPoints(v.totals[0])+'</div><div class="builder-cell number">'+formatPoints(v.totals[1])+'</div><div class="builder-cell builder-verdict"><strong class="'+(v.winner===null?'rating-fair':'rating-advantage')+'">'+esc(v.winner===null?'Fair trade':'Advantage '+displayTeam(p.sides[v.winner].team))+'</strong><span class="rating-note">'+(100*v.gap).toFixed(1)+'% gap</span></div><div class="builder-balance">'+balanceTrack(v.totals[0],v.totals[1],l.team,r.team)+'</div>';
+    }).join('')+'</div><p class="hint">Each chart uses its own point scale. Fair = gap ≤'+fairLabel()+' of the larger package. Higher chart value is not a prediction of acceptance or player outcomes.</p>';
   }else matrix='<p class="hint">Enable trade value ratings and select at least one chart to compare the packages.</p>';
   $('builderResult').innerHTML='<h2>Proposed trade</h2><div class="builder-exchange">'+side(l)+'<div class="builder-vs" aria-hidden="true">⇄</div>'+side(r)+'</div>'+matrix+(!q.comparable?'<p class="hint">Historical move matching requires at least one current-year pick on each side. Use Explore a pick for current/future-only exchanges.</p>':'');
 }
@@ -570,6 +682,7 @@ function render(s){
 }
 function refresh(resetPage=false){
   if(mode==='suggest'){refreshSuggestions();return;}
+  if(mode==='capital'){renderCapital();return;}
   const s=getState();if(resetPage)page=1;
   const err=s.mode==='pick'&&s.pick!==null&&!valid(s.pick)?'Enter a whole pick number between 1 and '+DATA.meta.maxPick+'.':s.mode==='move'&&(!valid(s.from)||!valid(s.to)||s.from===s.to)?'Enter two different whole pick numbers between 1 and '+DATA.meta.maxPick+'.':s.start>s.end?'The start year must be no later than the end year.':s.mode==='builder'&&s.proposal.error&&!s.proposal.pending?s.proposal.error:'';
   $('inputError').textContent=err;$('inputError').hidden=!err;
@@ -586,11 +699,22 @@ function refresh(resetPage=false){
   results=err?[]:query(s);render(s);
 }
 function reset(){
+  capitalView='board';capitalPick=null;$('capitalTeam').value='SEA';$('capitalChart').value=$('builderChart').value='hill';$('capitalComp').checked=false;fairTolerance=FAIR_TOLERANCE;$('fairBand').value=$('suggestFairBand').value=String(fairTolerance);
   $('suggestTeam').value='SEA';$('suggestChart').value='hill';$('suggestRange').value='15';$('suggestSort').value='value';$('suggestComp').checked=false;$('suggestPick').value='';suggestionDirection='up';suggestionFilter='all';syncSuggestionPicks();
   builderMode='manual';selected2027.A.clear();selected2027.B.clear();$('includeComp2027').checked=false;$('builderTeamA').value='A';$('builderTeamB').value='B';$('builderPicksA').value='32';$('builderPicksB').value='48, 80';$('builderMatch').value='near';
   for(const k of Object.keys(modelNames))$('model'+k[0].toUpperCase()+k.slice(1)).checked=true;
   $('showRatings').checked=true;$('teamOrder').value='year';$('browseYear').value=DATA.meta.tradeThrough;$('historyTeam').value=franchises.includes('SEA')?'SEA':franchises[0];$('pick').value=38;$('near').value=0;$('fromPick').value=52;$('toPick').value=35;$('yearFrom').value=DATA.meta.tradeFrom;$('yearTo').value=DATA.meta.tradeThrough;$('team').value='';$('direction').value='all';$('future').value='include';$('evidence').value='screened';$('showPlayers').checked=false;$('showReview').checked=false;$('researchOptions').open=false;$('sort').value='match';involve='all';moveMatch='near';$('standalone').setAttribute('aria-pressed','false');$('involvement').setAttribute('aria-pressed','true');$('exactMove').setAttribute('aria-pressed','false');$('nearMove').setAttribute('aria-pressed','true');choose('pick');
 }
+for(const id of ['capitalChart','builderChart'])for(const k of Object.keys(modelNames))$(id).add(new Option(modelNames[k],k));
+$('capitalTab').onclick=()=>choose('capital');
+for(const [id,v] of [['capitalBoardView','board'],['capitalTeamView','team'],['capitalRankView','rank']])$(id).onclick=()=>{capitalView=v;capitalPick=null;if(v==='team'&&!$('capitalTeam').value)$('capitalTeam').value='SEA';renderCapital()};
+$('capitalChart').addEventListener('change',renderCapital);
+$('capitalTeam').addEventListener('change',()=>{capitalPick=null;renderCapital()});
+$('capitalComp').addEventListener('change',()=>{capitalPick=null;renderCapital()});
+$('capitalContent').addEventListener('click',e=>{const p=e.target.closest('button[data-capital-pick]'),t=e.target.closest('button[data-capital-team]');if(p)selectCapitalPick(Number(p.dataset.capitalPick));else if(t){$('capitalTeam').value=t.dataset.capitalTeam;capitalView='team';capitalPick=null;renderCapital()}});
+$('capitalDetail').addEventListener('click',e=>{const b=e.target.closest('button[data-capital-action]');if(b)capitalAction(b.dataset.capitalAction)});
+for(const id of ['fairBand','suggestFairBand'])$(id).addEventListener('change',()=>setFairBand($(id).value));
+$('builderChart').addEventListener('change',()=>refresh(true));
 $('suggestTab').onclick=()=>choose('suggest');
 for(const id of ['suggestTeam','suggestChart','suggestComp'])$(id).addEventListener('change',()=>{syncSuggestionPicks();refreshSuggestions()});
 for(const id of ['suggestPick','suggestRange'])$(id).addEventListener('change',refreshSuggestions);
