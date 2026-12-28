@@ -25,7 +25,7 @@
 
 .builder-mode{flex-basis:100%;width:100%}.board-notice{width:100%;padding:10px 12px;border:1px solid var(--border,#cfcfc5);border-radius:8px;background:var(--paper,#f8f6ee)}.board-notice p{margin:0 0 8px}.board-notice a{color:inherit;text-decoration:underline}.inventory{margin-top:10px}.inventory-head{font-size:13px;font-weight:650;margin:0 0 8px}.inventory-picks{display:flex;flex-wrap:wrap;gap:7px}.inventory-pick{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:65px;padding:7px 10px;border:1px solid #c4ccc5;border-radius:7px;background:#fff;color:#224636;cursor:pointer;text-align:left}.inventory-pick span{font-size:11px;font-weight:400}.inventory-pick[aria-pressed="true"]{background:#255543;border-color:#255543;color:#fff}.inventory-pick:disabled{cursor:not-allowed;opacity:.47;background:#eee}.inventory-summary{margin:9px 0 0;font-size:12px;color:var(--muted,#647067)}.builder-side [hidden],.board-notice[hidden],.inventory[hidden],#manualHint[hidden]{display:none!important}
 
-.suggest-grid{display:grid;grid-template-columns:1.35fr 1.25fr 1fr 1.08fr;gap:12px}.suggest-lower{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-top:15px;flex-wrap:wrap}.suggest-lower .field{flex:0 1 340px}.stackfield .mode-group,.suggest-lower .mode-group{flex:0 0 auto;min-height:42px}.suggest-source{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line)}.suggest-source a{color:var(--green)}
+.suggest-grid{display:grid;grid-template-columns:1.35fr 1.25fr 1fr;gap:12px}.suggest-lower{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-top:15px;flex-wrap:wrap}.suggest-lower .field{flex:0 1 340px}.stackfield .mode-group,.suggest-lower .mode-group{flex:0 0 auto;min-height:42px}.suggest-source{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line)}.suggest-source a{color:var(--green)}
 .suggest-filter{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 14px}.suggest-filter button{background:transparent;border:1px solid var(--line);color:var(--muted);font-size:13px;font-weight:700;padding:6px 12px;border-radius:7px}.suggest-filter button[aria-pressed="true"]{background:var(--green);color:white;border-color:var(--green)}
 .suggest-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}.suggest-card{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}.suggest-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 15px;border-bottom:1px solid var(--line)}.suggest-opponent{display:flex;align-items:center;gap:7px;min-width:0;font-size:14px}.suggest-move{font-weight:700;font-size:12px;text-align:right;white-space:nowrap}.suggest-exchange{padding:13px 15px;display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);gap:8px}.suggest-exchange h3{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.045em;margin:0 0 8px}.suggest-picklist{display:flex;flex-direction:column;gap:5px}.suggest-asset{display:flex;align-items:baseline;justify-content:space-between;gap:6px;padding:6px 8px;background:#f4f5ef;border-radius:5px;line-height:1.25}.suggest-asset strong{font-variant-numeric:tabular-nums}.suggest-asset small{color:var(--muted);font-size:11px}.suggest-total{border-top:1px solid var(--line);margin-top:9px;padding-top:7px;font-size:14px;font-weight:800;color:var(--green);font-variant-numeric:tabular-nums}.suggest-center{align-self:center;text-align:center;color:var(--muted)}.suggest-equity{padding:0 15px 12px}.suggest-equity-line{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:12px}.suggest-equity-track{height:5px;background:#c6cec5;border-radius:4px;overflow:hidden;margin:6px 0 0;position:relative}.suggest-equity-track span{display:block;height:100%;background:#35654f}.suggest-equity-track::after{content:"";position:absolute;left:50%;top:0;height:100%;width:1px;background:#fff}.suggest-foot{padding:10px 15px;background:#edf1e9;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.suggest-reference{font-size:12px;flex:1 1 180px;line-height:1.4}.suggest-reference strong{display:block;color:var(--green);font-size:12px}.suggest-check{border:1px solid var(--line);background:var(--card);border-radius:6px;color:var(--green);font-size:12px;font-weight:700;padding:7px 10px}.suggest-results .empty{grid-column:1/-1}.suggest-results>.hint{margin-top:14px;color:var(--muted)}#otherControls[hidden],#suggestControls[hidden],#historicalResults[hidden],#suggestResult[hidden]{display:none!important}
 @media(max-width:850px){.suggest-grid{grid-template-columns:1fr 1fr}.suggest-cards{grid-template-columns:1fr}.suggest-head,.suggest-exchange,.suggest-equity,.suggest-foot{padding-left:12px;padding-right:12px}.suggest-lower{gap:12px}.suggest-lower .field{flex:1 1 100%}.suggest-lower .mode-group button{flex:1}.suggest-opponent{font-size:13px}.suggest-asset{padding:6px}.suggest-exchange{grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr);gap:6px}}
@@ -36,6 +36,7 @@
 @media(max-width:720px){.capital-controls{grid-template-columns:1fr 1fr}.capital-controls>.field:first-child{grid-column:1/-1}.capital-board{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.capital-stats{gap:5px}.cap-stat{padding:10px 8px}.cap-stat span,.cap-stat small{font-size:10px}.cap-team-board{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.cap-detail-identity h3,.cap-team-title h3{font-size:19px}.capital-detail{padding:12px}.cap-rank-table td,.cap-rank-table th{padding:8px 7px;font-size:11px}.cap-rank-team .team-logo{width:20px;height:20px;flex-basis:20px}.cap-rank-team{gap:4px}.cap-rank-team span{min-width:72px}.curve-scroll{overflow-x:auto}.curve-svg{min-width:500px}.fair-field{margin-left:0;flex:1 1 100%}.suggest-settings{justify-content:flex-start}.tabs .tab:last-child{flex-basis:100%}}
 @media(max-width:350px){.capital-board,.cap-team-board{grid-template-columns:1fr}.capital-controls{grid-template-columns:1fr}.capital-stats{grid-template-columns:1fr}.cap-stat strong{font-size:25px}}
 
+ .move-size-label{display:flex;align-items:center;gap:6px;position:relative;min-height:20px}.size-help{border:1px solid var(--line);background:var(--card);border-radius:50%;width:18px;height:18px;padding:0;color:var(--green);font-size:12px;font-weight:800;line-height:16px;cursor:help}.size-tooltip{display:none;position:absolute;top:calc(100% + 3px);right:0;z-index:20;width:min(280px,calc(100vw - 38px));border:1px solid var(--line);background:var(--card);box-shadow:0 6px 20px #18271a25;padding:11px;border-radius:8px;font-size:12px;line-height:1.45;color:var(--ink)}.size-help:hover+.size-tooltip,.size-help:focus-visible+.size-tooltip,.size-help[aria-expanded="true"]+.size-tooltip,.size-tooltip:hover{display:block}.size-tooltip table{width:100%;margin:6px 0;border-collapse:collapse;text-align:left}.size-tooltip th,.size-tooltip td{padding:4px;border-bottom:1px solid var(--line)}.suggest-detail{border-top:1px solid var(--line);background:#f3f5ef}.suggest-detail summary{cursor:pointer;padding:10px 15px;font-size:13px;font-weight:750;color:var(--green);list-style:none;display:flex;align-items:center;gap:8px;justify-content:space-between}.suggest-detail summary::-webkit-details-marker{display:none}.suggest-detail summary::after{content:"＋";font-size:13px}.suggest-detail[open] summary::after{content:"−"}.suggest-detail summary small{margin-left:auto;color:var(--muted);font-weight:500;font-size:11px}.suggest-detail-body{padding:0 12px 12px}.suggest-detail-body h4{font-size:13px;margin:10px 0 5px}.suggest-detail-body h4 small{font-size:10px;color:var(--muted);font-weight:500}.suggest-detail-note{margin:0 0 7px;font-size:11px;color:var(--muted);line-height:1.4}.suggest-table-wrap{overflow-x:auto}.suggest-rating-table{width:100%;border-collapse:collapse;font-size:11px;font-variant-numeric:tabular-nums;text-align:right;background:var(--card);border:1px solid var(--line)}.suggest-rating-table th,.suggest-rating-table td{padding:5px 4px;border-bottom:1px solid var(--line);white-space:nowrap}.suggest-rating-table th:first-child{text-align:left}.suggest-rating-table thead th{font-weight:650;color:var(--muted)}.suggest-history-row{border-bottom:1px solid var(--line);padding:7px 0;font-size:11px;line-height:1.45}.suggest-history-row:last-child{border:0}.suggest-history-name{display:flex;gap:8px;justify-content:space-between}.suggest-history-name small{color:var(--green)}@media(max-width:850px){.size-tooltip{left:0;right:auto}.suggest-detail summary{padding:10px 12px}}@media(min-width:371px) and (max-width:850px){.suggest-grid .field:last-child .size-tooltip{left:0;right:auto}}
 .football-banner{background:#152b24;color:#f3f2ec;text-align:center;font-size:14px;letter-spacing:.12em;font-weight:800;padding:9px 10px;border-bottom:1px solid #152b24}
 .site-nav{background:#f3f2ec;border-bottom:1px solid #182d28;padding:17px 26px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .site-brand{font:700 27px/.92 Georgia,'Times New Roman',serif;letter-spacing:-.095em;color:#182d28;text-decoration:none;white-space:nowrap}
@@ -73,8 +74,7 @@
       <div class="suggest-grid">
         <div class="field"><label for="suggestTeam">Your team</label><select id="suggestTeam"></select></div>
         <div class="field"><label for="suggestPick">Pick to move</label><select id="suggestPick"></select></div>
-        <div class="field"><label for="suggestChart">Value chart</label><select id="suggestChart"><option value="hill">Rich Hill</option><option value="johnson">Jimmy Johnson</option></select></div>
-        <div class="field"><label for="suggestSize">Move size</label><select id="suggestSize"><option value="small">Small</option><option value="medium">Medium</option><option value="big">Big</option></select></div>
+        <div class="field"><div class="move-size-label"><label for="suggestSize">Move size</label><button type="button" class="size-help" id="sizeHelp" aria-label="How move size works" aria-describedby="sizeHelpText" aria-expanded="false">?</button><div class="size-tooltip" id="sizeHelpText" role="tooltip"><strong>Overall picks moved</strong><table><thead><tr><th>Size</th><th>Round 1</th><th>Rounds 2–7</th></tr></thead><tbody><tr><td>Small</td><td>1–5</td><td>1–10</td></tr><tr><td>Medium</td><td>6–15</td><td>11–20</td></tr><tr><td>Big</td><td>16+</td><td>21+</td></tr></tbody></table><span>Based on the round of your outgoing pick. Applies both up and back.</span></div></div><select id="suggestSize"><option value="small">Small</option><option value="medium">Medium</option><option value="big">Big</option></select></div>
       </div>
       <div class="suggest-lower"><div class="field"><span class="field-label">Direction</span><div class="mode-group" role="group" aria-label="Move direction"><button id="suggestUp" type="button" aria-pressed="true">↑ Trade up</button><button id="suggestDown" type="button" aria-pressed="false">↓ Trade back</button></div></div><input type="checkbox" id="suggestComp" hidden disabled></div>
       <div class="suggest-settings"><label for="suggestFairBand">Fair-trade band</label><select id="suggestFairBand"><option value="0">Exact balance</option><option value="0.025">Within 2.5%</option><option value="0.05">Within 5% (default)</option><option value="0.075">Within 7.5%</option><option value="0.1">Within 10%</option></select></div><p class="hint suggest-source" id="suggestSource"></p>
@@ -157,11 +157,11 @@
 </section>
 <section class="builder-result" id="builderResult" aria-label="Proposed trade evaluation" aria-live="polite" hidden></section>
 <section id="suggestResult" class="suggest-results" aria-live="polite" hidden>
-    <div class="result-header"><div><h2 id="suggestTitle">Suggested trades</h2><div class="sub" id="suggestCount"></div></div><div class="sort"><label for="suggestSort">Rank by</label><select id="suggestSort"><option value="value">Closest chart value</option><option value="history">Historical similarity</option></select></div></div>
-    <div class="suggest-filter" aria-label="Chart outcome" role="group"><button id="suggestAll" aria-pressed="true" type="button">All</button><button id="suggestFair" aria-pressed="false" type="button">Fair</button><button id="suggestFavor" aria-pressed="false" type="button">Favors you</button><button id="suggestCost" aria-pressed="false" type="button">Favors partner</button></div>
+    <div class="result-header"><div><h2 id="suggestTitle">Suggested trades</h2><div class="sub" id="suggestCount"></div></div><div class="sort"><label for="suggestSort">Rank by</label><select id="suggestSort"><option value="value">Chart agreement</option><option value="history">Historical similarity</option></select></div></div>
+    <div class="suggest-filter" aria-label="Chart outcome" role="group"><button id="suggestAll" aria-pressed="true" type="button">All</button><button id="suggestFair" aria-pressed="false" type="button">Fair across charts</button><button id="suggestFavor" aria-pressed="false" type="button">Favors you</button><button id="suggestCost" aria-pressed="false" type="button">Favors partner</button><button id="suggestMixed" aria-pressed="false" type="button">Mixed / unrated</button></div>
     <div id="suggestCards" class="suggest-cards"></div>
     <div class="pages" id="suggestMoreWrap" hidden><button type="button" id="suggestMore">Show more trades</button></div>
-    <p class="hint">Suggestions are mathematical options, not reported trades or predictions of acceptance. Up to 4 current-year picks per side, 6 total; within 10% of the larger package's value. At most three ranked packages per target pick. Historical references are nearby actual trades with the same number of picks on each side.</p>
+    <p class="hint">Suggestions are mathematical options, not reported trades or predictions of acceptance. Up to 4 current-year picks per side, 6 total; within 10% on at least one chart. Default ranking prioritizes chart agreement. At most three packages per target; expand any trade to compare each model and nearby actual moves.</p>
   </section>
 <section class="recent-panel" id="recentPanel" aria-label="Recent selections" hidden></section>
 <section id="historicalResults">
@@ -181,7 +181,7 @@
 <p><strong>Trade value ratings:</strong> Jimmy Johnson and Rich Hill point totals are independent comparison benchmarks, not winners, market prices, or player performance grades. Each side's known at-trade pick values are added; a gap within the selected fair-trade band (default 5%; absolute difference divided by the larger total) is labeled Fair trade; otherwise Advantage [team] denotes the side that received more chart points. The adjustable threshold is a presentation convention, not a published chart rule or measured market boundary. Ratings are withheld for all packages with future assets, for flagged incomplete histories, and for a chart where a pick has no positive published value. No retrospective future-slot valuation or discount. Values come from Lee Sharpe's <a href="https://github.com/nflverse/nfldata/blob/master/data/draft_values.csv" target="_blank" rel="noopener noreferrer">nflverse/nfldata compilation</a> of the <a href="https://www.pro-football-reference.com/draft/draft_trade_value.htm" target="_blank" rel="noopener noreferrer">Jimmy Johnson/Mike McCoy chart</a> and <a href="https://www.patspulpit.com/2018/4/21/17256758/2018-nfl-draft-value-chart-rich-hill" target="_blank" rel="noopener noreferrer">Rich Hill chart</a>; compilation not independently audited against all original values. Johnson's zero-valued late picks are treated as unsupported, not worthless. No extrapolation. Additional third-party benchmarks are withheld pending applicable publication permissions.</p>
 <p><strong>Trade evaluator:</strong> select projected holdings or manually enter picks that each side receives; ownership is not confirmed. Results use the same chart rules. Find comparable historical moves based on each side's earliest current-year pick using the existing move windows; rank by anchor/destination/jump proximity plus package shape and additional-pick differences. Extra current-pick differences scale with slot; unmatched assets add a penalty; relative future rounds and years are compared without assigning points. An exact whole package ranks ahead of nearby structures. Comparables are actual packages, not suggested offers, and are not filtered to the hypothetical teams. If a proposed side consists exclusively of future picks, a two-slot move cannot be identified; use Explore a pick to examine those trades.</p>
 <p><strong>Draft Capital:</strong> current 2027 source-listed holdings by round, team and league; each capital total is the sum of positive available chart entries only. Uncovered slots are displayed as unavailable, never as zero. League ranking is by covered points, not a complete estimate where picks are missing. The curve compares each model’s published point values as a percentage of its own pick #1; each line stops at unsupported slots. Click a listed pick to explore recent selections, historical trades and suggestions for its listed owner. No new inventory, independent ownership validation, auto-refresh or future-pick valuation.</p>
-<p><strong>Suggested trades:</strong> select a franchise, its projected pick, direction, move size and a chart. Size uses the round of the outgoing pick: Round 1 Small 1–5, Medium 6–15, Big 16+; Rounds 2–7 Small 1–10, Medium 11–20, Big 21+. Bands are disjoint in both directions and use overall pick distance, even across rounds. These are interface conventions, not inferred market categories; the Big band has no arbitrary maximum. Enumerate owned current-year packages anchored at the two earliest picks, at most four picks per side and six total, within a 10% relative chart gap. Retain the closest gap per target, sender/receiver pick counts and verdict; show at most three per target, ranked by chart balance or closest observed historical movement/package similarity. The historical count uses complete, screened, same-year trades in 2013–2025 with the same package sizes and Phase 1 movement windows. No acceptance probabilities; never infer future-pick values or ownership. Unawarded compensatory selections are not included in this public release. The evaluator retains manual future picks when checking reported trades.</p>
+<p><strong>Suggested trades:</strong> size uses the round of the outgoing pick: Round 1 Small 1–5, Medium 6–15, Big 16+; Rounds 2–7 Small 1–10, Medium 11–20, Big 21+. These disjoint bands apply both ways and use overall slot distance. Enumerate owned current-year packages anchored at the two earliest picks, at most four picks per side and six total, with a gap of at most 10% on at least one available chart. Rank by number of charts within 10%, rated coverage, then mean relative gap across rated charts; retain the best per target, package sizes and consensus verdict, at most three per target. Outcome labels require unanimity and complete chart coverage; otherwise Mixed / incomplete. Chart scales are never added together. Expand each trade for compact individual ratings and actual screened historical moves (2013–2025), including future-pick packages, ranked by full-package similarity. No acceptance probabilities or future-pick values. Unawarded compensatory selections are not included in this public release. The separate evaluator retains manual future picks when checking reported trades.</p>
 <p>Team logos: current franchise marks from <a href="https://github.com/nflverse/nflverse-pbp/blob/master/teams_colors_logos.csv" target="_blank" rel="noopener noreferrer">nflverse team graphics</a>, linked to ESPN-hosted images, with visible abbreviations if images fail. Third-party marks, not historical uniforms or endorsement. Public-use permissions not verified.</p>
 <p><strong>Sources and attribution:</strong> Historical trade terms are screened and transformed from the <a href="https://github.com/nflverse/nfldata" target="_blank" rel="noopener noreferrer">Lee Sharpe/nflverse trade ledger</a> (PFR), with 2025 draft-day terms reconciled against the <a href="https://amp.nfl.com/news/2025-nfl-draft-trade-tracker-full-details-on-every-draft-related-move-since-start-of-new-league-year" target="_blank" rel="noopener noreferrer">NFL draft trade tracker</a>; player selections from <a href="https://nflreadr.nflverse.com/reference/load_draft_picks.html" target="_blank" rel="noopener noreferrer">nflverse draft picks</a> (PFR). See <a href="https://nflverse.com/data.html" target="_blank" rel="noopener noreferrer">nflverse data and licensing</a>; upstream terms may separately apply. These are derived pick-package records, not a raw data archive. Provisional base selections use the dated On The Clock source linked above; pick rights are not independently verified. No live refresh or guarantee of acceptance. Patton Football is independent and is not endorsed by the NFL, its clubs or the data sources.</p>
 </details>
@@ -447,6 +447,7 @@ function formatPoints(n){return Number(n.toFixed(2)).toLocaleString('en-US',{max
 function formatGap(gap){const percent=100*gap;return gap>1e-12&&percent<.01?'<0.01%':percent.toFixed(2)+'%'}
 // Suggestions are constrained to source-listed 2027 capital, not modeled acceptance.
 const SUGGEST_MAX_GAP=.10, SUGGEST_MAX_SIDE=4, SUGGEST_MAX_TOTAL=6, SUGGEST_PER_TARGET=3;
+const hasCompProjection=()=>DATA.draftBoard.picks.some(r=>r.comp);
 function eligibleBoard(comp){return DATA.draftBoard.picks.filter(r=>comp||!r.comp)}
 // Draft capital: only the same provisional inventory used by the recommender.
 function capitalTotal(rows,key){
@@ -482,7 +483,7 @@ function capitalAction(action){
  if(action==='history'){
   $('pick').value=String(r.pick);$('near').value='0';$('team').value='';$('direction').value='all';$('future').value='include';$('yearFrom').value=DATA.meta.tradeFrom;$('yearTo').value=DATA.meta.tradeThrough;$('evidence').value='screened';$('showReview').checked=false;$('showPlayers').checked=true;involve='all';$('standalone').setAttribute('aria-pressed','false');$('involvement').setAttribute('aria-pressed','true');choose('pick');
  }else if(action==='suggest'){
-  $('suggestTeam').value=r.team;$('suggestChart').value=$('capitalChart').value;$('suggestComp').checked=$('capitalComp').checked||!!r.comp;$('suggestPick').value=String(r.pick);suggestionFilter='all';syncSuggestionPicks();choose('suggest');
+  $('suggestTeam').value=r.team;$('suggestComp').checked=$('capitalComp').checked||!!r.comp;$('suggestPick').value=String(r.pick);suggestionFilter='all';syncSuggestionPicks();choose('suggest');
  }
 }
 function capitalCurveMarkup(key,rows){
@@ -545,31 +546,43 @@ function matchesMoveSize(anchor,target,size){
   const band=moveSizeBounds(anchor.round,size),distance=Math.abs(target.pick-anchor.pick);
   return !!band&&distance>=band[0]&&distance<=band[1];
 }
-function suggestionArgs(){return {team:$('suggestTeam').value,pick:Number($('suggestPick').value),chart:$('suggestChart').value,size:$('suggestSize').value,direction:suggestionDirection,comp:$('suggestComp').checked}}
-function syncSuggestionSizes(){
-  const a=suggestionArgs(),anchor=eligibleBoard(a.comp).find(r=>r.team===a.team&&r.pick===a.pick),round=anchor?.round;
-  const select=$('suggestSize'),size=SUGGEST_SIZES.includes(a.size)?a.size:'medium';
-  const options=SUGGEST_SIZES.map(k=>'<option value="'+k+'">'+moveSizeLabel(round,k)+'</option>').join('');
-  if(select.innerHTML!==options)select.innerHTML=options;
-  select.value=size;
-}
+function suggestionArgs(){return {team:$('suggestTeam').value,pick:Number($('suggestPick').value),size:$('suggestSize').value,direction:suggestionDirection,comp:$('suggestComp').checked}}
 function syncSuggestionPicks(){
-  const a=suggestionArgs(),table=DATA.charts[a.chart],rows=eligibleBoard(a.comp).filter(r=>r.team===a.team);
+  const a=suggestionArgs(),rows=eligibleBoard(a.comp).filter(r=>r.team===a.team);
   const old=a.pick;
-  $('suggestPick').innerHTML=rows.map(r=>'<option value="'+r.pick+'">#'+r.pick+' · Round '+r.round+(r.comp?' · Comp':'')+(table[r.pick]>0?' · '+formatPoints(table[r.pick])+' pts':' · Chart unavailable')+'</option>').join('');
+  $('suggestPick').innerHTML=rows.map(r=>'<option value="'+r.pick+'">#'+r.pick+' · Round '+r.round+(r.comp?' · Comp':'')+'</option>').join('');
   $('suggestPick').value=String(rows.some(r=>r.pick===old)?old:(rows[0]?.pick??''));
 }
-function anchoredPackages(board,anchor,table){
-  if(!(table[anchor.pick]>0))return [];
-  const later=board.filter(r=>r.pick>anchor.pick&&table[r.pick]>0),out=[];
-  function walk(rows,total,start){
-    out.push({rows,total});
+function anchoredPackages(board,anchor,keys){
+  const values=r=>keys.map(k=>chartPoint(k,r.pick));
+  const first=values(anchor);if(first.every(v=>v===null))return [];
+  const later=board.filter(r=>r.pick>anchor.pick).map(r=>({r,values:values(r)})),out=[];
+  function walk(rows,totals,start){
+    out.push({rows,totals});
     if(rows.length===SUGGEST_MAX_SIDE)return;
-    for(let i=start;i<later.length;i++)walk([...rows,later[i]],total+table[later[i].pick],i+1);
+    for(let i=start;i<later.length;i++){
+      const next=totals.map((v,j)=>v===null||later[i].values[j]===null?null:v+later[i].values[j]);
+      if(next.some(v=>v!==null))walk([...rows,later[i].r],next,i+1);
+    }
   }
-  walk([anchor],table[anchor.pick],0);return out;
+  walk([anchor],first,0);return out;
 }
 function suggestionVerdict(send,receive,gap){return gap<=fairTolerance+1e-12?'fair':receive>send?'favor':'cost'}
+function consensusRatings(send,receive,keys){
+  const ratings=keys.map((key,i)=>{
+    const sent=send.totals[i],got=receive.totals[i];
+    if(sent===null||got===null)return {key,reason:'Pick not covered'};
+    const gap=Math.abs(sent-got)/Math.max(sent,got);
+    return {key,sent,got,gap,verdict:suggestionVerdict(sent,got,gap)};
+  });
+  const rated=ratings.filter(r=>!r.reason),within=rated.filter(r=>r.gap<=SUGGEST_MAX_GAP+1e-12).length;
+  if(!within)return null;
+  const unanimous=rated.length===keys.length&&rated.every(r=>r.verdict===rated[0].verdict);
+  return {ratings,rated:rated.length,within,meanGap:rated.reduce((n,r)=>n+r.gap,0)/rated.length,verdict:unanimous?rated[0].verdict:'mixed'};
+}
+function compareSuggestionBalance(a,b){
+  return b.within-a.within||b.rated-a.rated||a.meanGap-b.meanGap||(a.send.length+a.receive.length)-(b.send.length+b.receive.length)||a.target-b.target;
+}
 function suggestionProposal(c){
   const assets=rows=>rows.map(r=>({pick:r.pick,year:0,round:r.round,comp:r.comp}));
   return {...makeProposal(c.team,c.partner,assets(c.receive),assets(c.send)),moveMatch:'near'};
@@ -577,76 +590,70 @@ function suggestionProposal(c){
 function suggestionHistory(c){
   const proposal=suggestionProposal(c),out=[];
   for(const p of DATA.packages){
-    if(p.review||hasFuture(p))continue;
+    if(p.review)continue;
     const match=compareProposal(p,proposal);
-    if(!match)continue;
-    if(p.sides[match.left].assets.length!==c.receive.length||p.sides[1-match.left].assets.length!==c.send.length)continue;
-    out.push({p,...match});
+    if(match)out.push({p,...match});
   }
   return out.sort((a,b)=>Number(b.exact)-Number(a.exact)||a.score-b.score||b.p.year-a.p.year||a.p.id-b.p.id);
 }
 function generateSuggestions(a){
-  const board=eligibleBoard(a.comp),table=DATA.charts[a.chart];
+  const board=eligibleBoard(a.comp),keys=Object.keys(modelNames);
   const anchor=board.find(r=>r.team===a.team&&r.pick===a.pick);
-  if(!anchor||!table||!(table[anchor.pick]>0)||!moveSizeBounds(anchor.round,a.size)||!['up','down'].includes(a.direction))return [];
-  const own=anchoredPackages(board.filter(r=>r.team===a.team),anchor,table),best=new Map();
-  const targets=board.filter(r=>r.team!==a.team&&table[r.pick]>0&&matchesMoveSize(anchor,r,a.size)&&(a.direction==='up'?r.pick<a.pick:r.pick>a.pick));
+  if(!anchor||!moveSizeBounds(anchor.round,a.size)||!['up','down'].includes(a.direction))return [];
+  const own=anchoredPackages(board.filter(r=>r.team===a.team),anchor,keys),best=new Map();
+  const targets=board.filter(r=>r.team!==a.team&&matchesMoveSize(anchor,r,a.size)&&(a.direction==='up'?r.pick<a.pick:r.pick>a.pick));
   for(const t of targets){
-    const other=anchoredPackages(board.filter(r=>r.team===t.team),t,table);
+    const other=anchoredPackages(board.filter(r=>r.team===t.team),t,keys);
     for(const send of own)for(const receive of other){
       if(send.rows.length+receive.rows.length>SUGGEST_MAX_TOTAL)continue;
-      const gap=Math.abs(send.total-receive.total)/Math.max(send.total,receive.total);
-      if(gap>SUGGEST_MAX_GAP+1e-12)continue;
-      const verdict=suggestionVerdict(send.total,receive.total,gap);
-      const k=[t.pick,send.rows.length,receive.rows.length,verdict].join('/');
-      const old=best.get(k);if(old&&old.gap<=gap+1e-12)continue;
-      best.set(k,{team:a.team,partner:t.team,anchor:a.pick,target:t.pick,send:send.rows,receive:receive.rows,sendTotal:send.total,receiveTotal:receive.total,gap,verdict,chart:a.chart});
+      const consensus=consensusRatings(send,receive,keys);
+      if(!consensus)continue;
+      const c={team:a.team,partner:t.team,anchor:a.pick,target:t.pick,send:send.rows,receive:receive.rows,...consensus};
+      const k=[t.pick,send.rows.length,receive.rows.length,c.verdict].join('/');
+      const old=best.get(k);if(old&&compareSuggestionBalance(old,c)<=0)continue;
+      best.set(k,c);
     }
   }
   return [...best.values()].map(c=>({...c,history:suggestionHistory(c)}));
 }
 function rankSuggestions(candidates,sort,filter){
   let rows=candidates.filter(c=>filter==='all'||c.verdict===filter).slice();
-  const balance=(a,b)=>a.gap-b.gap||(a.send.length+a.receive.length)-(b.send.length+b.receive.length)||a.target-b.target;
-  const history=(a,b)=>Number(!!b.history[0]?.exact)-Number(!!a.history[0]?.exact)||(a.history[0]?.score??1e6)-(b.history[0]?.score??1e6)||b.history.length-a.history.length||balance(a,b);
-  rows.sort(sort==='history'?history:balance);
+  const history=(a,b)=>Number(!!b.history[0]?.exact)-Number(!!a.history[0]?.exact)||(a.history[0]?.score??1e6)-(b.history[0]?.score??1e6)||b.history.length-a.history.length||compareSuggestionBalance(a,b);
+  rows.sort(sort==='history'?history:compareSuggestionBalance);
   const counts=new Map();return rows.filter(c=>{const n=counts.get(c.target)||0;counts.set(c.target,n+1);return n<SUGGEST_PER_TARGET});
 }
+function suggestionRatingLabel(verdict,team,partner){
+  return verdict==='fair'?'Fair trade':verdict==='favor'?'Advantage '+team:verdict==='cost'?'Advantage '+partner:'Mixed / incomplete';
+}
+function suggestionDetail(c,index){
+  const rows=c.ratings.map(r=>'<tr><th scope="row">'+esc(modelNames[r.key])+'</th>'+(r.reason?'<td colspan="4" class="rating-note">Not rated · '+esc(r.reason)+'</td>':'<td>'+formatPoints(r.got)+'</td><td>'+formatPoints(r.sent)+'</td><td>'+esc(formatGap(r.gap))+'</td><td class="'+(r.verdict==='cost'?'direction-down':r.verdict==='favor'?'direction-up':'')+'">'+esc(suggestionRatingLabel(r.verdict,c.team,c.partner))+'</td>')+'</tr>').join('');
+  const historical=c.history.slice(0,4).map(h=>{
+    const mine=h.p.sides[h.left],other=h.p.sides[1-h.left],assets=side=>esc(side.assets.map(a=>label(a,h.p.year)).join(', '));
+    return '<div class="suggest-history-row"><div class="suggest-history-name"><strong>'+h.p.year+' · '+esc(mine.team)+' / '+esc(other.team)+'</strong>'+(h.exact?'<small>Exact package</small>':'')+'</div><div><strong>'+esc(mine.team)+'</strong> sent '+assets(other)+' → received '+assets(mine)+'</div></div>';
+  }).join('');
+  return '<div class="suggest-detail-body"><h4>Trade chart comparison</h4><p class="suggest-detail-note">Points received · fair within '+esc(fairLabel())+' · gaps relative to the larger package.</p><div class="suggest-table-wrap"><table class="suggest-rating-table"><thead><tr><th>Chart</th><th>'+esc(c.team)+'</th><th>'+esc(c.partner)+'</th><th>Gap</th><th>Rating</th></tr></thead><tbody>'+rows+'</tbody></table></div><h4>Similar historical trades <small>2013–2025</small></h4>'+(historical?'<p class="suggest-detail-note">Showing '+Math.min(4,c.history.length)+' of '+c.history.length+' nearby moves, ranked by movement and full package similarity.</p>'+historical:'<p class="suggest-detail-note">No observed comparable move in the screened history.</p>')+'</div>';
+}
 function suggestionCard(c,index){
-  const table=DATA.charts[c.chart],up=c.target<c.anchor,slots=Math.abs(c.target-c.anchor),op={team:c.partner,franchise:c.partner};
-  const side=(rows,total,heading)=>'<div><h3>'+heading+'</h3><div class="suggest-picklist">'+rows.map(r=>'<div class="suggest-asset"><span><strong>#'+r.pick+'</strong> <small>R'+r.round+(r.comp?' · Comp':'')+'</small></span><small>'+formatPoints(table[r.pick])+'</small></div>').join('')+'</div><div class="suggest-total">'+formatPoints(total)+' pts</div></div>';
-  const best=c.history[0],historyText=c.history.length?'<strong>'+c.history.length+' nearby, same-size historical trade'+(c.history.length===1?'':'s')+'</strong><span>'+best.p.year+' '+esc(best.p.sides[best.left].team)+' sent '+esc(best.p.sides[1-best.left].assets.map(a=>label(a,best.p.year)).join(', '))+' → received '+esc(best.p.sides[best.left].assets.map(a=>label(a,best.p.year)).join(', '))+'</span>':'<strong>No same-size historical match</strong><span>Chart-based option only</span>';
-  const verdict=c.verdict==='fair'?'Fair trade':c.verdict==='favor'?'Favors '+c.team:'Favors '+c.partner;
-  return '<article class="suggest-card" data-suggestion="'+index+'"><div class="suggest-head"><div class="suggest-opponent">'+logoMarkup(op)+'<strong>'+esc(teamName(c.partner))+'</strong></div><span class="suggest-move direction-'+(up?'up':'down')+'">'+(up?'↑ Up ':'↓ Back ')+slots+' · #'+c.target+'</span></div><div class="suggest-exchange">'+side(c.send,c.sendTotal,'You send')+'<div class="suggest-center" aria-hidden="true">⇄</div>'+side(c.receive,c.receiveTotal,'You receive')+'</div><div class="suggest-equity"><div class="suggest-equity-line"><strong class="'+(c.verdict==='cost'?'direction-down':'direction-up')+'">'+esc(verdict)+'</strong><span>'+formatPoints(Math.abs(c.sendTotal-c.receiveTotal))+' pts · '+esc(formatGap(c.gap))+' gap</span></div>'+balanceTrack(c.receiveTotal,c.sendTotal,c.team,c.partner)+'</div><div class="suggest-foot"><div class="suggest-reference">'+historyText+'</div><button class="suggest-check" type="button" data-evaluate="'+index+'">Evaluate trade</button></div></article>';
+  const up=c.target<c.anchor,slots=Math.abs(c.target-c.anchor),op={team:c.partner,franchise:c.partner};
+  const side=(rows,heading)=>'<div><h3>'+heading+'</h3><div class="suggest-picklist">'+rows.map(r=>'<div class="suggest-asset"><span><strong>#'+r.pick+'</strong> <small>R'+r.round+(r.comp?' · Comp':'')+'</small></span></div>').join('')+'</div></div>';
+  return '<article class="suggest-card" data-suggestion="'+index+'"><div class="suggest-head"><div class="suggest-opponent">'+logoMarkup(op)+'<strong>'+esc(teamName(c.partner))+'</strong></div><span class="suggest-move direction-'+(up?'up':'down')+'">'+(up?'↑ Up ':'↓ Back ')+slots+' · #'+c.target+'</span></div><div class="suggest-exchange">'+side(c.send,'You send')+'<div class="suggest-center" aria-hidden="true">⇄</div>'+side(c.receive,'You receive')+'</div><div class="suggest-equity"><div class="suggest-equity-line"><strong class="'+(c.verdict==='cost'?'direction-down':c.verdict==='mixed'?'':'direction-up')+'">'+esc(suggestionRatingLabel(c.verdict,c.team,c.partner))+'</strong><span>'+c.within+'/'+c.ratings.length+' charts within 10%</span></div></div><details class="suggest-detail"><summary><span>Evaluate trade</span><small>'+c.history.length+' historical comparable'+(c.history.length===1?'':'s')+'</small></summary>'+suggestionDetail(c,index)+'</details></article>';
 }
 function renderSuggestions(){
   const a=suggestionArgs();
   $('suggestUp').setAttribute('aria-pressed',String(a.direction==='up'));$('suggestDown').setAttribute('aria-pressed',String(a.direction==='down'));
-  for(const [id,filter] of [['suggestAll','all'],['suggestFair','fair'],['suggestFavor','favor'],['suggestCost','cost']])$(id).setAttribute('aria-pressed',String(suggestionFilter===filter));
+  for(const [id,filter] of [['suggestAll','all'],['suggestFair','fair'],['suggestFavor','favor'],['suggestCost','cost'],['suggestMixed','mixed']])$(id).setAttribute('aria-pressed',String(suggestionFilter===filter));
   suggestionVisible=rankSuggestions(suggestionCandidates,$('suggestSort').value,suggestionFilter);
   const n=suggestionVisible.length,shown=Math.min(n,suggestionLimit);
   $('suggestTitle').textContent='Suggested trades · '+teamName(a.team);
-  $('suggestCount').textContent=n+' option'+(n===1?'':'s')+' · '+modelNames[a.chart]+(n>shown?' · showing '+shown:'');
-  const noPick=!a.pick?'No picks available for this franchise.':!(DATA.charts[a.chart]?.[a.pick]>0)?'This pick is not covered by the selected chart. Try a different chart or pick.':'No packages match these settings. Try another move size, a different chart or outcome filter.';
+  $('suggestCount').textContent=n+' option'+(n===1?'':'s')+' · '+Object.keys(modelNames).length+' charts'+(n>shown?' · showing '+shown:'');
+  const noPick=!a.pick?'No picks available for this franchise.':!Object.keys(modelNames).some(k=>chartPoint(k,a.pick)!==null)?'This pick is not covered by the available charts. Try a different pick.':'No packages match these settings. Try another move size or outcome filter.';
   $('suggestCards').innerHTML=n?suggestionVisible.slice(0,shown).map(suggestionCard).join(''):'<div class="empty"><h3>No suggested trades</h3><p>'+esc(noPick)+'</p></div>';
   $('suggestMoreWrap').hidden=shown>=n;
 }
 function refreshSuggestions(){
-  syncSuggestionSizes();
   const m=DATA.draftBoard.meta;
   $('suggestSource').innerHTML='2027 projected holdings · <a href="'+esc(m.url)+'" target="_blank" rel="noopener">'+esc(m.source)+'</a> updated '+esc(m.sourceUpdated)+'; retrieved '+esc(m.retrievedPacific)+' PT. Base picks only; slots and source-listed ownership are provisional. Numbers retain the source’s projected gaps for compensatory picks.';
   suggestionLimit=12;suggestionCandidates=generateSuggestions(suggestionArgs());renderSuggestions();
-}
-function evaluateSuggestion(index){
-  const c=suggestionVisible[index];if(!c)return;
-  builderMode='projected';$('builderChart').value=c.chart;$('builderTeamA').value=c.team;$('builderTeamB').value=c.partner;
-  $('includeComp2027').checked=[...c.send,...c.receive].some(r=>r.comp);
-  selected2027.A.clear();selected2027.B.clear();
-  c.send.forEach(r=>selected2027.A.add(r.pick));c.receive.forEach(r=>selected2027.B.add(r.pick));
-  $('builderMatch').value='near';$('showRatings').checked=true;
-  $('future').value='include';$('yearFrom').value=DATA.meta.tradeFrom;$('yearTo').value=DATA.meta.tradeThrough;$('evidence').value='screened';$('showReview').checked=false;
-  for(const k of Object.keys(modelNames))$('model'+k[0].toUpperCase()+k.slice(1)).checked=true;
-  choose('builder');
 }
 function renderBuilder(s){
   $('builderResult').hidden=s.mode!=='builder';
@@ -723,9 +730,9 @@ function refresh(resetPage=false){
   results=err?[]:query(s);render(s);
 }
 function reset(){
-  capitalView='board';capitalPick=null;$('capitalTeam').value='SEA';$('capitalChart').value=$('builderChart').value='hill';$('capitalComp').checked=false;fairTolerance=FAIR_TOLERANCE;$('fairBand').value=$('suggestFairBand').value=String(fairTolerance);
-  $('suggestTeam').value='SEA';$('suggestChart').value='hill';$('suggestSize').value='medium';$('suggestSort').value='value';$('suggestComp').checked=false;$('suggestPick').value='';suggestionDirection='up';suggestionFilter='all';syncSuggestionPicks();
-  builderMode='manual';selected2027.A.clear();selected2027.B.clear();$('includeComp2027').checked=false;$('builderTeamA').value='A';$('builderTeamB').value='B';$('builderPicksA').value='32';$('builderPicksB').value='48, 80';$('builderMatch').value='near';
+  capitalView='board';capitalPick=null;$('capitalTeam').value='SEA';$('capitalChart').value=$('builderChart').value='hill';$('capitalComp').checked=hasCompProjection();fairTolerance=FAIR_TOLERANCE;$('fairBand').value=$('suggestFairBand').value=String(fairTolerance);
+  $('suggestTeam').value='SEA';$('suggestSize').value='medium';$('suggestSort').value='value';$('suggestComp').checked=hasCompProjection();$('suggestPick').value='';suggestionDirection='up';suggestionFilter='all';syncSuggestionPicks();
+  builderMode='manual';selected2027.A.clear();selected2027.B.clear();$('includeComp2027').checked=hasCompProjection();$('builderTeamA').value='A';$('builderTeamB').value='B';$('builderPicksA').value='32';$('builderPicksB').value='48, 80';$('builderMatch').value='near';
   for(const k of Object.keys(modelNames))$('model'+k[0].toUpperCase()+k.slice(1)).checked=true;
   $('showRatings').checked=true;$('teamOrder').value='year';$('browseYear').value=DATA.meta.tradeThrough;$('historyTeam').value=franchises.includes('SEA')?'SEA':franchises[0];$('pick').value=38;$('near').value=0;$('fromPick').value=52;$('toPick').value=35;$('yearFrom').value=DATA.meta.tradeFrom;$('yearTo').value=DATA.meta.tradeThrough;$('team').value='';$('direction').value='all';$('future').value='include';$('evidence').value='screened';$('showPlayers').checked=false;$('showReview').checked=false;$('researchOptions').open=false;$('sort').value='match';involve='all';moveMatch='near';$('standalone').setAttribute('aria-pressed','false');$('involvement').setAttribute('aria-pressed','true');$('exactMove').setAttribute('aria-pressed','false');$('nearMove').setAttribute('aria-pressed','true');choose('pick');
 }
@@ -740,13 +747,15 @@ $('capitalDetail').addEventListener('click',e=>{const b=e.target.closest('button
 for(const id of ['fairBand','suggestFairBand'])$(id).addEventListener('change',()=>setFairBand($(id).value));
 $('builderChart').addEventListener('change',()=>refresh(true));
 $('suggestTab').onclick=()=>choose('suggest');
-for(const id of ['suggestTeam','suggestChart','suggestComp'])$(id).addEventListener('change',()=>{syncSuggestionPicks();refreshSuggestions()});
+for(const id of ['suggestTeam','suggestComp'])$(id).addEventListener('change',()=>{syncSuggestionPicks();refreshSuggestions()});
 for(const id of ['suggestPick','suggestSize'])$(id).addEventListener('change',refreshSuggestions);
 $('suggestSort').addEventListener('change',()=>{suggestionLimit=12;renderSuggestions()});
 for(const [id,direction] of [['suggestUp','up'],['suggestDown','down']])$(id).onclick=()=>{suggestionDirection=direction;refreshSuggestions()};
-for(const [id,filter] of [['suggestAll','all'],['suggestFair','fair'],['suggestFavor','favor'],['suggestCost','cost']])$(id).onclick=()=>{suggestionFilter=filter;suggestionLimit=12;renderSuggestions()};
+for(const [id,filter] of [['suggestAll','all'],['suggestFair','fair'],['suggestFavor','favor'],['suggestCost','cost'],['suggestMixed','mixed']])$(id).onclick=()=>{suggestionFilter=filter;suggestionLimit=12;renderSuggestions()};
 $('suggestMore').onclick=()=>{suggestionLimit+=12;renderSuggestions()};
-$('suggestCards').addEventListener('click',e=>{const b=e.target.closest('button[data-evaluate]');if(b)evaluateSuggestion(Number(b.dataset.evaluate))});
+$('sizeHelp').onclick=()=>{$('sizeHelp').setAttribute('aria-expanded',String($('sizeHelp').getAttribute('aria-expanded')!=='true'))};
+$('sizeHelp').addEventListener('blur',()=> $('sizeHelp').setAttribute('aria-expanded','false'));
+$('sizeHelp').addEventListener('keydown',e=>{if(e.key==='Escape'){$('sizeHelp').setAttribute('aria-expanded','false');$('sizeHelp').blur()}});
 $('pickTab').onclick=()=>choose('pick');$('moveTab').onclick=()=>choose('move');$('yearTab').onclick=()=>choose('year');$('teamTab').onclick=()=>choose('team');$('builderTab').onclick=()=>choose('builder');$('standalone').onclick=()=>chooseInvolve('single');$('involvement').onclick=()=>chooseInvolve('all');$('exactMove').onclick=()=>chooseMatch('exact');$('nearMove').onclick=()=>chooseMatch('near');$('reset').onclick=reset;
 for(const id of ['pick','fromPick','toPick','builderPicksA','builderPicksB'])$(id).addEventListener('input',()=>refresh(true));
 for(const id of ['near','yearFrom','yearTo','browseYear','historyTeam','team','direction','future','evidence','showPlayers','showRatings','showReview','sort','teamOrder','modelJohnson','modelHill','builderMatch'])$(id).addEventListener('change',()=>refresh(true));
