@@ -512,7 +512,7 @@ function render(){
  const grouped=multi&&state.group==='class';
  const grid=$('round-grid');
  grid.className=grouped?'round-grid multi-class':'round-grid';
- const renderRounds=rrs=>Array.from({length:7},(_,k)=>{let rr=rrs.filter(x=>x.p[1]===k+1);return '<section class="round-col" aria-label="Round '+(k+1)+'"><div class="roundhead"><span>Round '+(k+1)+'</span><small>'+rr.length+' pick'+(rr.length===1?'':'s')+'</small></div>'+(rr.length?rr.map(card).join(''):'<div class="empty-round">No matching picks</div>')+'</section>'}).join('');
+ const renderRounds=rrs=>Array.from({length:7},(_,k)=>{let rr=rrs.filter(x=>x.p[1]===k+1).sort((a,b)=>a.p[2]-b.p[2]||a.p[0]-b.p[0]);return '<section class="round-col" aria-label="Round '+(k+1)+'"><div class="roundhead"><span>Round '+(k+1)+'</span><small>'+rr.length+' pick'+(rr.length===1?'':'s')+'</small></div>'+(rr.length?rr.map(card).join(''):'<div class="empty-round">No matching picks</div>')+'</section>'}).join('');
  if(!r) grid.innerHTML='<div class="empty">No selections match these filters. Change the team, position, college, role or search.</div>';
  else if(grouped){grid.innerHTML=Array.from({length:state.draft-state.draftFrom+1},(_,i)=>state.draftFrom+i).map(y=>{const rr=rows.filter(x=>x.p[0]===y);return '<section class="cohort-section"><div class="cohort-heading"><h3>'+y+' draft class</h3><span>Career year '+(state.year-y+1)+' · '+rr.length+' picks shown</span></div>'+(rr.length?'<div class="round-grid">'+renderRounds(rr)+'</div>':'<div class="empty-round">No selections match these filters for '+y+'.</div>')+'</section>';}).join('');}
  else grid.innerHTML=renderRounds(rows);
