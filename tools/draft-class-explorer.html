@@ -320,6 +320,8 @@ body.comparing .control-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 
 .compare-week-fields .field{min-width:0}.compare-week-fields input[type=range]{width:100%;margin:0}.compare-week-fields .fieldhead{gap:5px}.compare-week-fields .fieldhead label{margin:0}.compare-week-fields .ticks{margin-top:2px}
+
+.multi-heading{padding:6px 10px;font-size:11px;font-weight:700;text-transform:uppercase;color:#52615a;background:#e5e8df}.multi-field .position-panel label[hidden]{display:none!important}.multi-field .position-panel input[type=search]{width:calc(100% - 16px);margin:6px 8px;padding:7px}.multi-bottom{position:sticky;bottom:0;padding:8px;background:white;border-top:1px solid #aab1a7;text-align:right}.multi-bottom button{padding:5px 16px}.multi-field .position-toggle span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.multi-field .position-panel .team-logo{vertical-align:middle}.multi-field .position-panel{left:0;right:auto}#college-panel{left:auto;right:0}@media(max-width:650px){.multi-field .position-panel{left:auto;right:auto}}
 </style></head>
 <body><div class="football-banner">🏈 &nbsp; PATTON.FOOTBALL &nbsp; 🏈</div>
 <nav class="site-nav" aria-label="Patton Football navigation"><a class="site-brand" href="../index.html">patton<span>.</span>football</a><div class="site-links"><a href="../index.html#writing">Writing</a><div class="draft-nav"><button type="button" class="draft-nav-toggle" aria-expanded="false" aria-controls="draft-nav-panel">Draft Tools <span class="nav-chevron" aria-hidden="true">▾</span></button><div id="draft-nav-panel" class="draft-nav-panel" hidden><a class="draft-nav-item" href="draft-class-explorer.html" aria-current="page">Draft Class Explorer</a><a class="draft-nav-item" href="draft-trade-explorer.html">Draft Trade Explorer</a><span class="draft-nav-item draft-nav-planned">Window Comparison<span class="draft-nav-status">Coming soon</span></span></div></div><a href="../index.html#team-building">Team Building</a><a href="../index.html#tools">Data &amp; Tools</a><a href="../index.html#about">About</a></div></nav>
@@ -343,11 +345,11 @@ body.comparing .control-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 <div class="window-controls row spread"><p class="label-muted window-hint">Choose one draft class or a range; every pick is evaluated in the same observation season.</p><div class="row standard-only"><span class="label-muted">Group results</span><div class="toggle-group" id="group-toggle"><button id="group-class" aria-pressed="true">By draft class</button><button id="group-round" aria-pressed="false">By round</button></div></div></div>
 <div class="filter-row">
 <div class="field"><label for="team-mode">Team filter basis</label><select id="team-mode"><option value="draft">Drafted by</option><option value="end">Roster at end week</option><option value="played">Played for in window</option></select></div>
-<div class="field"><label for="team">Team</label><select id="team"><option value="">All teams</option></select></div>
-<div class="field"><label for="round">Round</label><select id="round"><option value="">All rounds</option></select></div>
+<div class="field position-field multi-field" id="team-field"><label for="team-toggle">Team</label><button type="button" class="position-toggle" id="team-toggle" aria-expanded="false" aria-controls="team-panel"><span id="team-summary">All teams</span><span aria-hidden="true">▾</span></button><div class="position-panel" id="team-panel" hidden><div class="position-top"><button type="button" id="team-all" aria-pressed="true">All teams</button><p>Choose groups or individual options. No selections = all.</p></div><div class="multi-heading">Divisions</div><div id="team-groups"></div><div class="multi-heading">Individual teams</div><div id="team-options"></div><div class="multi-bottom"><button type="button" id="team-done">Done</button></div></div></div>
+<div class="field position-field multi-field" id="round-field"><label for="round-toggle">Round</label><button type="button" class="position-toggle" id="round-toggle" aria-expanded="false" aria-controls="round-panel"><span id="round-summary">All rounds</span><span aria-hidden="true">▾</span></button><div class="position-panel" id="round-panel" hidden><div class="position-top"><button type="button" id="round-all" aria-pressed="true">All rounds</button><p>Choose groups or individual options. No selections = all.</p></div><div class="multi-heading">Draft days</div><div id="round-groups"></div><div class="multi-heading">Individual rounds</div><div id="round-options"></div><div class="multi-bottom"><button type="button" id="round-done">Done</button></div></div></div>
 <div class="field position-field" id="position-field"><label for="position-toggle">Draft position</label><button type="button" class="position-toggle" id="position-toggle" aria-expanded="false" aria-controls="position-panel"><span id="position-summary">All positions</span><span aria-hidden="true">▾</span></button><div class="position-panel" id="position-panel" hidden><div class="position-top"><button type="button" id="position-all" aria-pressed="true">All positions</button><p>Choose positions or groups. No selections = all positions.</p></div><fieldset class="pos-group"><legend class="sr-only">offense</legend><label class="pos-option pos-group-all"><input type="checkbox" id="pos-offense"><span>All offense</span></label><label class="pos-option "><input type="checkbox" id="pos-qb"><span>QB</span></label><label class="pos-option "><input type="checkbox" id="pos-rb"><span>RB</span></label><label class="pos-option "><input type="checkbox" id="pos-fb"><span>FB</span></label><label class="pos-option "><input type="checkbox" id="pos-wr"><span>WR</span></label><label class="pos-option "><input type="checkbox" id="pos-te"><span>TE</span></label><label class="pos-option pos-subgroup"><input type="checkbox" id="pos-ol-all"><span>All OL</span></label><label class="pos-option pos-child"><input type="checkbox" id="pos-ot"><span>OT</span></label><label class="pos-option pos-child"><input type="checkbox" id="pos-og"><span>OG (G)</span></label><label class="pos-option pos-child"><input type="checkbox" id="pos-c"><span>C</span></label><label class="pos-option pos-child"><input type="checkbox" id="pos-ol"><span>OL (unspecified)</span></label></fieldset><fieldset class="pos-group"><legend class="sr-only">defense</legend><label class="pos-option pos-group-all"><input type="checkbox" id="pos-defense"><span>All defense</span></label><label class="pos-option pos-subgroup"><input type="checkbox" id="pos-dl-all"><span>All DL</span></label><label class="pos-option pos-child"><input type="checkbox" id="pos-dt"><span>DT</span></label><label class="pos-option pos-child"><input type="checkbox" id="pos-de"><span>DE / EDGE</span></label><label class="pos-option pos-child"><input type="checkbox" id="pos-dl"><span>DL (unspecified)</span></label><label class="pos-option pos-subgroup"><input type="checkbox" id="pos-lb-all"><span>All LB</span></label><label class="pos-option pos-child"><input type="checkbox" id="pos-olb"><span>OLB</span></label><label class="pos-option pos-child"><input type="checkbox" id="pos-ilb"><span>ILB</span></label><label class="pos-option pos-child"><input type="checkbox" id="pos-lb"><span>LB (unspecified)</span></label><label class="pos-option pos-subgroup"><input type="checkbox" id="pos-db-all"><span>All DB</span></label><label class="pos-option pos-child"><input type="checkbox" id="pos-cb"><span>CB</span></label><label class="pos-option pos-child"><input type="checkbox" id="pos-s"><span>S</span></label><label class="pos-option pos-child"><input type="checkbox" id="pos-db"><span>DB (unspecified)</span></label></fieldset><fieldset class="pos-group"><legend class="sr-only">specialists</legend><label class="pos-option pos-group-all"><input type="checkbox" id="pos-specialists"><span>All specialists</span></label><label class="pos-option "><input type="checkbox" id="pos-k"><span>K</span></label><label class="pos-option "><input type="checkbox" id="pos-p"><span>P</span></label><label class="pos-option "><input type="checkbox" id="pos-ls"><span>LS</span></label></fieldset><div class="position-bottom"><button class="small-btn" type="button" id="position-done">Done</button></div></div></div>
 <div class="field"><label for="role" id="role-label">Role</label><select id="role"><option value="">All roles</option><option value="starter">Heavy rotation (40%+)</option><option value="backup">Limited rotation (&gt;0–&lt;40%)</option><option value="special">Specialist / ST only</option><option value="zero">No snaps in scope</option><option value="unknown">Role unclear</option></select></div>
-<div class="field"><label for="college">Draft college</label><select id="college"><option value="">All colleges</option></select></div><div class="field"><label for="search">Player / pick number</label><input id="search" type="search" placeholder="e.g. Ward or #1"></div>
+<div class="field position-field multi-field" id="college-field"><label for="college-toggle">Draft college</label><button type="button" class="position-toggle" id="college-toggle" aria-expanded="false" aria-controls="college-panel"><span id="college-summary">All colleges</span><span aria-hidden="true">▾</span></button><div class="position-panel" id="college-panel" hidden><div class="position-top"><button type="button" id="college-all" aria-pressed="true">All colleges</button><p>Conference shortcuts use 2026 football membership, not historical membership. <a href="https://www.collegefootballschedule.org/teams" target="_blank" rel="noopener">Source</a>. No selections = all.</p></div><div class="multi-heading">2026 FBS conferences</div><div id="college-groups"></div><div class="multi-heading">Individual colleges</div><input type="search" id="college-search" placeholder="Find a college…" aria-label="Find a college"><div id="college-options"></div><div class="multi-bottom"><button type="button" id="college-done">Done</button></div></div></div><div class="field"><label for="search">Player / pick number</label><input id="search" type="search" placeholder="e.g. Ward or #1"></div>
 </div>
 <section class="comparison-only" aria-label="Change filters">
  <div class="compare-controls">
@@ -355,8 +357,8 @@ body.comparing .control-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
   <div class="field"><label for="compare-transition">Role transition</label><select id="compare-transition"><option value="">All roles</option><option value="changed">Changed category</option><option value="entered">No snaps → Rotation</option><option value="heavy">Limited → Heavy rotation</option><option value="limited">Heavy → Limited rotation</option><option value="lost">Rotation → No snaps</option></select></div>
   <div class="field"><label for="compare-sort">Sort by</label><select id="compare-sort"><option value="pick">Pick number</option><option value="abs">Largest change</option><option value="up">Biggest increase</option><option value="down">Biggest decrease</option></select></div>
  </div>
- <div class="compare-checks"><label><input type="checkbox" id="compare-injury">IR / PUP in either period</label><label><input type="checkbox" id="compare-unknown">Include unavailable comparisons</label><label><input type="checkbox" id="compare-complete">Exclude partial club coverage</label></div>
- <p class="compare-hint">Similar snap share means a difference of no more than 5 percentage points. More or less playing time means a greater difference. Roster-at-end and role filters use Period B; played-for includes either period. No snaps means no recorded snaps in the selected scope, not necessarily healthy or off-roster. Injury filter uses observed IR/PUP at either period’s end.</p>
+ <div class="compare-checks"><label><input type="checkbox" id="compare-injury">IR / PUP in either period</label></div>
+ <p class="compare-hint">Similar snap share means a difference of no more than 5 percentage points. More or less playing time means a greater difference. Roster-at-end and role filters use Period B; played-for includes either period. No snaps means no recorded snaps in the selected scope, not necessarily healthy or off-roster. Injury filter uses observed IR/PUP at either period’s end. Unavailable comparisons are shown in All players only; * marks partial observed-club coverage.</p>
 </section>
 </section>
 <div id="coverage-warning" class="warn">Provisional 2026 view: frozen December 26 snapshot; only Weeks 1–15 are fully covered. Week 16 and later are excluded. This is not live 2026 data.</div>
@@ -528,7 +530,7 @@ function computePlayer(i,year,start,end,idx=indexSeason(year)){
  const aff=getAffiliation(endRoster,endSnaps,origin);
  return {i,p,aff,snaps,rosters,playedTeams:[...playedTeams],own:share(ownNum,ownDen,spec),ownPlayed:share(ownNum,ownPlayedDen,spec),any:share(anyNum,anyDen,spec),anyFull:share(anyNum,anyFullDen,spec),anyFullDen,anyFullGames,unresolvedWeeks,fullClubWeeks,ownNum,anyNum,ownDen,anyDen,ownPlayedDen,ownGames,ownPlayedGames,mainGames,eligible,hits,spec};
 }
-const defaultState=()=>{const year=Math.max(...Object.keys(DATA.seasons).map(Number)),draft=Math.min(DATA.draft_max,year);return {draftFrom:draft,draft,year,start:1,end:DATA.seasons[year].last,group:'class',metric:'own',team:'',mode:'draft',round:'',pos:[],role:'',college:'',search:''}};
+const defaultState=()=>{const year=Math.max(...Object.keys(DATA.seasons).map(Number)),draft=Math.min(DATA.draft_max,year);return {draftFrom:draft,draft,year,start:1,end:DATA.seasons[year].last,group:'class',metric:'own',team:[],mode:'draft',round:[],pos:[],role:'',college:[],search:''}};
 const state=defaultState();
 let rows=[],allRows=[];
 const inDraftWindow=p=>p[0]>=state.draftFrom&&p[0]<=state.draft;
@@ -577,13 +579,13 @@ function openPosition(open){
 }
 
 function filterRows(rs,s=state){return rs.filter(x=>{
- if(s.team!==''){
-  const t=Number(s.team);
-  if(s.mode==='draft'&&x.p[3]!==t)return false;
-  if(s.mode==='end'&&!x.aff.teams.includes(t))return false;
-  if(s.mode==='played'&&!x.playedTeams.includes(t))return false;
+ if(s.team.length){
+  const ts=s.team.map(Number);
+  if(s.mode==='draft'&&!ts.includes(x.p[3]))return false;
+  if(s.mode==='end'&&!ts.some(t=>x.aff.teams.includes(t)))return false;
+  if(s.mode==='played'&&!ts.some(t=>x.playedTeams.includes(t)))return false;
  }
- return (!s.round||Number(s.round)===x.p[1])&&(!s.pos.length||s.pos.includes(x.p[5]))&&(!s.role||s.role===x.role)&&(!s.college||(s.college==='__unlisted__'?!x.p[8]:x.p[8]===s.college))&&matchSearch(x.p,s.search);
+ return (!s.round.length||s.round.includes(String(x.p[1])))&&(!s.pos.length||s.pos.includes(x.p[5]))&&(!s.role||s.role===x.role)&&(!s.college.length||s.college.includes(x.p[8]||'__unlisted__'))&&matchSearch(x.p,s.search);
 })}
 function sync(){
  let last=DATA.seasons[state.year].last;
@@ -596,8 +598,8 @@ function sync(){
  $('whole-window-option').setAttribute('aria-pressed',String(!isPlayedMetric(state.metric)));$('games-played-option').setAttribute('aria-pressed',String(isPlayedMetric(state.metric)));
  $('metric-explanation').textContent=metricDescriptions[state.metric];
  $('group-class').setAttribute('aria-pressed',state.group==='class');$('group-round').setAttribute('aria-pressed',state.group==='round');
- $('team-mode').value=state.mode;$('team').value=state.team;$('round').value=state.round;$('role').value=state.role;$('college').value=state.college;$('search').value=state.search;
- syncPosition();
+ $('team-mode').value=state.mode;$('role').value=state.role;$('search').value=state.search;
+ syncPosition();syncMulti();
  const wd=$('coverage-warning');
  wd.hidden=state.year!==2026;
  wd.textContent='Provisional 2026 view: frozen December 26 snapshot; only Weeks 1–15 are fully covered. Week 16 and later are excluded. This is not live 2026 data.';
@@ -734,7 +736,7 @@ function exportRows(){
  const blob=new Blob([[h,...rr].map(r=>r.map(csvCell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});
  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='patton-football-draft-'+draftWindowLabel()+'-season-'+state.year+'-weeks-'+state.start+'-'+state.end+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
-const compareDefaults=year=>{let last=DATA.seasons[year].last,mid=Math.min(8,Math.max(1,last-1));return {a1:1,a2:mid,b1:Math.min(last,mid+1),b2:last,dir:'all',transition:'',sort:'pick',injury:false,unknown:true,complete:false}};
+const compareDefaults=year=>{let last=DATA.seasons[year].last,mid=Math.min(8,Math.max(1,last-1));return {a1:1,a2:mid,b1:Math.min(last,mid+1),b2:last,dir:'all',transition:'',sort:'pick',injury:false}};
 let compareMode=false,cmp=compareDefaults(state.year),cmpRows=[],cmpBase=[],cmpCacheKey='',cmpLimit=50,cmpYear=state.year;
 const weekLabel=(a,b)=>a===b?'Week '+a:'Weeks '+a+'–'+b;
 const shortWeek=(a,b)=>a===b?'W'+a:'W'+a+'–'+b;
@@ -792,7 +794,7 @@ function syncCompare(){
   $('compare-'+k+'-value').textContent=String(cmp[k]);$('compare-'+k+'-min').textContent=String(lo);$('compare-'+k+'-max').textContent=String(hi);
  }
  for(const k of ['dir','transition','sort'])$('compare-'+k).value=String(cmp[k]);
- for(const k of ['injury','unknown','complete'])$('compare-'+k).checked=cmp[k];
+ for(const k of ['injury'])$('compare-'+k).checked=cmp[k];
 }
 function cmpTransition(r){
  const a=r.ar,b=r.br,rot=x=>x==='starter'||x==='backup';
@@ -814,8 +816,8 @@ function cmpRow(r){
 }
 function cmpScopeLabel(){
  let s=[draftWindowLabel()+' draft class'+(state.draftFrom!==state.draft?'es':'')];
- if(state.team!=='')s.push((state.mode==='draft'?'Drafted by':state.mode==='end'?'Roster B':'Played either')+' '+team(+state.team));
- if(state.round)s.push('Round '+state.round);if(state.pos.length)s.push(state.pos.join('/'));if(state.college)s.push(state.college==='__unlisted__'?'College not listed':state.college);if(state.role)s.push('B: '+cmpRoleLong(state.role));if(state.search)s.push('Search: '+state.search);
+ if(state.team.length)s.push((state.mode==='draft'?'Drafted by':state.mode==='end'?'Roster B':'Played either')+' '+state.team.map(v=>team(+v)).join('/'));
+ if(state.round.length)s.push(multiLabel('round',true));if(state.pos.length)s.push(state.pos.join('/'));if(state.college.length)s.push(multiLabel('college',true));if(state.role)s.push('B: '+cmpRoleLong(state.role));if(state.search)s.push('Search: '+state.search);
  return s.join(' · ');
 }
 function renderComparison(){
@@ -829,10 +831,9 @@ function renderComparison(){
  const m=state.metric;
  const scoped=cmpBase.map(({a,b})=>({a,b,...compareValues(a,b,m),ar:roleFor(a,m),br:roleFor(b,m)})).filter(cmpScope);
  cmpRows=scoped.filter(r=>{
-  if(cmp.complete&&(cmpPartial(r.a)||cmpPartial(r.b)))return false;
   if(cmp.injury&&!r.a.aff.injury&&!r.b.aff.injury)return false;
   if(!cmpTransition(r))return false;
-  if(r.delta===null)return cmp.unknown&&cmp.dir==='all';
+  if(r.delta===null)return cmp.dir==='all';
   return cmp.dir==='all'||(cmp.dir==='changed'?['up','down'].includes(cmpClass(r.delta)):cmpClass(r.delta)===cmp.dir);
  }).sort((a,b)=>{
   const tie=a.b.p[2]-b.b.p[2]||a.b.p[0]-b.b.p[0];
@@ -843,7 +844,7 @@ function renderComparison(){
  const count=c=>cmpRows.filter(r=>cmpClass(r.delta)===c).length;
  $('compare-summary').innerHTML=metric(cmpRows.length,'Picks shown','of '+scoped.length+' matching filters · '+count('unavailable')+' unavailable')+metric(count('up'),'More playing time','Higher snap share')+metric(count('down'),'Less playing time','Lower snap share')+metric(count('steady'),'Similar snap share','Within 5 points');
  $('compare-title').textContent=draftWindowLabel()+' · Playing time comparison';
- const notes=[state.year+' '+weekLabel(cmp.a1,cmp.a2)+' → '+weekLabel(cmp.b1,cmp.b2),metricNames[m],cmpScopeLabel(),cmp.dir==='all'?'All players':cmp.dir==='changed'?'Meaningful changes':cmpDirection(cmp.dir)];if(cmp.transition)notes.push($('compare-transition').selectedOptions[0]?.textContent||cmp.transition);if(cmp.injury)notes.push('IR/PUP');if(cmp.complete)notes.push('Complete club coverage');
+ const notes=[state.year+' '+weekLabel(cmp.a1,cmp.a2)+' → '+weekLabel(cmp.b1,cmp.b2),metricNames[m],cmpScopeLabel(),cmp.dir==='all'?'All players':cmp.dir==='changed'?'Meaningful changes':cmpDirection(cmp.dir)];if(cmp.transition)notes.push($('compare-transition').selectedOptions[0]?.textContent||cmp.transition);if(cmp.injury)notes.push('IR/PUP');
  $('compare-sub').textContent=notes.join(' · ');
  $('compare-head-a').textContent='Before · '+weekLabel(cmp.a1,cmp.a2);$('compare-head-b').textContent='After · '+weekLabel(cmp.b1,cmp.b2);
  $('compare-rows').innerHTML=cmpRows.length?cmpRows.slice(0,cmpLimit).map(cmpRow).join(''):'<div class="empty">No picks match the change filters. Try a different filter or comparison window.</div>';
@@ -877,10 +878,10 @@ function restoreCompare(raw){
   const s=x.state,year=Number(s.year),from=Number(s.draftFrom),to=Number(s.draft);
   if(!DATA.seasons[year]||!Number.isInteger(from)||!Number.isInteger(to)||from<DATA.draft_min||to<from||to>Math.min(year,DATA.draft_max)||!Object.hasOwn(metricNames,s.metric))return false;
   if(!cmpValidPeriods(x.cmp,DATA.seasons[year].last))return false;
-  Object.assign(state,{draftFrom:from,draft:to,year,metric:s.metric,team:DATA.teams[+s.team]&&s.team!==''?String(+s.team):'',mode:['draft','end','played'].includes(s.mode)?s.mode:'draft',round:/^[1-7]$/.test(s.round)?String(s.round):'',pos:Array.isArray(s.pos)?s.pos.filter(v=>Object.values(POSITION_FILTERS).flat().includes(v)):[],role:Object.hasOwn(labels,s.role)?s.role:'',college:typeof s.college==='string'?s.college:'',search:typeof s.search==='string'?s.search.slice(0,200):''});
+  Object.assign(state,{draftFrom:from,draft:to,year,metric:s.metric,team:normalizeMulti('team',s.team),mode:['draft','end','played'].includes(s.mode)?s.mode:'draft',round:normalizeMulti('round',s.round),pos:Array.isArray(s.pos)?s.pos.filter(v=>Object.values(POSITION_FILTERS).flat().includes(v)):[],role:Object.hasOwn(labels,s.role)?s.role:'',college:normalizeMulti('college',s.college),search:typeof s.search==='string'?s.search.slice(0,200):''});
   state.start=1;state.end=DATA.seasons[year].last;cmpYear=year;cmp={...compareDefaults(year),...Object.fromEntries(Object.keys(compareDefaults(year)).filter(k=>Object.hasOwn(x.cmp,k)).map(k=>[k,x.cmp[k]]))};
   if(!['all','up','down','steady','changed'].includes(cmp.dir))cmp.dir='all';if(!['','changed','entered','heavy','limited','lost'].includes(cmp.transition))cmp.transition='';if(!['abs','up','down','pick'].includes(cmp.sort))cmp.sort='abs';
-  for(const k of ['injury','unknown','complete'])cmp[k]=cmp[k]===true;
+  for(const k of ['injury'])cmp[k]=cmp[k]===true;
   cmpNormalize();compareMode=true;cmpLimit=50;render();return true;
  }catch{return false}
 }
@@ -921,7 +922,7 @@ function setupComparison(){
  $('view-standard').addEventListener('click',()=>setCompareMode(false));$('view-comparison').addEventListener('click',()=>setCompareMode(true));
  for(const k of cmpWeekKeys)$('compare-'+k).addEventListener('input',e=>{$('compare-'+k+'-value').textContent=e.target.value;e.target.setAttribute('aria-valuetext','Week '+e.target.value)});
  for(const k of ['a1','a2','b1','b2','dir','sort','transition'])$('compare-'+k).addEventListener('change',e=>updateCompare(k,cmpWeekKeys.includes(k)?+e.target.value:e.target.value));
- for(const k of ['injury','unknown','complete'])$('compare-'+k).addEventListener('change',e=>updateCompare(k,e.target.checked));
+ for(const k of ['injury'])$('compare-'+k).addEventListener('change',e=>updateCompare(k,e.target.checked));
  $('compare-rows').addEventListener('click',e=>{const b=e.target.closest('[data-ci]');if(b)openCompareDetail(+b.dataset.ci)});
  $('compare-more').addEventListener('click',()=>{cmpLimit+=50;renderComparison()});
  $('compare-reset').addEventListener('click',()=>{Object.assign(state,defaultState());cmpYear=state.year;cmp=compareDefaults(state.year);cmpLimit=50;render()});
@@ -931,13 +932,77 @@ function setupComparison(){
  if(location.hash.startsWith('#comparison='))restoreCompare(location.hash);
 }
 
-$('team').innerHTML+=[...DATA.teams].map((t,i)=>'<option value="'+i+'">'+esc(t+' · '+(teamNames[t]||t))+'</option>').join('');
+// 2026 football conference shortcuts, mapped to the draft dataset's college names.
+// Source: https://www.collegefootballschedule.org/teams (2026 season).
+const COLLEGE_CONFERENCES={
+ 'SEC':'Alabama|Arkansas|Auburn|Florida|Georgia|Kentucky|LSU|Mississippi|Mississippi State|Missouri|Oklahoma|South Carolina|Tennessee|Texas|Texas A&M|Vanderbilt',
+ 'Big Ten':'Illinois|Indiana|Iowa|Maryland|Michigan|Michigan State|Minnesota|Nebraska|Northwestern|Ohio State|Oregon|Penn State|Purdue|Rutgers|UCLA|USC|Washington|Wisconsin',
+ 'Big 12':'Arizona|Arizona State|Baylor|BYU|Cincinnati|Colorado|Houston|Iowa State|Kansas|Kansas State|Oklahoma State|TCU|Texas Tech|Central Florida|Utah|West Virginia',
+ 'ACC':'Boston Col.|California|Clemson|Duke|Florida State|Georgia Tech|Louisville|Miami (FL)|North Carolina|North Carolina State|Pittsburgh|SMU|Stanford|Syracuse|Virginia|Virginia Tech|Wake Forest',
+ 'Pac-12':'Boise State|Colorado State|Fresno State|Oregon State|San Diego State|Texas State|Utah State|Washington State',
+ 'American':'Army|Charlotte|East Carolina|Florida Atlantic|Memphis|Navy|North Texas|Rice|Temple|Tulane|Tulsa|Ala-Birmingham|South Florida|Texas-San Antonio',
+ 'Conference USA':'Delaware|Florida International|Jacksonville State|Kennesaw State|Liberty|Middle Tenn. State|Missouri State|New Mexico State|Sam Houston State|Western Kentucky',
+ 'MAC':'Akron|Ball State|Bowling Green|Buffalo|Central Michigan|Eastern Michigan|Kent State|Massachusetts|Miami (OH)|Ohio|Sacramento State|Toledo|Western Michigan',
+ 'Mountain West':'Air Force|Hawaii|Nevada|New Mexico|North Dakota State|Northern Illinois|San Jose State|UNLV|Texas-El Paso|Wyoming',
+ 'Sun Belt':'Appalachian State|Arkansas State|Coastal Carolina|Georgia Southern|Georgia State|James Madison|Louisiana|La-Monroe|Louisiana Tech|Marshall|Old Dominion|South Alabama|Southern Miss|Troy',
+ 'FBS Independents':'Notre Dame|Connecticut'
+};
+const TEAM_DIVISIONS={'AFC East':'BUF MIA NE NYJ','AFC North':'BAL CIN CLE PIT','AFC South':'HOU IND JAX TEN','AFC West':'DEN KC LAC LV','NFC East':'DAL NYG PHI WAS','NFC North':'CHI DET GB MIN','NFC South':'ATL CAR NO TB','NFC West':'ARI LA SF SEA'};
 const collegeOptions=[...new Set(DATA.players.map(p=>p[8]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'en'));
-for(const name of collegeOptions)$('college').add(new Option(name,name));
-if(DATA.players.some(p=>!p[8]))$('college').add(new Option('Not listed','__unlisted__'));
-$('round').innerHTML+=Array.from({length:7},(_,i)=>'<option value="'+(i+1)+'">Round '+(i+1)+'</option>').join('');
+const MULTI_OPTIONS={
+ team:DATA.teams.map((t,i)=>[String(i),t+' · '+(teamNames[t]||t)]),
+ round:Array.from({length:7},(_,i)=>[String(i+1),'Round '+(i+1)]),
+ college:[...collegeOptions.map(n=>[n,n]),...(DATA.players.some(p=>!p[8])?[['__unlisted__','Not listed']]:[])]
+};
+const MULTI_GROUPS={
+ team:Object.fromEntries(Object.entries(TEAM_DIVISIONS).map(([n,v])=>[n,v.split(' ').map(t=>String(DATA.teams.indexOf(t))).filter(v=>v!=='-1')])),
+ round:{'Day 1':['1'],'Day 2':['2','3'],'Day 3':['4','5','6','7']},
+ college:Object.fromEntries(Object.entries(COLLEGE_CONFERENCES).map(([n,v])=>[n,v.split('|').filter(c=>collegeOptions.includes(c))]))
+};
+const MULTI_NAMES={team:'teams',round:'rounds',college:'colleges'};
+function normalizeMulti(k,v){return [...new Set((Array.isArray(v)?v:v===''||v==null?[]:[v]).map(String))].filter(x=>MULTI_OPTIONS[k].some(y=>y[0]===x))}
+function multiLabel(k,short=false){
+ const values=state[k],groups=MULTI_GROUPS[k],exact=Object.keys(groups).find(n=>groups[n].length>0&&groups[n].length===values.length&&groups[n].every(v=>values.includes(v)));
+ if(!values.length)return 'All '+MULTI_NAMES[k];
+ if(exact)return exact;
+ if(values.length<=3)return values.map(v=>k==='team'?team(+v):k==='round'?'R'+v:v==='__unlisted__'?'Not listed':v).join(', ');
+ return short?values.length+' '+MULTI_NAMES[k]:values.length+' '+MULTI_NAMES[k]+' selected';
+}
+function multiToggle(k,values){
+ if(!values.length)return;
+ const selected=new Set(state[k]),all=values.every(v=>selected.has(v));
+ values.forEach(v=>all?selected.delete(v):selected.add(v));
+ change(k,[...selected]);
+}
+function multiOpen(k,open){
+ $(k+'-panel').hidden=!open;$(k+'-toggle').setAttribute('aria-expanded',String(open));
+}
+function syncMulti(){
+ for(const k of Object.keys(MULTI_OPTIONS)){
+  $(k+'-summary').textContent=multiLabel(k);$(k+'-all').setAttribute('aria-pressed',String(!state[k].length));
+  MULTI_OPTIONS[k].forEach(([v],i)=>{$(k+'-opt-'+i).checked=state[k].includes(v)});
+  Object.entries(MULTI_GROUPS[k]).forEach(([n,vs],i)=>{const el=$(k+'-group-'+i),count=vs.filter(v=>state[k].includes(v)).length;el.checked=vs.length>0&&count===vs.length;el.indeterminate=count>0&&count<vs.length;el.disabled=!vs.length});
+ }
+}
+function setupMulti(){
+ for(const k of Object.keys(MULTI_OPTIONS)){
+  const groupHtml=Object.entries(MULTI_GROUPS[k]).map(([n,vs],i)=>'<label class="pos-option pos-subgroup"><input type="checkbox" id="'+k+'-group-'+i+'"><span>'+esc(n)+'</span></label>').join('');
+  const optionHtml=MULTI_OPTIONS[k].map(([v,n],i)=>'<label class="pos-option" id="'+k+'-row-'+i+'"><input type="checkbox" id="'+k+'-opt-'+i+'"><span>'+(k==='team'?teamIdentity(team(+v),'Team')+' '+esc(teamNames[team(+v)]||team(+v)):esc(n))+'</span></label>').join('');
+  $(k+'-groups').innerHTML=groupHtml;$(k+'-options').innerHTML=optionHtml;
+  Object.entries(MULTI_GROUPS[k]).forEach(([n,vs],i)=>$(k+'-group-'+i).addEventListener('change',()=>multiToggle(k,vs)));
+  MULTI_OPTIONS[k].forEach(([v],i)=>$(k+'-opt-'+i).addEventListener('change',()=>multiToggle(k,[v])));
+  $(k+'-toggle').addEventListener('click',()=>{const open=$(k+'-panel').hidden;Object.keys(MULTI_OPTIONS).filter(x=>x!==k).forEach(x=>multiOpen(x,false));multiOpen(k,open)});
+  $(k+'-all').addEventListener('click',()=>change(k,[]));
+  $(k+'-done').addEventListener('click',()=>{multiOpen(k,false);$(k+'-toggle').focus()});
+  $(k+'-field').addEventListener('keydown',e=>{if(e.key==='Escape'&&!$(k+'-panel').hidden){e.preventDefault();multiOpen(k,false);$(k+'-toggle').focus()}});
+  document.addEventListener('click',e=>{if(!$(k+'-field').contains(e.target))multiOpen(k,false)});
+ }
+ $('college-search').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();MULTI_OPTIONS.college.forEach(([v,n],i)=>{$('college-row-'+i).hidden=!n.toLowerCase().includes(q)})});
+}
+
+setupMulti();
 for(const [id,key] of [['draft-from','draftFrom'],['draft-year','draft'],['season','year'],['start-week','start'],['end-week','end']])$(id).addEventListener('input',e=>change(key,Number(e.target.value)));
-for(const [id,key] of [['team-mode','mode'],['team','team'],['round','round'],['role','role'],['college','college']])$(id).addEventListener('change',e=>change(key,e.target.value));
+for(const [id,key] of [['team-mode','mode'],['role','role']])$(id).addEventListener('change',e=>change(key,e.target.value));
 
 for(const key of Object.keys(POSITION_FILTERS))$('pos-'+key).addEventListener('change',()=>togglePosition(key));
 $('position-toggle').addEventListener('click',()=>openPosition($('position-panel').hidden));
