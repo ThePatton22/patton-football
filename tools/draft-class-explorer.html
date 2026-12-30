@@ -1275,7 +1275,7 @@ function drawGraphicPage(canvas,model,pageIndex,logos={}){
  if(pg.label){graphicText(c,pg.label,margin,yy,17,GCOL.dark,true,w-margin*2)}
  const top=headerH,pairHead=model.comparison?20:0;
  for(let i=0;i<pg.cols.length;i++){const g=pg.cols[i],x=bodyX+i*(model.colW+gap);
-  gRect(c,x,top,model.colW,28,GCOL.head);graphicText(c,g.label+' · '+g.items.length+(g.items.length!==g.total?' / '+g.total:'')+' picks',x+8,top+19,14,'#fff',true,model.colW-16);
+  gRect(c,x,top,model.colW,28,GCOL.head);graphicText(c,g.label+' · '+g.items.length+(g.items.length===1?' pick':' picks'),x+8,top+19,14,'#fff',true,model.colW-16);
   if(model.comparison){const half=(model.colW-14)/2;graphicText(c,'Before · '+shortWeek(model.cmp.a1,model.cmp.a2),x+8,top+44,12,GCOL.muted,true,half-10);graphicText(c,'After · '+shortWeek(model.cmp.b1,model.cmp.b2),x+half+22,top+44,12,GCOL.muted,true,half-10)}
   for(let j=0;j<g.items.length;j++){const r=g.items[j],cy=top+34+pairHead+j*model.rowH,ch=model.rowH-5;
    if(model.comparison){const pairGap=14,cw=(model.colW-pairGap)/2;
