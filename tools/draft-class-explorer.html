@@ -363,6 +363,14 @@ body.comparing .control-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
  #detail .aggregate-grid b{font-size:16px}
 }
 
+/* A small, text-independent flag for existing IR/PUP badges; no role-color changes. */
+.injury-status::before{
+ content:"";display:inline-block;width:.86em;height:.9em;margin-right:.28em;
+ vertical-align:-.045em;background:currentColor;
+ clip-path:polygon(0 0,100% 0,100% 60%,16% 60%,16% 100%,0 100%);
+}
+@media(forced-colors:active){.injury-status::before{background:CanvasText;forced-color-adjust:none}}
+
 </style></head>
 <body><div class="football-banner">🏈 &nbsp; PATTON.FOOTBALL &nbsp; 🏈</div>
 <nav class="site-nav" aria-label="Patton Football navigation"><a class="site-brand" href="../index.html">patton<span>.</span>football</a><div class="site-links"><a href="../index.html#writing">Writing</a><div class="draft-nav"><button type="button" class="draft-nav-toggle" aria-expanded="false" aria-controls="draft-nav-panel">Draft Tools <span class="nav-chevron" aria-hidden="true">▾</span></button><div id="draft-nav-panel" class="draft-nav-panel" hidden><a class="draft-nav-item" href="draft-class-explorer.html" aria-current="page">Draft Class Explorer</a><a class="draft-nav-item" href="draft-trade-explorer.html">Draft Trade Explorer</a><span class="draft-nav-item draft-nav-planned">Window Comparison<span class="draft-nav-status">Coming soon</span></span></div></div><a href="../index.html#team-building">Team Building</a><a href="../index.html#tools">Data &amp; Tools</a><a href="../index.html#about">About</a></div></nav>
@@ -1026,7 +1034,13 @@ function cmpExportGraphic(){
  list.forEach((r,i)=>{const y=249+i*144,p=r.b.p,k=cmpClass(r.delta);
   for(const [j,x,v,phase,role] of [[0,r.a,r.av,r.ap,r.ar],[1,r.b,r.bv,r.bp,r.br]]){const left=xs[j];c.fillStyle=fills[role]||'#fff';c.fillRect(left,y,cw,134);
    t(fit('#'+p[2]+' '+p[4],cw-24,22,true),left+12,y+25,22,'#19382b',true);
-   t(fit(p[0]+' · '+team(p[3])+' '+p[5]+' · '+x.aff.label,cw-24,17),left+12,y+48,17,x.aff.injury?'#a71922':'#43564b');
+   if(x.aff.injury){
+    const prefix=p[0]+' · '+team(p[3])+' '+p[5]+' · ',color='#a71922';
+    t(prefix,left+12,y+48,17,'#43564b');
+    const fx=left+12+c.measureText(prefix).width;c.fillStyle=color;
+    c.fillRect(fx,y+35,2,14);c.fillRect(fx+2,y+35,10,8);
+    t(fit(x.aff.label,Math.max(17,left+cw-12-fx-17),17),fx+17,y+48,17,color);
+   }else t(fit(p[0]+' · '+team(p[3])+' '+p[5]+' · '+x.aff.label,cw-24,17),left+12,y+48,17,'#43564b');
    t(cmpFractionText(x,phase),left+12,y+76,19,'#19382b',true);t(cmpPct(x,v),left+cw-100,y+76,24,'#19382b',true);
    c.fillStyle='#fff';c.fillRect(left+12,y+84,cw-24,6);c.fillStyle='#344b40';if(v!==null)c.fillRect(left+12,y+84,(cw-24)*Math.max(0,Math.min(1,v)),6);
    t(fit(cmpRoleLong(role)+' · '+cmpMeasure(x),cw-24,16),left+12,y+108,16,'#43564b');
