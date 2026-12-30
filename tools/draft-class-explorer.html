@@ -322,6 +322,36 @@ body.comparing .control-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 .compare-week-fields .field{min-width:0}.compare-week-fields input[type=range]{width:100%;margin:0}.compare-week-fields .fieldhead{gap:5px}.compare-week-fields .fieldhead label{margin:0}.compare-week-fields .ticks{margin-top:2px}
 
 .multi-heading{padding:6px 10px;font-size:11px;font-weight:700;text-transform:uppercase;color:#52615a;background:#e5e8df}.multi-field .position-panel label[hidden]{display:none!important}.multi-field .position-panel input[type=search]{width:calc(100% - 16px);margin:6px 8px;padding:7px}.multi-bottom{position:sticky;bottom:0;padding:8px;background:white;border-top:1px solid #aab1a7;text-align:right}.multi-bottom button{padding:5px 16px}.multi-field .position-toggle span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.multi-field .position-panel .team-logo{vertical-align:middle}.multi-field .position-panel{left:0;right:auto}#college-panel{left:auto;right:0}@media(max-width:650px){.multi-field .position-panel{left:auto;right:auto}}
+/* Compact player detail: game history before research evidence. */
+#detail .detail-compact{border:1px solid #d2d9d1;border-radius:7px;background:#f5f7f3;padding:10px 12px;margin:0 0 14px}
+#detail .detail-scope{margin:0 0 6px;color:#536158;font-size:12px;font-weight:650}
+#detail .detail-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#detail .detail-kpi{min-width:0;display:flex;flex-direction:column}
+#detail .detail-kpi + .detail-kpi{border-left:1px solid #d2d9d1;padding-left:12px}
+#detail .detail-kpi span{font-size:12px;font-weight:650;color:#40564b}
+#detail .detail-kpi b{font-size:25px;line-height:1.2;color:#172d26;font-variant-numeric:tabular-nums}
+#detail .detail-kpi small{font-size:12px;color:#526158}
+#detail .detail-status{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;gap:4px 10px;border-top:1px solid #d2d9d1;margin-top:8px;padding-top:7px;font-size:13px}
+#detail .detail-status>span:not(.injury-status){font-weight:650;color:#315a47}
+#detail .weekly-heading{font-size:16px;color:#172d26;margin:0 0 7px}
+#detail .weekly-note{font-size:12px;color:#526158;margin:5px 0 8px}
+#detail .detail-method{margin:14px 0 0;padding:0;border:1px solid #cdd4c7;border-radius:6px;background:#f5f7f3}
+#detail .detail-method>summary{padding:10px 12px;font-size:14px;cursor:pointer;font-weight:700;color:#172d26}
+#detail .detail-method-inner{padding:0 10px 10px}
+#detail .detail-method .detail-values{margin-top:6px}
+#detail .detail-method .detail-note:last-child{margin-bottom:0}
+@media screen and (max-width:650px){
+ #detail .dialog-body{padding:9px 10px}
+ #detail .detail-compact{padding:8px 10px;margin-bottom:10px}
+ #detail .detail-kpi b{font-size:23px}
+ #detail .detail-status{font-size:12px}
+ #detail tbody tr{padding:6px 9px;margin-bottom:7px}
+ #detail tbody tr td{padding:4px 0;font-size:13px}
+ #detail tbody td:nth-child(6)::before{content:"Roster status"}
+ #detail tbody td:nth-child(7)::before{content:"Game stats"}
+ #detail tbody td:nth-child(7){min-width:0;font-size:12px}
+}
+
 </style></head>
 <body><div class="football-banner">🏈 &nbsp; PATTON.FOOTBALL &nbsp; 🏈</div>
 <nav class="site-nav" aria-label="Patton Football navigation"><a class="site-brand" href="../index.html">patton<span>.</span>football</a><div class="site-links"><a href="../index.html#writing">Writing</a><div class="draft-nav"><button type="button" class="draft-nav-toggle" aria-expanded="false" aria-controls="draft-nav-panel">Draft Tools <span class="nav-chevron" aria-hidden="true">▾</span></button><div id="draft-nav-panel" class="draft-nav-panel" hidden><a class="draft-nav-item" href="draft-class-explorer.html" aria-current="page">Draft Class Explorer</a><a class="draft-nav-item" href="draft-trade-explorer.html">Draft Trade Explorer</a><span class="draft-nav-item draft-nav-planned">Window Comparison<span class="draft-nav-status">Coming soon</span></span></div></div><a href="../index.html#team-building">Team Building</a><a href="../index.html#tools">Data &amp; Tools</a><a href="../index.html#about">About</a></div></nav>
@@ -706,7 +736,7 @@ function openDetail(i){
  $('detail').classList.toggle('has-boxscores',hasBoxes);
  const extra=hasBoxes?'<th>Traditional game stats</th>':'';
  const boxNote=hasBoxes?(DATA.boxscores.identity_missing.includes(i)?'No linked GSIS player ID for this pick. Weekly box scores cannot be joined reliably.':'Box scores: regular-season stats across any club; 2026 limited to Week 15 to match snap coverage. 2013–2020 and 2026 backfilled December 27, 2026.  No linked stat line does not mean zero production; a team with no linked snap row has dashes for snaps. Tkl* sums solo, tackles with assist and tackle assists; INT = interceptions, PD = passes defended, FF = forced fumbles. Penalties are recorded penalties, not a blocking grade.'):'Traditional game stats are unavailable for this season in the research snapshot. Snap counts remain available.';
- let history='';
+ let history='';const ranks=[];
  const rs=new Map();for(const r of x.rosters){if(!rs.has(r[0]))rs.set(r[0],[]);rs.get(r[0]).push(r)}
  for(let w=state.start;w<=state.end;w++){
   const ss=x.snaps.filter(r=>r[0]===w),rr=rs.get(w)||[];
@@ -723,11 +753,25 @@ function openDetail(i){
     const pct=percent(count/total,1).replace(/\.0%$/,'%');
     return '<td class="num week-snap"><span class="week-snap-count">'+count+' / '+total+'</span><span class="week-snap-share">'+pct+'</span></td>';
    };
-   history+='<tr><td>'+w+'</td><td>'+(t===null?'—':teamIdentity(team(t),'Game club'))+'</td>'+snapcell(2)+snapcell(3)+snapcell(4)+'<td class="nowrap">'+(snap?esc(rankLabel(snap)):'—')+'</td><td>'+ros+'</td>'+(!hasBoxes?'':'<td class="box-stat">'+(t===null?'—':boxStatLine(p,box))+'</td>')+'</tr>';
+   if(snap)ranks.push('W'+w+' '+esc(team(t))+' '+esc(rankLabel(snap)));
+   history+='<tr><td>'+w+'</td><td>'+(t===null?'—':teamIdentity(team(t),'Game club'))+'</td>'+snapcell(2)+snapcell(3)+snapcell(4)+'<td>'+ros+'</td>'+(!hasBoxes?'':'<td class="box-stat">'+(t===null?'—':boxStatLine(p,box))+'</td>')+'</tr>';
   }
  }
- $('detail-body').innerHTML='<div class="detail-values">'+val(percent(x.own.value,1),'Draft club full-window · '+x.own.phase)+val(percent(x.ownPlayed.value,1),'Draft club games played · '+x.ownPlayed.phase)+val(percent(x.anyFull.value,1)+(x.unresolvedWeeks.length&&x.anyFull.value!==null?'*':''),'Any-club whole window · '+x.anyFull.phase)+val(percent(x.any.value,1),'Any-club games played · '+x.any.phase)+val(x.ownPlayedGames+' / '+x.ownGames,'Draft-club games with snaps / covered games')+val(x.snaps.length+' / '+x.anyFullGames+(x.unresolvedWeeks.length?' *':''),'Any-club games with snaps / observed club games')+val(labels[x.role],metricNames[state.metric])+val(x.aff.label,'End-week affiliation',x.aff.injury)+'</div><p class="detail-note"><strong>End-week evidence:</strong> '+esc(x.aff.description)+'<br><strong>Draft-club O / D / ST:</strong> '+esc(cells(x.ownNum,x.ownDen))+'<br><strong>Draft-club games played O / D / ST:</strong> '+esc(cells(x.ownNum,x.ownPlayedDen))+'<br><strong>Any-club whole window O / D / ST:</strong> '+esc(cells(x.anyNum,x.anyFullDen))+'<br><strong>Any-club games played O / D / ST:</strong> '+esc(cells(x.anyNum,x.anyDen))+'<br><strong>Whole-window affiliation evidence:</strong> '+esc(x.unresolvedWeeks.length?'* Partial coverage: unresolved weeks '+x.unresolvedWeeks.join(', ')+' excluded from denominator. No affiliation inferred.':'All selected weeks have an observed club; bye weeks excluded.')+'<br>Heavy rotation ≥40% of selected O/D opportunities. Position snap rank below is supplementary only. O/D appearances (any club): '+x.mainGames+'.<br><strong>Weekly snaps:</strong> player snaps / estimated team snaps in the same game and phase; percentage shown below. A dash means no linked snap record, not necessarily zero.</p><p class="box-note">'+esc(boxNote)+'</p><div class="tablewrap"><table><thead><tr><th>Week</th><th>'+ (hasBoxes?'Game club':'Snap club') +'</th><th>O snaps</th><th>D snaps</th><th>ST snaps</th><th>Position snap rank</th><th>Roster observation</th>'+extra+'</tr></thead><tbody>'+history+'</tbody></table></div>';
- $('detail').showModal();
+ // Summarize both denominators in the selected club scope; reserve all four
+ // bases and calculation evidence for the disclosure below the weekly history.
+ const any=isAnyMetric(state.metric),whole=any?x.anyFull:x.own,played=any?x.any:x.ownPlayed;
+ const nums=any?x.anyNum:x.ownNum,wholeDen=any?x.anyFullDen:x.ownDen,playedDen=any?x.anyDen:x.ownPlayedDen;
+ const partial=any&&x.unresolvedWeeks.length>0,phaseName={O:'Offensive',D:'Defensive',ST:'Special teams','O/D':'Offense / defense'};
+ const compact=(v,d,title,mark=false)=>{
+  const j=['O','D','ST'].indexOf(v.phase),fraction=j>=0&&d[j]>0?nums[j].toLocaleString()+' / '+d[j].toLocaleString()+' snaps':'Snap share unavailable';
+  return '<div class="detail-kpi"><span>'+esc(title+(whole.phase!==played.phase?' · '+v.phase:''))+'</span><b>'+percent(v.value,1)+(mark?'*':'')+'</b><small>'+esc(fraction)+'</small></div>';
+ };
+ const games=any?x.snaps.length:x.ownPlayedGames,gameTotal=any?x.anyFullGames:x.ownGames;
+ const summary='<section class="detail-compact" aria-label="Playing time summary"><p class="detail-scope">'+esc(any?'Any club':'Drafting club')+' · '+esc(whole.phase===played.phase?(phaseName[whole.phase]||whole.phase)+' snaps':'Snap share by phase')+ '</p><div class="detail-kpis">'+compact(whole,wholeDen,'Whole window',partial)+compact(played,playedDen,'When playing')+'</div><div class="detail-status"><strong>'+games+' of '+gameTotal+(partial?'*':'')+' games with snaps</strong><span class="'+(x.aff.injury?'injury-status':'')+'">'+esc(x.aff.label)+'</span></div>'+(partial?'<p class="weekly-note">* Incomplete club coverage; unresolved weeks excluded.</p>':'')+'</section>';
+ const evidence='<div class="detail-values">'+val(percent(x.own.value,1),'Draft club full-window · '+x.own.phase)+val(percent(x.ownPlayed.value,1),'Draft club games played · '+x.ownPlayed.phase)+val(percent(x.anyFull.value,1)+(x.unresolvedWeeks.length&&x.anyFull.value!==null?'*':''),'Any-club whole window · '+x.anyFull.phase)+val(percent(x.any.value,1),'Any-club games played · '+x.any.phase)+val(x.ownPlayedGames+' / '+x.ownGames,'Draft-club games with snaps / covered games')+val(x.snaps.length+' / '+x.anyFullGames+(x.unresolvedWeeks.length?' *':''),'Any-club games with snaps / observed club games')+val(labels[x.role],metricNames[state.metric])+val(x.aff.label,'End-week affiliation',x.aff.injury)+'</div><p class="detail-note"><strong>End-week evidence:</strong> '+esc(x.aff.description)+'<br><strong>Draft-club O / D / ST:</strong> '+esc(cells(x.ownNum,x.ownDen))+'<br><strong>Draft-club games played O / D / ST:</strong> '+esc(cells(x.ownNum,x.ownPlayedDen))+'<br><strong>Any-club whole window O / D / ST:</strong> '+esc(cells(x.anyNum,x.anyFullDen))+'<br><strong>Any-club games played O / D / ST:</strong> '+esc(cells(x.anyNum,x.anyDen))+'<br><strong>Whole-window affiliation evidence:</strong> '+esc(x.unresolvedWeeks.length?'* Partial coverage: unresolved weeks '+x.unresolvedWeeks.join(', ')+' excluded from denominator. No affiliation inferred.':'All selected weeks have an observed club; bye weeks excluded.')+'<br>Heavy rotation ≥40% of selected O/D opportunities. Position snap rank is supplementary only. O/D appearances (any club): '+x.mainGames+'.<br><strong>Weekly snaps:</strong> player snaps / estimated team snaps in the same game and phase; percentage shown below. A dash means no linked snap record, not necessarily zero.</p><p class="box-note">'+esc(boxNote)+'</p>';
+ const weekly='<div class="tablewrap"><table><thead><tr><th>Week</th><th>'+ (hasBoxes?'Game club':'Snap club') +'</th><th>O snaps</th><th>D snaps</th><th>ST snaps</th><th>Roster status</th>'+extra+'</tr></thead><tbody>'+history+'</tbody></table></div>';
+ $('detail-body').innerHTML=summary+'<h3 class="weekly-heading">Weekly game data</h3><p class="weekly-note">Snaps / team snaps · — means no linked record.</p>'+(!hasBoxes?'<p class="weekly-note">Game statistics are unavailable for this season.</p>':DATA.boxscores.identity_missing.includes(i)?'<p class="weekly-note">Game statistics could not be linked for this player.</p>':'')+weekly+'<details class="detail-method"><summary>Data &amp; methodology</summary><div class="detail-method-inner">'+evidence+'<p class="detail-note"><strong>Position snap rank by week:</strong> '+(ranks.length?ranks.join(' · '):'No rank available')+'</p></div></details>';
+ $('detail').showModal();$('detail').scrollTop=0;
 }
 function csvCell(x){return '"'+String(x??'').replace(/"/g,'""')+'"'}
 function exportRows(){
