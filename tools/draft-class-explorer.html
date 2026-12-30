@@ -1267,7 +1267,7 @@ function drawGraphicPage(canvas,model,pageIndex,logos={}){
  graphicText(c,'PATTON.FOOTBALL',margin,28,19,'#fff',true);
  graphicText(c,title,margin,77,28,GCOL.dark,true,w-margin*2);
  graphicText(c,period,margin,104,21,GCOL.dark,true,w-margin*2);
- graphicText(c,metricNames[model.metric]+' · '+model.count+' picks · Page '+(pageIndex+1)+'/'+model.pages.length,margin,126,14,GCOL.muted,true,w-margin*2);
+ graphicText(c,({own:'Snap share · Drafting team · Includes missed games',ownPlayed:'Snap share · Drafting team · Only games played',anyFull:'Snap share · Any team · Includes missed games',any:'Snap share · Any team · Only games played'})[model.metric],margin,126,14,GCOL.muted,true,w-margin*2);
  let yy=146;for(const line of meta){graphicText(c,line,margin,yy,14,GCOL.muted,false,w-margin*2);yy+=17}
  // Compact color key; text labels are also preserved in the header.
  let xx=margin;for(const [key,label] of [['starter','Heavy ≥40%'],['backup','Limited'],['zero','No snaps'],['special','ST/specialist'],['unknown','Unclear']]){c.font='400 13px sans-serif';const tw=c.measureText(label).width;if(xx+tw+24>w-margin){xx=margin;yy+=16}gRect(c,xx,yy-11,12,12,GCOL.fills[key]);gRect(c,xx,yy-11,2,12,GCOL.edge[key]);graphicText(c,label,xx+16,yy,13,GCOL.muted);xx+=tw+28}
