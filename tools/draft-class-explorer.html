@@ -258,7 +258,7 @@ body.comparing .control-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 .role-tag.starter{background:#dcecd4;color:#24492a;border-color:#b4c7aa}
 .role-tag.backup{background:#fcf0d4;color:#6e5319;border-color:#dfcda2}
 .role-tag.special{background:#f1e3e9;border-color:#d8bac9}
-.compare-more{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:10px 0;font-size:12px}
+
 .compare-note{font-size:12px;color:#4c5f50;margin-top:8px}
 .compare-share-settings{display:flex;gap:6px;margin-top:8px}
 .compare-share-settings input{min-width:0;flex:1}
@@ -274,7 +274,7 @@ body.comparing .control-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 .compare-head{margin:12px 0 7px;letter-spacing:0;text-transform:none;font-size:15px}
 .compare-head span:first-child,.compare-head span:last-child{display:block;grid-column:auto;background:#254c39;color:white;border-radius:4px;padding:10px 12px}
 .compare-head span:nth-child(2){background:none}
-.compare-pair{margin-bottom:7px}
+.compare-pair{margin-bottom:7px;content-visibility:auto;contain-intrinsic-size:auto 155px}
 .compare-card{font:inherit;text-align:left;min-width:0;width:100%;align-self:stretch;border:1px solid #b8c7b7;border-left:4px solid #899b8b;border-radius:6px;padding:10px 12px;cursor:pointer;color:#18342a;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:6px;background:#fff}
 .compare-card:focus-visible,.compare-card:hover{outline:2px solid #426e5b;outline-offset:1px}
 .compare-card.starter{background:#d9edcf;border-left-color:#48834b}
@@ -459,12 +459,12 @@ body.comparing .control-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 </div>
 <section class="comparison-only" id="compare-results" aria-label="Comparison results">
  <div class="compare-summary" id="compare-summary" aria-live="polite"></div>
- <div class="compare-title"><h2 id="compare-title">Playing time changes</h2><div class="compare-actions"><button class="small-btn" id="compare-reset">Reset</button><button class="small-btn" id="compare-copy">Copy share link</button><button class="small-btn" id="compare-csv">Export CSV</button><button class="small-btn primary" id="compare-png">Export graphic</button></div></div>
+ <div class="compare-title"><h2 id="compare-title">Playing time changes</h2><div class="compare-actions"><button class="small-btn" id="compare-reset">Reset View</button><button class="small-btn" id="compare-copy">Copy share link</button><button class="small-btn" id="compare-csv">Export CSV</button><button class="small-btn primary" id="compare-png">Export graphic</button></div></div>
  <p class="compare-sub" id="compare-sub"></p>
  <div class="compare-share-settings" id="compare-share-panel" hidden><input id="compare-settings" type="text" aria-label="Copied or pasted comparison settings"><button class="small-btn" id="compare-load">Load settings</button></div>
  <p id="compare-feedback" class="compare-note" role="status"></p>
  <div class="compare-sheet" id="compare-sheet"><div class="pair-legend"><span>Card color = workload role · Corner label = change</span><span class="up">▲ More playing time</span><span class="down">▼ Less playing time</span><span class="steady">Similar share (within 5 points)</span><span class="unavailable">Not comparable</span></div><div class="compare-head"><span id="compare-head-a">Period A</span><span></span><span id="compare-head-b">Period B</span></div><div id="compare-rows"></div></div>
- <div class="compare-more"><span id="compare-count"></span><button class="small-btn" id="compare-more">Show 50 more</button></div>
+
  <p class="compare-note">Each fraction is player snaps / team snap opportunities in that period, using the selected basis. Percentages are rounded; comparisons use unrounded shares. A neutral corner label means within 5 percentage points, not necessarily identical. A gray corner label means the shares cannot be compared. * = partial observed-team coverage, not a complete all-games comparison. Click either card for full covered-season player details, including weekly snaps, roster history and available box scores. Graphics include all matching picks across as many pages as needed. Pick order groups by round; ranked sorts retain ranking.</p>
 </section>
 <details class="method" id="sources"><summary>How roles, snap shares and team affiliation are measured</summary>
@@ -1009,7 +1009,7 @@ function exportRows(){
  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='patton-football-draft-'+draftWindowLabel()+'-season-'+state.year+'-weeks-'+state.start+'-'+state.end+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 const compareDefaults=year=>{let last=DATA.seasons[year].last,mid=Math.min(8,Math.max(1,last-1));return {a1:1,a2:mid,b1:Math.min(last,mid+1),b2:last,dir:'all',transition:'',sort:'pick',injury:false}};
-let compareMode=false,cmp=compareDefaults(state.year),cmpRows=[],cmpBase=[],cmpCacheKey='',cmpLimit=50,cmpYear=state.year;
+let compareMode=false,cmp=compareDefaults(state.year),cmpRows=[],cmpBase=[],cmpCacheKey='',cmpYear=state.year;
 const weekLabel=(a,b)=>a===b?'Week '+a:'Weeks '+a+'–'+b;
 const shortWeek=(a,b)=>a===b?'W'+a:'W'+a+'–'+b;
 const cmpRole=r=>({starter:'Heavy',backup:'Limited',zero:'No snaps',special:'ST / specialist',unknown:'Unclear'})[r];
@@ -1118,16 +1118,16 @@ function renderComparison(){
  const notes=[state.year+' '+weekLabel(cmp.a1,cmp.a2)+' → '+weekLabel(cmp.b1,cmp.b2),metricNames[m],cmpScopeLabel(),cmp.dir==='all'?'All players':cmp.dir==='changed'?'Meaningful changes':cmpDirection(cmp.dir)];if(cmp.transition)notes.push($('compare-transition').selectedOptions[0]?.textContent||cmp.transition);if(cmp.injury)notes.push('IR/PUP');
  $('compare-sub').textContent=notes.join(' · ');
  $('compare-head-a').textContent='Before · '+weekLabel(cmp.a1,cmp.a2);$('compare-head-b').textContent='After · '+weekLabel(cmp.b1,cmp.b2);
- $('compare-rows').innerHTML=cmpRows.length?cmpRows.slice(0,cmpLimit).map(cmpRow).join(''):'<div class="empty">No picks match the change filters. Try a different filter or comparison window.</div>';
- $('compare-count').textContent='Showing '+Math.min(cmpRows.length,cmpLimit)+' of '+cmpRows.length+' picks';$('compare-more').hidden=cmpRows.length<=cmpLimit;
+ $('compare-rows').innerHTML=cmpRows.length?cmpRows.map(cmpRow).join(''):'<div class="empty">No picks match the change filters. Try a different filter or comparison window.</div>';
+
 }
-function setCompareMode(v){compareMode=v;cmpLimit=50;render()}
+function setCompareMode(v){compareMode=v;render()}
 function updateCompare(k,v){
  const next={...cmp,[k]:v};
  if(k==='a1'&&next.a1>next.a2)next.a2=next.a1;if(k==='a2'&&next.a2<next.a1)next.a1=next.a2;
  if(k==='b1'&&next.b1>next.b2)next.b2=next.b1;if(k==='b2'&&next.b2<next.b1)next.b1=next.b2;
  if(!cmpValidPeriods(next,DATA.seasons[state.year].last)){syncCompare();return false}
- cmp=next;cmpLimit=50;render();return true;
+ cmp=next;render();return true;
 }
 function openCompareDetail(i){
  if(!cmpRows.some(x=>x.b.i===i))return;
@@ -1153,7 +1153,7 @@ function restoreCompare(raw){
   state.start=1;state.end=DATA.seasons[year].last;cmpYear=year;cmp={...compareDefaults(year),...Object.fromEntries(Object.keys(compareDefaults(year)).filter(k=>Object.hasOwn(x.cmp,k)).map(k=>[k,x.cmp[k]]))};
   if(!['all','up','down','steady','changed'].includes(cmp.dir))cmp.dir='all';if(!['','changed','entered','heavy','limited','lost'].includes(cmp.transition))cmp.transition='';if(!['abs','up','down','pick'].includes(cmp.sort))cmp.sort='abs';
   for(const k of ['injury'])cmp[k]=cmp[k]===true;
-  cmpNormalize();compareMode=true;cmpLimit=50;render();return true;
+  cmpNormalize();compareMode=true;render();return true;
  }catch{return false}
 }
 function cmpDownload(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
@@ -1217,7 +1217,7 @@ function restoreShared(raw){
    cmp=compareDefaults(year);cmpYear=year;
   }
   Object.assign(state,{draftFrom,draft,year,start,end,group:s.group==='round'?'round':'class',metric:s.metric,team:normalizeMulti('team',s.team),mode:['draft','end','played'].includes(s.mode)?s.mode:'draft',round:normalizeMulti('round',s.round),pos:Array.isArray(s.pos)?[...new Set(s.pos.filter(v=>Object.values(POSITION_FILTERS).flat().includes(v)))]:[],college:normalizeMulti('college',s.college),affiliation:normalizeMulti('affiliation',s.affiliation),search:typeof s.search==='string'?s.search.slice(0,200):''});
-  compareMode=x.view==='comparison';cmpLimit=50;render();return true;
+  compareMode=x.view==='comparison';render();return true;
  }catch{return false}
 }
 function shareURL(){return location.href.split('#')[0]+viewHash()}
@@ -1386,8 +1386,8 @@ function setupComparison(){
  for(const k of ['a1','a2','b1','b2','dir','sort','transition'])$('compare-'+k).addEventListener('change',e=>updateCompare(k,cmpWeekKeys.includes(k)?+e.target.value:e.target.value));
  for(const k of ['injury'])$('compare-'+k).addEventListener('change',e=>updateCompare(k,e.target.checked));
  $('compare-rows').addEventListener('click',e=>{const b=e.target.closest('[data-ci]');if(b)openCompareDetail(+b.dataset.ci)});
- $('compare-more').addEventListener('click',()=>{cmpLimit+=50;renderComparison()});
- $('compare-reset').addEventListener('click',()=>{Object.assign(state,defaultState());cmpYear=state.year;cmp=compareDefaults(state.year);cmpLimit=50;render()});
+
+ $('compare-reset').addEventListener('click',()=>{Object.assign(state,defaultState());cmpYear=state.year;cmp=compareDefaults(state.year);render()});
  $('compare-csv').addEventListener('click',cmpExportCSV);
   $('compare-load').addEventListener('click',()=>{$('compare-feedback').textContent=restoreCompare($('compare-settings').value)?'Comparison settings restored.':'Invalid settings. Period A must end before Period B begins.'});
  if(location.hash.startsWith('#comparison='))restoreCompare(location.hash);
