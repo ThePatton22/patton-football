@@ -410,6 +410,13 @@ body.comparing .control-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 .metric-help-text{position:absolute;z-index:20;top:100%;left:0;right:0;min-width:0;padding:10px 12px;border:1px solid #b6c5bc;border-radius:5px;box-shadow:0 3px 10px #142b2420;background:#fff;color:#263d34;font-size:12px;line-height:1.45;font-weight:400}
 .metric-help-text[hidden]{display:none}
 @media(max-width:600px){.metric-help-toggle{width:36px;height:36px}.metric-help-toggle::before{inset:9px}}
+
+.filter-row>.field>label,.filter-row .team-filter-label{min-height:30px;display:flex;align-items:center;margin:0}
+.team-filter-label .metric-help-toggle{width:30px;height:30px;flex:0 0 30px}
+.team-filter-label .metric-help-toggle::before{inset:6px}
+.team-filter-help{width:min(320px,calc(100vw - 48px));right:auto;line-height:1.45}
+.team-filter-help strong:not(:first-child){display:inline-block;margin-top:5px}
+@media(max-width:600px){.filter-row>.field>label,.filter-row .team-filter-label{min-height:36px}.team-filter-label .metric-help-toggle{width:36px;height:36px;flex-basis:36px}.team-filter-label .metric-help-toggle::before{inset:9px}}
 </style></head>
 <body><div class="football-banner">🏈 &nbsp; PATTON.FOOTBALL &nbsp; 🏈</div>
 <nav class="site-nav" aria-label="Patton Football navigation"><a class="site-brand" href="../index.html">patton<span>.</span>football</a><div class="site-links"><a href="../index.html#writing">Writing</a><div class="draft-nav"><button type="button" class="draft-nav-toggle" aria-expanded="false" aria-controls="draft-nav-panel">Draft Tools <span class="nav-chevron" aria-hidden="true">▾</span></button><div id="draft-nav-panel" class="draft-nav-panel" hidden><a class="draft-nav-item" href="draft-class-explorer.html" aria-current="page">Draft Class Explorer</a><a class="draft-nav-item" href="draft-trade-explorer.html">Draft Trade Explorer</a><span class="draft-nav-item draft-nav-planned">Window Comparison<span class="draft-nav-status">Coming soon</span></span></div></div><a href="../index.html#team-building">Team Building</a><a href="../index.html#tools">Data &amp; Tools</a><a href="../index.html#about">About</a></div></nav>
@@ -432,7 +439,7 @@ body.comparing .control-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 </section>
 <div class="window-controls row spread"><p class="label-muted window-hint">Choose one draft class or a range; every pick is evaluated in the same observation season. Use arrows for one-step changes.</p><div class="row standard-only"><span class="label-muted">Group results</span><div class="toggle-group" id="group-toggle"><button id="group-class" aria-pressed="true">By draft class</button><button id="group-round" aria-pressed="false">By round</button></div></div></div>
 <div class="filter-row">
-<div class="field"><label for="team-mode">Team filter basis</label><select id="team-mode"><option value="draft">Drafted by</option><option value="end">Roster at end week</option><option value="played">Played for in window</option></select></div>
+<div class="field"><div class="metric-label-row team-filter-label" id="metric-help-filter-row"><label for="team-mode">Find players by</label><button class="metric-help-toggle" type="button" id="metric-help-filter" aria-label="About finding players by team" aria-expanded="false" aria-controls="metric-help-filter-text">i</button><div class="metric-help-text team-filter-help" id="metric-help-filter-text" hidden><strong>Drafted by team:</strong> Players originally drafted by the selected teams.<br><strong>On team's roster:</strong> Players with an observed roster listing for selected teams at the final week (Period B in Comparison), including IR, inactive and practice squad.<br><strong>Played for team:</strong> Players who recorded at least one snap for a selected team during the selected weeks (either period in Comparison).<br>These options choose which players appear; they do not change how snap share is calculated.</div></div><select id="team-mode"><option value="draft">Drafted by team</option><option value="end">On team's roster</option><option value="played">Played for team</option></select></div>
 <div class="field position-field multi-field" id="team-field"><label for="team-toggle">Team</label><button type="button" class="position-toggle" id="team-toggle" aria-expanded="false" aria-controls="team-panel"><span id="team-summary">All teams</span><span aria-hidden="true">▾</span></button><div class="position-panel" id="team-panel" hidden><div class="position-top"><button type="button" id="team-all" aria-pressed="true">All teams</button><p>Choose groups or individual options. No selections = all.</p></div><div class="multi-heading">Divisions</div><div id="team-groups"></div><div class="multi-heading">Individual teams</div><div id="team-options"></div><div class="multi-bottom"><button type="button" id="team-done">Done</button></div></div></div>
 <div class="field position-field multi-field" id="affiliation-field"><label for="affiliation-toggle">Roster affiliation</label><button type="button" class="position-toggle" id="affiliation-toggle" aria-expanded="false" aria-controls="affiliation-panel"><span id="affiliation-summary">All players</span><span aria-hidden="true">▾</span></button><div class="position-panel" id="affiliation-panel" hidden><div class="position-top"><button type="button" id="affiliation-all" aria-pressed="true">All players</button><p id="affiliation-hint">At the final selected week. No roster listing is not proof a player is off a roster.</p></div><div id="affiliation-groups" hidden></div><div id="affiliation-options"></div><div class="multi-bottom"><button type="button" id="affiliation-done">Done</button></div></div></div>
 <div class="field position-field multi-field" id="round-field"><label for="round-toggle">Round</label><button type="button" class="position-toggle" id="round-toggle" aria-expanded="false" aria-controls="round-panel"><span id="round-summary">All rounds</span><span aria-hidden="true">▾</span></button><div class="position-panel" id="round-panel" hidden><div class="position-top"><button type="button" id="round-all" aria-pressed="true">All rounds</button><p>Choose groups or individual options. No selections = all.</p></div><div class="multi-heading">Draft days</div><div id="round-groups"></div><div class="multi-heading">Individual rounds</div><div id="round-options"></div><div class="multi-bottom"><button type="button" id="round-done">Done</button></div></div></div>
@@ -447,7 +454,7 @@ body.comparing .control-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
   <div class="field"><label for="compare-sort">Sort by</label><select id="compare-sort"><option value="pick">Pick number</option><option value="abs">Largest change</option><option value="up">Biggest increase</option><option value="down">Biggest decrease</option></select></div>
  </div>
  <div class="compare-checks"><label><input type="checkbox" id="compare-injury">IR / PUP in either period</label></div>
- <p class="compare-hint">Similar snap share means a difference of no more than 5 percentage points. More or less playing time means a greater difference. Roster-at-end uses Period B; played-for includes either period. No snaps means no recorded snaps in the selected scope, not necessarily healthy or off-roster. Injury filter uses observed IR/PUP at either period’s end. Unavailable comparisons are shown in All players only; * marks partial observed-team coverage.</p>
+ <p class="compare-hint">Similar snap share means a difference of no more than 5 percentage points. More or less playing time means a greater difference. On team's roster uses the end of Period B; Played for team includes either period. No snaps means no recorded snaps in the selected scope, not necessarily healthy or off-roster. Injury filter uses observed IR/PUP at either period’s end. Unavailable comparisons are shown in All players only; * marks partial observed-team coverage.</p>
 </section>
 </section>
 <div id="coverage-warning" class="warn">2026 data validated 2026-12-30; Weeks 1–16 fully covered. Later weeks are excluded until validated.</div>
@@ -1087,7 +1094,7 @@ function cmpRow(r){
 }
 function cmpScopeLabel(){
  let s=[draftWindowLabel()+' draft class'+(state.draftFrom!==state.draft?'es':'')];
- if(state.team.length)s.push((state.mode==='draft'?'Drafted by':state.mode==='end'?'Roster B':'Played either')+' '+state.team.map(v=>team(+v)).join('/'));
+ if(state.team.length)s.push((state.mode==='draft'?'Drafted by':state.mode==='end'?'On roster at end of B:':'Played for in either period:')+' '+state.team.map(v=>team(+v)).join('/'));
  if(state.round.length)s.push(multiLabel('round',true));if(state.pos.length)s.push(state.pos.join('/'));if(state.college.length)s.push(multiLabel('college',true));if(state.affiliation.length)s.push('Roster B: '+multiLabel('affiliation',true));if(state.search)s.push('Search: '+state.search);
  return s.join(' · ');
 }
@@ -1263,7 +1270,7 @@ function makeGraphicModel(detailed=false){
  }
  const position=state.pos.length?state.pos.join(', '):'All positions';
  const roundsLabel=state.round.length?state.round.map(r=>'R'+r).join(', '):'All rounds';
- const clubs=state.team.length?(state.mode==='draft'?'Drafted by ':state.mode==='end'?'End-period roster: ':'Played for ')+state.team.map(t=>team(+t)).join(', '):'All teams';
+ const clubs=state.team.length?(state.mode==='draft'?'Drafted by ':state.mode==='end'?(comparison?'On roster at end of B: ':'On roster at final week: '):(comparison?'Played for in either period: ':'Played for '))+state.team.map(t=>team(+t)).join(', '):'All teams';
  const colleges=state.college.length?(state.college.length<=12?state.college.map(c=>c==='__unlisted__'?'Not listed':c).join(', '):multiLabel('college',true)+' (full selection in share link)'):'All colleges';
  const sortLabel={pick:'Pick number',abs:'Largest change',up:'Biggest increase',down:'Biggest decrease'}[cmp.sort];
  const meta=[clubs,roundsLabel,position,colleges,...(state.affiliation.length?[(comparison?'Roster at end of B: ':'Roster at end week: ')+multiLabel('affiliation',true)]:[]),...(state.search?['Search: '+state.search]:[])];
@@ -1487,7 +1494,7 @@ $('close').addEventListener('click',()=>$('detail').close());$('detail').addEven
 $('export').addEventListener('click',exportRows);
 
 function setupMetricHelp(){
- for(const key of ['team','games']){
+ for(const key of ['team','games','filter']){
   const button=$('metric-help-'+key),panel=$('metric-help-'+key+'-text'),row=$('metric-help-'+key+'-row');
   let pinned=false;
   const show=open=>{panel.hidden=!open;button.setAttribute('aria-expanded',String(open))};
