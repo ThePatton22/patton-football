@@ -460,6 +460,25 @@ body.comparing .control-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 .memorial-note{border-left:3px solid #63736a;padding:6px 8px}
 @media(max-width:860px){.compare-controls{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:550px){.control-grid,body.comparing .control-grid,.week-grid{grid-template-columns:1fr}.compare-card{gap:3px;padding:5px 5px}.pair-player{font-size:13px}.pair-meta{min-height:0}.pair-metric strong{font-size:19px}.pair-explanation{font-size:10px}.cmp-multi-panel{min-width:145px}.result-actions{justify-content:flex-start}}
+
+/* Keep change status beside the player name instead of on a separate bottom row. */
+.pair-top{display:flex;align-items:flex-start;justify-content:space-between;gap:6px;min-width:0}
+.pair-top .pair-player{flex:1 1 auto;min-width:0}
+.pair-top .pair-explanation{flex:0 1 auto;max-width:55%;margin:0;text-align:right;line-height:1.15}
+.pair-top .pair-change-badge{overflow-wrap:anywhere;padding:2px 4px}
+.pair-change-short{display:none}
+.compare-pair{contain-intrinsic-size:auto 100px}
+@media(max-width:700px){
+ .pair-top{gap:3px}
+ .pair-top .pair-explanation{max-width:43%;flex:0 0 auto;font-size:10px}
+ .pair-change-full{display:none}
+ .pair-change-short{display:inline}
+ .pair-top .pair-change-badge{white-space:nowrap;padding:2px 3px}
+}
+@media(max-width:350px){
+ .pair-top{flex-wrap:wrap}
+ .pair-top .pair-explanation{margin-left:auto;max-width:100%}
+}
 </style></head>
 <body><div class="football-banner">🏈 &nbsp; PATTON.FOOTBALL &nbsp; 🏈</div>
 <nav class="site-nav" aria-label="Patton Football navigation"><a class="site-brand" href="../index.html">patton<span>.</span>football</a><div class="site-links"><a href="../index.html#writing">Writing</a><div class="draft-nav"><button type="button" class="draft-nav-toggle" aria-expanded="false" aria-controls="draft-nav-panel">Draft Tools <span class="nav-chevron" aria-hidden="true">▾</span></button><div id="draft-nav-panel" class="draft-nav-panel" hidden><a class="draft-nav-item" href="draft-class-explorer.html" aria-current="page">Draft Class Explorer</a><a class="draft-nav-item" href="draft-trade-explorer.html">Draft Trade Explorer</a><span class="draft-nav-item draft-nav-planned">Window Comparison<span class="draft-nav-status">Coming soon</span></span></div></div><a href="../index.html#team-building">Team Building</a><a href="../index.html#tools">Data &amp; Tools</a><a href="../index.html#about">About</a></div></nav>
@@ -1225,7 +1244,7 @@ function cmpScope(r){
 function cmpCard(r,isB){
  const x=isB?r.b:r.a,v=isB?r.bv:r.av,phase=isB?r.bp:r.ap,role=isB?r.br:r.ar,p=x.p,c=cmpClass(r.delta);
  const bar=v===null?0:Math.max(0,Math.min(100,100*v));const pc=c==='up'?(isB?'up':'down'):c==='down'?(isB?'down':'up'):'neutral';
- return '<button class="compare-card '+(isB?'after ':'before ')+role+'" data-ci="'+x.i+'" data-period="'+(isB?'b':'a')+'" title="'+esc(p[4]+' · '+x.aff.description)+'"><div class="pair-player"><span>#'+p[2]+'</span> '+esc(p[4])+'</div><div class="pair-meta"><span>'+teamIdentity(team(p[3]),'Drafted by')+' '+esc(p[5])+' · '+p[0]+'</span><span class="pair-aff '+(x.aff.teams.length===1&&x.aff.teams[0]!==p[3]?'other':'')+'">'+affiliationIdentity(x.aff,p[3])+'</span></div><div class="pair-metric"><span class="pair-fraction">'+esc(cmpFractionText(x,phase))+'</span><strong class="'+pc+'">'+cmpPct(x,v)+'</strong></div><div class="compare-track"><i style="width:'+bar.toFixed(2)+'%"></i></div><div class="pair-role"><span>'+esc(cmpRoleLong(role))+'</span><span>'+esc(cmpMeasure(x))+'</span></div>'+(isB?'<div class="pair-explanation"><span class="pair-change-badge '+c+'">'+(c==='up'?'▲ ':c==='down'?'▼ ':'')+esc(cmpExplanation(r))+'</span></div>':'')+'</button>';
+ return '<button class="compare-card '+(isB?'after ':'before ')+role+'" data-ci="'+x.i+'" data-period="'+(isB?'b':'a')+'" title="'+esc(p[4]+' · '+x.aff.description)+'"><div class="pair-top"><div class="pair-player"><span>#'+p[2]+'</span> '+esc(p[4])+'</div>'+(isB?'<div class="pair-explanation"><span class="pair-change-badge '+c+'" title="'+esc(cmpExplanation(r))+'" aria-label="'+esc(cmpExplanation(r))+'"><span class="pair-change-full">'+(c==='up'?'▲ ':c==='down'?'▼ ':'')+esc(cmpExplanation(r))+'</span><span class="pair-change-short" aria-hidden="true">'+({up:'▲ More',down:'▼ Less',steady:'Similar',unavailable:'N/A'})[c]+'</span></span></div>':'')+'</div><div class="pair-meta"><span>'+teamIdentity(team(p[3]),'Drafted by')+' '+esc(p[5])+' · '+p[0]+'</span><span class="pair-aff '+(x.aff.teams.length===1&&x.aff.teams[0]!==p[3]?'other':'')+'">'+affiliationIdentity(x.aff,p[3])+'</span></div><div class="pair-metric"><span class="pair-fraction">'+esc(cmpFractionText(x,phase))+'</span><strong class="'+pc+'">'+cmpPct(x,v)+'</strong></div><div class="compare-track"><i style="width:'+bar.toFixed(2)+'%"></i></div><div class="pair-role"><span>'+esc(cmpRoleLong(role))+'</span><span>'+esc(cmpMeasure(x))+'</span></div>'+'</button>';
 }
 function cmpRow(r){
  const c=cmpClass(r.delta);
