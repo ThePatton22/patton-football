@@ -57,7 +57,7 @@
 .draft-nav-toggle:hover,.draft-nav-toggle[aria-expanded="true"]{text-decoration:underline;text-underline-offset:5px}
 .draft-nav-toggle .nav-chevron{font-size:11px;display:inline-block}
 .draft-nav-toggle[aria-expanded="true"] .nav-chevron{transform:rotate(180deg)}
-.draft-nav-panel{position:absolute;top:100%;left:0;z-index:50;width:264px;max-width:calc(100vw - 28px);padding:4px 0;background:#f3f2ec;color:#182d28;border:1px solid #aab1a7;box-shadow:0 5px 14px #182d281b}
+.draft-nav-panel{position:absolute;top:100%;right:0;left:auto;z-index:50;width:264px;max-width:calc(100vw - 28px);padding:4px 0;background:#f3f2ec;color:#182d28;border:1px solid #aab1a7;box-shadow:0 5px 14px #182d281b}
 .draft-nav-panel[hidden]{display:none!important}
 .draft-nav-panel .draft-nav-item{display:block;width:100%;padding:11px 14px;font-size:14px;text-align:left;white-space:normal;line-height:1.35;border:0}
 .draft-nav-panel a.draft-nav-item:hover,.draft-nav-panel a.draft-nav-item:focus-visible{background:#e5e8df;text-decoration:none}
@@ -70,9 +70,11 @@
 @media(max-width:500px){.football-banner{font-size:12px}.site-nav{display:block}.site-links{margin-top:12px;gap:10px 16px}.site-links a{font-size:14px}}
 
 .hero{padding-top:26px}.public-footer{border-top:1px solid var(--line);margin-top:22px;padding:15px 0;display:flex;gap:15px;flex-wrap:wrap;justify-content:space-between;font-size:13px}.public-footer a{color:var(--green);text-decoration:underline;text-underline-offset:3px}
+
+@media(max-width:650px){.site-links{position:relative}.site-links .draft-nav{position:static}.site-links .draft-nav-panel{position:absolute;top:100%;left:0;right:auto;width:min(264px,100%);max-width:100%;margin:0;box-shadow:0 5px 14px #182d281b}}
 </style>
 </head>
-<body><div class="football-banner">🏈 &nbsp; PATTON.FOOTBALL &nbsp; 🏈</div><nav class="site-nav" aria-label="Patton Football navigation"><a class="site-brand" href="../index.html">patton<span>.</span>football</a><div class="site-links"><a href="../index.html#writing">Writing</a><div class="draft-nav"><button type="button" class="draft-nav-toggle" aria-expanded="false" aria-controls="draft-nav-panel">Draft Tools <span class="nav-chevron" aria-hidden="true">▾</span></button><div id="draft-nav-panel" class="draft-nav-panel" hidden><a class="draft-nav-item" href="draft-class-explorer.html">Draft Class Explorer</a><a class="draft-nav-item" href="draft-trade-explorer.html" aria-current="page">Draft Trade Explorer</a><span class="draft-nav-item draft-nav-planned">Window Comparison<span class="draft-nav-status">Coming soon</span></span></div></div><a href="../index.html#team-building">Team Building</a><a href="../index.html#tools">Data &amp; Tools</a><a href="../index.html#about">About</a></div></nav><main class="shell">
+<body><div class="football-banner">🏈 &nbsp; PATTON.FOOTBALL &nbsp; 🏈</div><nav class="site-nav" aria-label="Patton Football navigation"><a class="site-brand" href="../index.html">patton<span>.</span>football</a><div class="site-links"><a href="../index.html#writing">Writing</a><div class="draft-nav"><button type="button" class="draft-nav-toggle" aria-expanded="false" aria-controls="draft-nav-panel">Explore <span class="nav-chevron" aria-hidden="true">▾</span></button><div id="draft-nav-panel" class="draft-nav-panel" hidden><a class="draft-nav-item" href="../index.html#tools">Explore the Data</a><a class="draft-nav-item" href="draft-class-explorer.html">Draft Class Explorer</a><a class="draft-nav-item" href="draft-trade-explorer.html" aria-current="page">Draft Trade Explorer</a></div></div><a href="../index.html#about">About</a></div></nav><main class="shell">
 
 <section class="hero"><p class="eyebrow">Draft tools</p><h1>Draft Trade Explorer</h1><p>Explore historical market transactions for NFL draft capital. Find complete trade packages instead of forcing every pick into a single valuation chart.</p><div class="coverage"><span id="coverageCount">342 screened packages</span><span>Trades 2013–2025</span><span>Draft selections through 2026</span></div></section>
 <section class="panel" aria-label="Trade filters">
