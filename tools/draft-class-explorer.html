@@ -480,6 +480,30 @@ body.comparing .control-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
  .pair-top .pair-explanation{margin-left:auto;max-width:100%}
 }
 .pair-aff .aff-week{white-space:nowrap;color:#536059;font-weight:600}
+/* A single player card with paired workload panels; row-major reading order. */
+.compare-sheet{max-width:none}
+.compare-sheet .compare-head{display:none}
+#compare-rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;margin-top:9px}
+#compare-rows>.empty{grid-column:1/-1}
+.compare-pair{display:flex;flex-direction:column;gap:6px;min-width:0;margin:0;padding:7px;background:#fff;border:1px solid #b8c7b7;border-radius:6px;text-align:left;font:inherit;color:#18342a;cursor:pointer;contain-intrinsic-size:auto 150px}
+.compare-pair:hover,.compare-pair:focus-visible{outline:2px solid #426e5b;outline-offset:1px}
+.compare-pair .pair-top{align-items:flex-start;gap:6px}
+.compare-pair .pair-shared{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.compare-pair .pair-player{font-size:15px;line-height:1.2}
+.pair-draft{display:flex;align-items:center;gap:4px;font-size:11px;color:#435a65;font-weight:650;line-height:1.3}
+.pair-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;align-items:stretch}
+.pair-panels .compare-card{padding:5px 7px;gap:4px;cursor:inherit;border-radius:4px;outline:0}
+.pair-period{display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap;min-height:18px}
+.pair-period-label{font-size:11px;font-weight:750;color:#43594c}
+.pair-panels .pair-aff{font-size:11px;min-width:0;overflow-wrap:anywhere}
+.pair-panels .pair-metric{flex-wrap:wrap;gap:2px 4px}
+.pair-panels .pair-metric strong{font-size:22px}
+.pair-panels .pair-role{font-size:11px;gap:2px 4px}
+.pair-panels .pair-role span:last-child{margin-left:auto}
+.pair-panels .compare-track{display:block;height:6px}
+@media(max-width:1040px){#compare-rows{grid-template-columns:minmax(0,1fr);gap:7px}}
+@media(max-width:700px){.compare-pair{gap:5px;padding:6px}.compare-pair .pair-player{font-size:14px}.pair-draft{font-size:10px}.pair-panels .compare-card{padding:5px;gap:3px}.pair-panels .pair-metric strong{font-size:20px}.pair-panels .pair-role,.pair-panels .pair-aff,.pair-period-label{font-size:10px}.pair-period{min-height:28px;align-content:start}.pair-panels .pair-metric{align-items:baseline}.pair-panels .pair-fraction{font-size:10px}.pair-panels .pair-role{align-items:start}}
+
 </style></head>
 <body><div class="football-banner">🏈 &nbsp; PATTON.FOOTBALL &nbsp; 🏈</div>
 <nav class="site-nav" aria-label="Patton Football navigation"><a class="site-brand" href="../index.html">patton<span>.</span>football</a><div class="site-links"><a href="../index.html#writing">Writing</a><div class="draft-nav"><button type="button" class="draft-nav-toggle" aria-expanded="false" aria-controls="draft-nav-panel">Draft Tools <span class="nav-chevron" aria-hidden="true">▾</span></button><div id="draft-nav-panel" class="draft-nav-panel" hidden><a class="draft-nav-item" href="draft-class-explorer.html" aria-current="page">Draft Class Explorer</a><a class="draft-nav-item" href="draft-trade-explorer.html">Draft Trade Explorer</a><span class="draft-nav-item draft-nav-planned">Window Comparison<span class="draft-nav-status">Coming soon</span></span></div></div><a href="../index.html#team-building">Team Building</a><a href="../index.html#tools">Data &amp; Tools</a><a href="../index.html#about">About</a></div></nav>
@@ -533,7 +557,7 @@ body.comparing .control-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
  <p class="compare-sub" id="compare-sub"></p>
  <div class="compare-share-settings" id="compare-share-panel" hidden><input id="compare-settings" type="text" aria-label="Copied or pasted comparison settings"><button class="small-btn" id="compare-load">Load settings</button></div>
  <p id="compare-feedback" class="compare-note" role="status"></p>
- <div class="compare-sheet" id="compare-sheet"><div class="pair-legend"><span>Card color = workload role · Corner label = change</span><span class="up">▲ More playing time</span><span class="down">▼ Less playing time</span><span class="steady">Similar share (within 5 points)</span><span class="unavailable">Not comparable</span><span>Roster status = final week of each period (W#) · Bye = no game, team last seen in prior week</span></div><div class="compare-head"><span id="compare-head-a">Period A</span><span></span><span id="compare-head-b">Period B</span></div><div id="compare-rows"></div></div>
+ <div class="compare-sheet" id="compare-sheet"><div class="pair-legend"><span>Panel color = workload role · Corner label = change</span><span class="up">▲ More playing time</span><span class="down">▼ Less playing time</span><span class="steady">Similar share (within 5 points)</span><span class="unavailable">Not comparable</span><span>Roster status = final week of each period (W#) · Bye = no game, team last seen in prior week</span></div><div class="compare-head"><span id="compare-head-a">Period A</span><span></span><span id="compare-head-b">Period B</span></div><div id="compare-rows"></div></div>
 
  <p class="compare-note">Each fraction is player snaps / team snap opportunities in that period, using the selected basis. Percentages are rounded; comparisons use unrounded shares. A neutral corner label means within 5 percentage points, not necessarily identical. A gray corner label means the shares cannot be compared. * = partial observed-team coverage, not a complete all-games comparison. Click either card for full covered-season player details, including weekly snaps, roster history and available box scores. Graphics include all matching picks across as many pages as needed. Pick order groups by round; ranked sorts retain ranking.</p>
 </section>
@@ -1259,11 +1283,13 @@ function cmpScope(r){
 function cmpCard(r,isB){
  const x=isB?r.b:r.a,v=isB?r.bv:r.av,phase=isB?r.bp:r.ap,role=isB?r.br:r.ar,p=x.p,c=cmpClass(r.delta);
  const bar=v===null?0:Math.max(0,Math.min(100,100*v));const pc=c==='up'?(isB?'up':'down'):c==='down'?(isB?'down':'up'):'neutral';
- return '<button class="compare-card '+(isB?'after ':'before ')+role+'" data-ci="'+x.i+'" data-period="'+(isB?'b':'a')+'" title="'+esc(p[4]+' · Week '+(isB?cmp.b2:cmp.a2)+' roster status: '+x.aff.description)+'"><div class="pair-top"><div class="pair-player"><span>#'+p[2]+'</span> '+esc(p[4])+'</div>'+(isB?'<div class="pair-explanation"><span class="pair-change-badge '+c+'" title="'+esc(cmpExplanation(r))+'" aria-label="'+esc(cmpExplanation(r))+'"><span class="pair-change-full">'+(c==='up'?'▲ ':c==='down'?'▼ ':'')+esc(cmpExplanation(r))+'</span><span class="pair-change-short" aria-hidden="true">'+({up:'▲ More',down:'▼ Less',steady:'Similar',unavailable:'N/A'})[c]+'</span></span></div>':'')+'</div><div class="pair-meta"><span>'+teamIdentity(team(p[3]),'Drafted by')+' '+esc(p[5])+' · '+p[0]+'</span><span class="pair-aff '+(x.aff.teams.length===1&&x.aff.teams[0]!==p[3]?'other':'')+'">'+affiliationIdentity(x.aff,p[3],isB?cmp.b2:cmp.a2)+'</span></div><div class="pair-metric"><span class="pair-fraction">'+esc(cmpFractionText(x,phase))+'</span><strong class="'+pc+'">'+cmpPct(x,v)+'</strong></div><div class="compare-track"><i style="width:'+bar.toFixed(2)+'%"></i></div><div class="pair-role"><span>'+esc(cmpRoleLong(role))+'</span><span>'+esc(cmpMeasure(x))+'</span></div>'+'</button>';
+ const end=isB?cmp.b2:cmp.a2,period=(isB?'After':'Before')+' · '+shortWeek(isB?cmp.b1:cmp.a1,end);
+ return '<span class="compare-card '+(isB?'after ':'before ')+role+'" data-period="'+(isB?'b':'a')+'" title="'+esc('Week '+end+' roster status: '+x.aff.description)+'"><span class="pair-period"><span class="pair-period-label">'+esc(period)+'</span><span class="pair-aff '+(x.aff.teams.length===1&&x.aff.teams[0]!==p[3]?'other':'')+'">'+affiliationIdentity(x.aff,p[3],end)+'</span></span><span class="pair-metric"><span class="pair-fraction">'+esc(cmpFractionText(x,phase))+'</span><strong class="'+pc+'">'+cmpPct(x,v)+'</strong></span><span class="compare-track"><i style="width:'+bar.toFixed(2)+'%"></i></span><span class="pair-role"><span>'+esc(cmpRoleLong(role))+'</span><span>'+esc(cmpMeasure(x))+'</span></span></span>';
 }
 function cmpRow(r){
- const c=cmpClass(r.delta);
- return '<div class="compare-pair">'+cmpCard(r,false)+'<span class="pair-arrow '+c+'" aria-label="'+cmpDirection(c)+'">→</span>'+cmpCard(r,true)+'</div>';
+ const p=r.b.p,c=cmpClass(r.delta),label=cmpExplanation(r);
+ const badge='<span class="pair-explanation"><span class="pair-change-badge '+c+'" title="'+esc(label)+'"><span class="pair-change-full">'+(c==='up'?'▲ ':c==='down'?'▼ ':'')+esc(label)+'</span><span class="pair-change-short" aria-hidden="true">'+({up:'▲ More',down:'▼ Less',steady:'Similar',unavailable:'N/A'})[c]+'</span></span></span>';
+ return '<button type="button" class="compare-pair" data-ci="'+r.b.i+'" aria-label="'+esc('#'+p[2]+' '+p[4]+' · Before '+cmpPct(r.a,r.av)+' · After '+cmpPct(r.b,r.bv)+' · '+label+' · Open player details')+'"><span class="pair-top"><span class="pair-shared"><span class="pair-player"><span>#'+p[2]+'</span> '+esc(p[4])+'</span><span class="pair-draft">'+teamIdentity(team(p[3]),'Drafted by')+' '+esc(p[5])+' · '+p[0]+'</span></span>'+badge+'</span><span class="pair-panels">'+cmpCard(r,false)+cmpCard(r,true)+'</span></button>';
 }
 function cmpScopeLabel(){
  let s=[draftWindowLabel()+' draft class'+(state.draftFrom!==state.draft?'es':'')];
@@ -1426,7 +1452,7 @@ function makeGraphicModel(detailed=false){
   }
  }
  const maxCols=comparison?(detailed?1:4):(detailed?3:7);
- const rowH=comparison?(detailed?164:124):(detailed?117:80);
+ const rowH=comparison?(detailed?155:128):(detailed?117:80);
  const colW=comparison?(detailed?760:rounds.length===1||source.length<=12?620:490):(detailed?352:rounds.length===1||source.length<=12?510:rounds.length===2?320:246);
  const maxRows= comparison?(detailed?20:44):(detailed?26:44);
  let pages=[];
@@ -1495,6 +1521,33 @@ function graphicCard(c,model,logos,r,x,y,w,h,isB=false){
  if(cmpMode&&isB){const k=cmpClass(r.delta),label=({up:'▲ Higher share',down:'▼ Lower share',steady:'Similar share',unavailable:'Not comparable'})[k]+(r.phaseDiff?' · phase changed':r.delta===null?'':r.ar===r.br?' · same role':' · '+cmpRole(r.ar)+' → '+cmpRole(r.br));const by=y+h-(detail?36:30),size=detail?14:11;const lines=label.split(' · ');if(GCOL.badges[k])gRect(c,px,by,w-16,detail?32:27,GCOL.badges[k]);lines.slice(0,2).forEach((line,i)=>graphicText(c,line,px+4,by+(detail?13:11)+i*(size+2),size,cmpColor(k),true,w-24))}
  else if(detail)graphicText(c,cmpRoleLong(role)+' · '+(model.metric==='own'?a.ownPlayedGames+'/'+a.ownGames+' games':model.metric==='ownPlayed'?a.ownPlayedGames+' played':model.metric==='anyFull'?a.snaps.length+'/'+a.anyFullGames+' games':a.snaps.length+' played'),px,y+h-8,13,GCOL.muted,false,w-16);
 }
+function graphicPair(c,model,logos,r,x,y,w,h){
+ const p=r.b.p,detail=model.detailed,dir=cmpClass(r.delta),pad=7,gap=5,head=detail?48:43,cw=(w-pad*2-gap)/2;
+ gRect(c,x,y,w,h,'#fff');
+ graphicText(c,'#'+p[2]+' '+p[4],x+pad,y+(detail?20:16),detail?20:15,GCOL.dark,true,w-pad*2);
+ const my=y+(detail?41:35),idEnd=graphicIdentity(c,logos,team(p[3]),x+pad,my,detail?22:18);
+ const meta=p[5]+' · R'+p[1]+' · '+p[0],metaW=graphicText(c,meta,idEnd+4,my,detail?14:11,GCOL.muted,true,w*.46-(idEnd-x));
+ const status=({up:'▲ More',down:'▼ Less',steady:'Similar',unavailable:'Not comparable'})[dir]+(r.delta===null?'':r.ar===r.br?' · Same role':' · '+cmpRole(r.ar)+' → '+cmpRole(r.br));
+ const size=detail?14:11,limit=Math.max(0,w-(idEnd+4+metaW-x)-pad-12);
+ c.font='700 '+size+'px sans-serif';const sw=Math.min(c.measureText(status).width,limit),sx=x+w-pad-sw;
+ if(GCOL.badges[dir])gRect(c,sx-4,my-size-1,sw+8,size+5,GCOL.badges[dir]);graphicText(c,status,sx,my,size,cmpColor(dir),true,limit);
+ for(const isB of [false,true]){
+  const a=isB?r.b:r.a,v=isB?r.bv:r.av,phase=isB?r.bp:r.ap,role=isB?r.br:r.ar,px=x+pad+(isB?cw+gap:0),py=y+head,ph=h-head-5,other=['other','otherPS'].includes(a.aff.type);
+  gRect(c,px,py,cw,ph,GCOL.fills[role]||'#fff');gRect(c,px,py,3,ph,other?'#7446a0':GCOL.edge[role]);
+  const tx=px+7,tw=cw-14,sy=py+(detail?19:15),sc=a.aff.injury?'#a71922':other?'#6e4295':GCOL.muted;
+  let ox=tx;if(a.aff.injury){gRect(c,ox,sy-10,2,11,sc);gRect(c,ox+2,sy-10,9,6,sc);ox+=14}
+  if(other&&a.aff.teams.length===1&&logos[team(a.aff.teams[0])]){c.drawImage(logos[team(a.aff.teams[0])],ox,sy-12,15,15);ox+=18}
+  graphicText(c,affiliationWeekLabel(a.aff,isB?model.cmp.b2:model.cmp.a2),ox,sy,detail?14:11,sc,true,px+cw-6-ox);
+  const pct=percent(v,0)+(model.metric==='anyFull'&&a.unresolvedWeeks.length&&v!==null?'*':''),ps=detail?27:19,metricY=py+(detail?48:38),f=cmpFraction(a,phase,model.metric);
+  c.font='700 '+ps+'px sans-serif';const pw=c.measureText(pct).width;
+  graphicText(c,f?f.n.toLocaleString()+'/'+f.d.toLocaleString()+' '+phase:'— snaps',tx,metricY,detail?14:11,GCOL.dark,false,tw-pw-5);
+  graphicText(c,pct,px+cw-7-pw,metricY,ps,dir==='up'?(isB?'#17613e':'#9e3032'):dir==='down'?(isB?'#9e3032':'#17613e'):GCOL.dark,true);
+  gRect(c,tx,metricY+4,tw,5,'#fff');if(v!==null)gRect(c,tx,metricY+4,tw*Math.max(0,Math.min(1,v)),5,'#374a42');
+  const m=model.metric,games=m==='own'?a.ownPlayedGames+'/'+a.ownGames+' games':m==='ownPlayed'?a.ownPlayedGames+' played':m==='anyFull'?a.snaps.length+'/'+a.anyFullGames+' games':a.snaps.length+' played';
+  const rs=detail?13:10;c.font='400 '+rs+'px sans-serif';const gw=c.measureText(games).width;
+  graphicText(c,cmpRoleLong(role),tx,py+ph-6,rs,GCOL.muted,true,tw-gw-4);graphicText(c,games,px+cw-7-gw,py+ph-6,rs,GCOL.muted,false);
+ }
+}
 function drawGraphicPage(canvas,model,pageIndex,logos={}){
  const pg=model.pages[pageIndex],gap=10,margin=18,cols=pg.cols.length,contentW=cols*model.colW+(cols-1)*gap;
  const w=Math.max(550,contentW+margin*2),bodyX=Math.round((w-contentW)/2),ctx=canvas.getContext('2d');
@@ -1520,12 +1573,9 @@ function drawGraphicPage(canvas,model,pageIndex,logos={}){
  const top=headerH,pairHead=model.comparison?20:0;
  for(let i=0;i<pg.cols.length;i++){const g=pg.cols[i],x=bodyX+i*(model.colW+gap);
   gRect(c,x,top,model.colW,28,GCOL.head);graphicText(c,g.label+' · '+g.items.length+(g.items.length===1?' pick':' picks'),x+8,top+19,14,'#fff',true,model.colW-16);
-  if(model.comparison){const half=(model.colW-14)/2;graphicText(c,'Before · '+shortWeek(model.cmp.a1,model.cmp.a2),x+8,top+44,12,GCOL.muted,true,half-10);graphicText(c,'After · '+shortWeek(model.cmp.b1,model.cmp.b2),x+half+22,top+44,12,GCOL.muted,true,half-10)}
+  if(model.comparison){const half=(model.colW-19)/2;graphicText(c,'Before · '+shortWeek(model.cmp.a1,model.cmp.a2),x+14,top+44,12,GCOL.muted,true,half-10);graphicText(c,'After · '+shortWeek(model.cmp.b1,model.cmp.b2),x+half+19,top+44,12,GCOL.muted,true,half-10)}
   for(let j=0;j<g.items.length;j++){const r=g.items[j],cy=top+34+pairHead+j*model.rowH,ch=model.rowH-5;
-   if(model.comparison){const pairGap=14,cw=(model.colW-pairGap)/2;
-    graphicCard(c,model,logos,r,x,cy,cw,ch);graphicCard(c,model,logos,r,x+cw+pairGap,cy,cw,ch,true);
-    graphicText(c,'→',x+cw+1,cy+ch/2,14,cmpColor(cmpClass(r.delta)),true,pairGap);
-   }else graphicCard(c,model,logos,r,x,cy,model.colW,ch);
+   if(model.comparison){graphicPair(c,model,logos,r,x,cy,model.colW,ch)}else graphicCard(c,model,logos,r,x,cy,model.colW,ch);
   }
  }
  const foot=top+34+pairHead+max*model.rowH+13;graphicText(c,'* Partial coverage · — unavailable · Purple edge: another team · Red flag: IR/PUP',margin,foot,13,GCOL.muted,false,w-2*margin);
