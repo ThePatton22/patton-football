@@ -102,10 +102,10 @@
       for (const item of topic.items){const li=element('li');li.append(link(item.url,item.title));list.append(li);}
       card.append(list);collections.append(card);
     }
-    $('topics').hidden=false; $('topics-nav').hidden=false;
+    $('topics').hidden=false;
   }
   if(view.observations.length){
-    $('observations').hidden=false; $('observations-nav').hidden=false;
+    $('observations').hidden=false;
     view.observations.slice(0,4).forEach(item=>observations.append(renderObservation(item)));
     if(view.observations.length>4){
       const archive=element('details','observation-archive'); archive.append(element('summary',null,'Earlier observations'));

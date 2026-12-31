@@ -4,7 +4,7 @@ Independent football writing and interactive tools: https://patton.football/
 
 ## Homepage publishing
 
-The homepage is static GitHub Pages HTML and vanilla JavaScript. The existing public tool URLs remain unchanged. The homepage adapts to real published content; empty collections and observations are hidden.
+The homepage is static GitHub Pages HTML and vanilla JavaScript. The existing public tool URLs remain unchanged. The homepage adapts to real published content; empty collections and observations are hidden. Public navigation uses Writing, Explore (including the Explore the Data overview and currently published interactive projects), and About. “From the Data” is the recurring short-observation section. Preserve the existing #tools anchor and /tools/ URLs for inbound links; future interactive projects should be added to the Explore menu consistently on all published pages.
 
 To add an article, first publish the approved article page (or verify its published HTTPS URL), then append its metadata to the `articles` array in the `published-content` JSON block in `index.html`:
 
