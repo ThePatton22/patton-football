@@ -129,7 +129,7 @@
       <div class="field history-primary"><label for="historyTeam">Franchise</label><select id="historyTeam"></select></div>
     </div>
     <div class="row search-row builder-controls" id="builderControls" role="tabpanel" aria-labelledby="builderTab" hidden>
-      <div class="builder-mode"><div class="mode-group" role="group" aria-label="Pick entry mode"><button id="manualMode" type="button" aria-pressed="true">Manual / actual trade</button><button id="projectedMode" type="button" aria-pressed="false">2027 projected picks</button></div></div>
+      <div class="builder-mode"><div class="mode-group" role="group" aria-label="Pick entry mode"><button id="projectedMode" type="button" aria-pressed="true">2027 projected picks</button><button id="manualMode" type="button" aria-pressed="false">Manual / actual trade</button></div></div>
       <div id="boardNotice" class="board-notice"><p class="hint" id="boardSource"></p><label class="check"><input type="checkbox" id="includeComp2027"> Allow projected compensatory picks</label></div>
       <div class="builder-fields">
         <div class="builder-side"><label for="builderTeamA">Team A</label><select id="builderTeamA"><option id="genericA" value="A">Team A</option></select><div id="manualA" hidden><label for="builderPicksA">Picks Team A receives</label><input id="builderPicksA" type="text" maxlength="180" placeholder="32" value="32"></div><div id="boardA" class="inventory"></div></div>
@@ -218,6 +218,7 @@ const $=id=>document.getElementById(id);
 const names={ARI:'Arizona Cardinals',ATL:'Atlanta Falcons',BAL:'Baltimore Ravens',BUF:'Buffalo Bills',CAR:'Carolina Panthers',CHI:'Chicago Bears',CIN:'Cincinnati Bengals',CLE:'Cleveland Browns',DAL:'Dallas Cowboys',DEN:'Denver Broncos',DET:'Detroit Lions',GB:'Green Bay Packers',HOU:'Houston Texans',IND:'Indianapolis Colts',JAX:'Jacksonville Jaguars',KC:'Kansas City Chiefs',LA:'Los Angeles Rams',LAR:'Los Angeles Rams',LAC:'Los Angeles Chargers',LV:'Las Vegas Raiders',MIA:'Miami Dolphins',MIN:'Minnesota Vikings',NE:'New England Patriots',NO:'New Orleans Saints',NYG:'New York Giants',NYJ:'New York Jets',OAK:'Oakland Raiders',PHI:'Philadelphia Eagles',PIT:'Pittsburgh Steelers',SD:'San Diego Chargers',SEA:'Seattle Seahawks',SF:'San Francisco 49ers',STL:'St. Louis Rams',TB:'Tampa Bay Buccaneers',TEN:'Tennessee Titans',WAS:'Washington'};
 const teamAliases={GNB:'GB',KAN:'KC',NWE:'NE',NOR:'NO',SFO:'SF',SDG:'SD',LVR:'LV',TAM:'TB',WSH:'WAS',RAM:'LAR'};
 const teamName=t=>names[teamAliases[t]||t]||t||'Unknown';
+const franchiseName=t=>t==='WAS'?'Washington Commanders':teamName(t);
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ordinal=n=>n===1?'1st':n===2?'2nd':n===3?'3rd':n? n+'th':'?';
 const futureLabel=(a,y)=>a.year===y+1?'NY'+ordinal(a.round):'Y+'+(a.year-y)+' '+ordinal(a.round);
@@ -233,11 +234,11 @@ const PAGE=12;
 let mode='pick',involve='all',moveMatch='near',page=1,results=[];
 let suggestionFilter='fair',suggestionLimit=12,suggestionCandidates=[],suggestionVisible=[];
 let capitalView='board',capitalPick=null,fairTolerance=.06;
-let builderMode='manual';const selected2027={A:new Set(),B:new Set()};
+let builderMode='projected';const selected2027={A:new Set(),B:new Set()};
 for(let y=DATA.meta.tradeFrom;y<=DATA.meta.tradeThrough;y++){for(const id of ['yearFrom','yearTo']) $(id).add(new Option(y,y))}
 for(let y=DATA.meta.tradeThrough;y>=DATA.meta.tradeFrom;y--)$('browseYear').add(new Option(y,y));
 const franchises=[...new Set(DATA.packages.flatMap(p=>p.sides.map(s=>s.franchise)))].sort((a,b)=>teamName(a).localeCompare(teamName(b)));
-for(const t of franchises)for(const id of ['team','historyTeam','builderTeamA','builderTeamB','suggestTeam','capitalTeam'])$(id).add(new Option(teamName(t)+(t==='WAS'?' franchise':''),t));
+for(const t of franchises)for(const id of ['team','historyTeam','builderTeamA','builderTeamB','suggestTeam','capitalTeam'])$(id).add(new Option(franchiseName(t),t));
 for(const id of ['pick','fromPick','toPick'])$(id).max=DATA.meta.maxPick;
 function dateText(s){return new Date(s+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'})}
 const browsing=m=>m==='year'||m==='team';
@@ -444,7 +445,7 @@ function assetMarkup(a,p,s,matches,side){
 }
 function logoMarkup(side){const url=DATA.logos[side.franchise];return url?'<img class="team-logo" src="'+esc(url)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true">':''}
 function sideMarkup(side,p,s,matches){return '<div class="side"><div class="team">'+logoMarkup(side)+'<span class="team-code">'+esc(side.team)+'</span> '+esc(teamName(side.team))+' <small>received</small></div><div class="assets">'+side.assets.map(a=>assetMarkup(a,p,s,matches,side)).join('')+'</div></div>'}
-const displayTeam=t=>t==='A'?'Team A':t==='B'?'Team B':teamName(t);
+const displayTeam=t=>t==='A'?'Team A':t==='B'?'Team B':franchiseName(t);
 const modelNames={johnson:'Jimmy Johnson',hill:'Rich Hill'};
 const modelLens={johnson:'Traditional market',hill:'Modern market'};
 const FAIR_TOLERANCE=0.06;
@@ -864,7 +865,7 @@ function refresh(resetPage=false){
 function reset(){
   capitalView='board';capitalPick=null;$('capitalTeam').value='SEA';$('capitalChart').value=$('builderChart').value='hill';$('capitalComp').checked=hasCompProjection();fairTolerance=FAIR_TOLERANCE;$('fairBand').value=$('suggestFairBand').value=String(fairTolerance);
   $('suggestTeam').value='SEA';$('suggestTarget').value='15';$('suggestFlex').value='5';$('suggestSort').value='target';$('suggestComp').checked=hasCompProjection();$('suggestPick').value='';suggestionFilter='fair';syncSuggestionPicks();
-  builderMode='manual';selected2027.A.clear();selected2027.B.clear();$('includeComp2027').checked=hasCompProjection();$('builderTeamA').value='A';$('builderTeamB').value='B';$('builderPicksA').value='32';$('builderPicksB').value='48, 80';$('builderMatch').value='near';
+  builderMode='projected';selected2027.A.clear();selected2027.B.clear();$('includeComp2027').checked=hasCompProjection();$('builderTeamA').value='SEA';$('builderTeamB').value='TEN';$('builderPicksA').value='32';$('builderPicksB').value='48, 80';$('builderMatch').value='near';
   for(const k of Object.keys(modelNames))$('model'+k[0].toUpperCase()+k.slice(1)).checked=true;
   $('showRatings').checked=true;$('teamOrder').value='year';$('browseYear').value=DATA.meta.tradeThrough;$('historyTeam').value=franchises.includes('SEA')?'SEA':franchises[0];$('pick').value=38;$('near').value=0;$('fromPick').value=52;$('toPick').value=35;$('yearFrom').value=DATA.meta.tradeFrom;$('yearTo').value=DATA.meta.tradeThrough;$('team').value='';$('direction').value='all';$('future').value='include';$('evidence').value='screened';$('showPlayers').checked=false;$('researchOptions').open=false;$('sort').value='match';involve='all';moveMatch='near';$('standalone').setAttribute('aria-pressed','false');$('involvement').setAttribute('aria-pressed','true');$('exactMove').setAttribute('aria-pressed','false');$('nearMove').setAttribute('aria-pressed','true');choose('pick');
 }
